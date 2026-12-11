@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Payment Method | Skill Gateway</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #080d19;
+      color: white;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: #111a2c;
+      border: 1px solid #26344c;
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #aab5c8;
+      margin-bottom: 25px;
+    }
+
+    .summary {
+      background: #1b2940;
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+    }
+
+    .summary p {
+      color: #aab5c8;
+      margin-bottom: 8px;
+    }
+
+    .summary h2 {
+      color: #00e89a;
+    }
+
+    .method {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #17243a;
+      color: white;
+      border: 1px solid #354761;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .method:hover {
+      border-color: #00e89a;
+      transform: translateY(-2px);
+    }
+
+    .method h3 {
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .method p {
+      color: #aab5c8;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .razorpay h3 {
+      color: #75a8ff;
+    }
+
+    .manual h3 {
+      color: #00e89a;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      color: #aab5c8;
+      margin-top: 20px;
+      text-decoration: none;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      color: #ffb5b5;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <h1>Choose Payment Method</h1>
+    <p class="subtitle">Select your preferred payment option.</p>
+
+    <section class="summary">
+      <p>Course Name</p>
+      <h3 id="course-name">Loading...</h3>
+      <br>
+      <p>Total Amount</p>
+      <h2 id="course-price">₹0</h2>
+    </section>
+
+    <button class="method razorpay" id="razorpay-btn">
+      <h3>💳 Pay Online with Razorpay</h3>
+      <p>UPI, Credit Card, Debit Card, Net Banking and supported methods.</p>
+    </button>
+
+    <button class="method manual" id="manual-btn">
+      <h3>📱 Manual UPI Payment</h3>
+      <p>Scan the QR code, pay manually and submit your UTR number for admin verification.</p>
+    </button>
+
+    <p id="message"></p>
+
+    <a href="javascript:history.back()" class="back">← Go Back</a>
+  </main>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script>
+    const API_BASE = window.location.origin;
+
+    const courses = {
+      1: {
+        name: "Aptitude + Reasoning Course",
+        price: 1100,
+        manualPage: "billing.html"
+      },
+      2: {
+        name: "Three.js Domination",
+        price: 2499,
+        manualPage: "checkbox.html"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get("courseId");
+    const course = courses[courseId];
+
+    const message = document.getElementById("message");
+    const razorpayBtn = document.getElementById("razorpay-btn");
+    const manualBtn = document.getElementById("manual-btn");
+
+    if (!course) {
+      message.textContent = "Invalid course selected.";
+      razorpayBtn.disabled = true;
+      manualBtn.disabled = true;
+    } else {
+      document.getElementById("course-name").textContent = course.name;
+      document.getElementById("course-price").textContent =
+        "₹" + course.price.toLocaleString("en-IN");
+    }
+
+    manualBtn.addEventListener("click", () => {
+      if (!course) return;
+
+      window.location.href =
+        course.manualPage + "?courseId=" + encodeURIComponent(courseId);
+    });
+
+    razorpayBtn.addEventListener("click", async () => {
+      if (!course) return;
+
+      if (typeof Razorpay === "undefined") {
+        message.textContent = "Razorpay Checkout could not be loaded. Please try again.";
+        return;
+      }
+
+      razorpayBtn.disabled = true;
+      message.textContent = "Creating secure payment order...";
+
+      try {
+        const orderResponse = await fetch(
+          `${API_BASE}/api/razorpay/create-order`,
+          {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ courseId: Number(courseId) })
+          }
+        );
+
+        const order = await orderResponse.json();
+
+        if (!orderResponse.ok || !order.success) {
+          throw new Error(order.message || "Unable to create payment order.");
+        }
+
+        const options = {
+          key: order.keyId,
+          amount: order.amount,
+          currency: order.currency,
+          name: "Skill Gateway",
+          description: order.courseTitle,
+          order_id: order.orderId,
+
+          handler: async function (response) {
+            message.textContent = "Verifying your payment...";
+
+            try {
+              const verifyResponse = await fetch(
+                `${API_BASE}/api/razorpay/verify-payment`,
+                {
+                  method: "POST",
+                  credentials: "include",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    courseId: Number(courseId),
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                  })
+                }
+              );
+
+              const result = await verifyResponse.json();
+
+              if (!verifyResponse.ok || !result.success) {
+                throw new Error(result.message || "Payment verification failed.");
+              }
+
+              message.style.color = "#00e89a";
+              message.textContent = "Payment successful! Opening dashboard...";
+
+              setTimeout(() => {
+                window.location.href = "http://localhost:5173/";
+              }, 1500);
+
+            } catch (error) {
+              message.style.color = "#ffb5b5";
+              message.textContent = error.message;
+              razorpayBtn.disabled = false;
+            }
+          },
+
+          modal: {
+            ondismiss: function () {
+              message.textContent = "Payment cancelled. You can try again.";
+              razorpayBtn.disabled = false;
+            }
+          },
+
+          theme: {
+            color: "#00c98b"
+          }
+        };
+
+        const checkout = new Razorpay(options);
+
+        checkout.on("payment.failed", function (response) {
+          message.textContent =
+            response.error.description || "Payment failed. Please try again.";
+          razorpayBtn.disabled = false;
+        });
+
+        checkout.open();
+
+      } catch (error) {
+        console.error("Razorpay error:", error);
+        message.textContent = error.message;
+        razorpayBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

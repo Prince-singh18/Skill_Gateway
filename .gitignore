@@ -1,0 +1,12 @@
+node_modules/
+**/node_modules/
+.env
+**/.env
+*firebase-adminsdk*.json
+gropapikey.pdf
+*.sql
+dist/
+**/dist/
+build/
+**/build/
+.DS_Store

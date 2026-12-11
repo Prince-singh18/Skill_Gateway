@@ -1,0 +1,1839 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: none;
+  outline: none;
+  scroll-behavior: smooth;
+  font-family: "Poppins", sans-serif;
+}
+:root {
+  --bg-color: #080808;
+  --second-bg-color: #131313;
+  --text-color: white;
+  --main-color: #fbba59;
+}
+
+html {
+  font-size: 60%;
+  overflow-x: hidden;
+}
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 4rem 12% 4rem;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 3rem;
+  color: var(--text-color);
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.logo:hover {
+  transform: scale(1.1);
+}
+.logo span {
+  text-shadow: 0 0 25px var(--main-color);
+}
+.navbar a {
+  font-size: 1.8rem;
+  color: var(--text-color);
+  margin-left: 4rem;
+  font-weight: 500;
+  transition: 0.3s ease;
+  border-bottom: 3px solid transparent;
+}
+.navbar a:hover,
+.navbar a.active {
+  color: var(--main-color);
+  border-bottom: 3px solid var(--main-color);
+}
+#menu-icon {
+  font-size: 3.6rem;
+  color: var(--main-color);
+  display: none;
+}
+
+section {
+  min-height: 100vh;
+  padding: 10rem 12% 10rem;
+}
+.home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rem;
+}
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
+  text-align: left;
+  justify-content: center;
+  margin-top: 3rem;
+}
+span {
+  color: var(--main-color);
+}
+.logo span {
+  color: var(--main-color);
+}
+.home-content h3 {
+  margin-bottom: 2rem;
+  margin-top: 1rem;
+  font-size: 3.9rem;
+}
+.home-content h1 {
+  font-size: 7rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  line-height: 1;
+}
+.home-img {
+  border-radius: 45%;
+}
+.home-img img {
+  position: relative;
+  top: 3rem;
+  width: 23vw;
+  border-radius: 50%;
+  box-shadow: 0 0 25px var(--main-color);
+  cursor: pointer;
+  transition: 0.4s ease-in-out;
+}
+.home-img img:hover {
+  box-shadow: 0 0 25px var(--main-color), 0 0 50px var(--main-color),
+    0 0 100px var(--main-color);
+}
+.home-content p {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.8;
+  max-width: 1000px;
+}
+.social-icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  background: transparent;
+  border: 2px solid var(--main-color);
+  font-size: 2.5rem;
+  border-radius: 50%;
+  color: var(--main-color);
+  margin: 3rem 1.5rem 3rem 0;
+  transition: 0.3s ease-in-out;
+}
+.social-icons a:hover {
+  color: var(--text-color);
+  transform: scale(1.3) translateY(-5px);
+  box-shadow: 0 0 25px var(--main-color);
+  background-color: var(--main-color);
+}
+.btn {
+  display: inline-block;
+  padding: 1rem 2.8rem;
+  background: var(--main-color);
+  box-shadow: 0 0 25px var(--main-color);
+  border-radius: 4rem;
+  font-size: 1.6rem;
+  color: black;
+  border: 2px solid transparent;
+  letter-spacing: 0.1rem;
+  font-weight: 600;
+  transition: 0.3s ease-in-out;
+  cursor: pointer;
+}
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 50px var(--main-color);
+}
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.btn-group a:nth-of-type(2) {
+  background-color: black;
+  color: var(--main-color);
+  border: 2px solid var(--main-color);
+  box-shadow: 0 0 25px transparent;
+}
+.btn-group a:nth-of-type(2):hover {
+  box-shadow: 0 0 25px transparent;
+  background-color: var(--main-color);
+  color: black;
+}
+.text-animation {
+  font-size: 34px;
+  font-weight: 600;
+  min-width: 280px;
+}
+.text-animation span {
+  position: relative;
+}
+.text-animation span::before {
+  content: "Web developer";
+  color: var(--main-color);
+  animation: words 20s infinite;
+}
+.text-animation span::after {
+  content: "";
+  background-color: var(--bg-color);
+  position: absolute;
+  width: calc(100% + 8px);
+  height: 100%;
+  border-left: 3px solid var(--bg-color);
+  right: -8px;
+  animation: cursor 0.6s infinite, typing 20s steps(14) infinite;
+}
+@keyframes cursor {
+  to {
+    border-left: 2px solid var(--main-color);
+  }
+}
+@keyframes words {
+  0%,
+  20% {
+    content: "Frontend Designer";
+  }
+  21%,
+  40% {
+    content: "Graphical Designer";
+  }
+  41%,
+  60% {
+    content: "Web Designer";
+  }
+  61%,
+  80% {
+    content: "UI / UX Designer";
+  }
+  81%,
+  100% {
+    content: "Software Tester";
+  }
+}
+
+@keyframes typing {
+  10%,
+  15%,
+  30%,
+  35%,
+  50%,
+  70%,
+  90%,
+  95% {
+    width: 0;
+  }
+  5%,
+  20%,
+  25%,
+  40%,
+  45%,
+  60%,
+  65%,
+  80%,
+  85% {
+    width: calc(100% + 8px);
+  }
+}
+.heading {
+  font-size: 8rem;
+  text-align: center;
+  margin: 5rem 0;
+}
+.education {
+  padding: 100px 15px;
+  background: var(--second-bg-color);
+}
+.education h2 {
+  margin-bottom: 5rem;
+}
+.timeline-items {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  position: relative;
+}
+.timeline-items::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 100%;
+  background-color: var(--main-color);
+  left: calc(50% - 1px);
+}
+.timeline-item {
+  margin-bottom: 40px;
+  width: 100%;
+  position: relative;
+}
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+.timeline-item:nth-child(odd) {
+  padding-right: calc(50% + 30px);
+  text-align: right;
+}
+.timeline-item:nth-child(even) {
+  padding-left: calc(50% + 30px);
+}
+.timeline-dot {
+  height: 18px;
+  width: 18px;
+  background-color: var(--main-color);
+  position: absolute;
+  left: calc(50% - 7.6px);
+  top: 10px;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 0 8px var(--main-color);
+}
+
+.timeline-date {
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  margin: 6px 0 15px;
+}
+.timeline-content {
+  background-color: var(--bg-color);
+  border: 3px solid var(--main-color);
+  padding: 30px 50px;
+  border-radius: 4rem;
+  box-shadow: 0 0 10px var(--main-color);
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+.timeline-content:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px var(--main-color);
+}
+.timeline-content h3 {
+  font-size: 20px;
+  color: white;
+  margin: 0 0 10px;
+  font-weight: 500;
+}
+.timeline-content p {
+  color: white;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 22px;
+}
+::-webkit-scrollbar {
+  width: 15px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--main-color);
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--bg-color);
+  width: 50px;
+}
+
+.services {
+  background-color: var(--bg-color);
+}
+.services h2 {
+  margin-bottom: 5rem;
+  color: white;
+}
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+  gap: 2.5rem;
+}
+.service-box {
+  background-color: var(--main-color);
+  height: 300px;
+  border-radius: 3rem;
+  border: 5px solid transparent;
+  cursor: pointer;
+  transition: 0.4s ease-in-out;
+}
+.service-box:hover {
+  background: white;
+  color: black;
+  border: 5px solid var(--main-color);
+  transform: scale(1.03);
+}
+.service-box .service-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  max-height: 200px;
+  justify-content: left;
+  align-items: baseline;
+  padding: 5rem 5rem;
+}
+.service-info h4 {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 2;
+}
+.service-info p {
+  font-size: 1.5rem;
+  font-weight: 600;
+  max-height: none;
+  line-height: 1.7;
+  margin: auto;
+}
+.testimonials {
+  background: var(--second-bg-color);
+}
+.testimonials-box {
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  flex-direction: column;
+}
+.testimonials .heading {
+  margin-bottom: 5rem;
+}
+.testimonials-box img {
+  width: 15rem;
+  border-radius: 50%;
+  border: 3px solid var(--main-color);
+  box-shadow: 0 0 25px var(--main-color);
+}
+.wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+.testimonial-item {
+  min-height: 500px;
+  max-width: 480px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 2rem;
+  border: 3px solid rgba(238, 238, 238, 0.2);
+  margin: 0 2rem;
+  padding: 30px 60px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  color: white;
+  transition: 0.4s ease-in-out;
+}
+.testimonial-item:hover {
+  border: 3px solid var(--main-color);
+  transform: translate(-10px) scale(1.03);
+  box-shadow: 0 0 50px var(--main-color);
+}
+.testimonial-item h2 {
+  font-size: 2.8rem;
+}
+.testimonial-item p {
+  font-size: 1.7rem;
+}
+#star {
+  color: rgb(255, 217, 0);
+  font-size: 2rem;
+}
+.contact {
+  background-color: var(--second-bg-color);
+}
+.contact h2 {
+  margin-bottom: 3rem;
+  color: white;
+}
+.contact form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin: 5rem auto;
+  text-align: center;
+}
+.contact form .input-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.contact form .input-box input,
+.contact form textarea {
+  width: 100%;
+  padding: 2.5rem;
+  font-size: 1.8rem;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border-radius: 2rem;
+  border: 2px solid var(--main-color);
+  margin: 1.5rem 0;
+  resize: none;
+}
+.contact form .btn {
+  margin-top: 2rem;
+}
+.footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  padding: 40px 0;
+  background-color: var(--bg-color);
+}
+.footer .social {
+  text-align: center;
+  padding-bottom: 25px;
+  color: var(--main-color);
+}
+.footer .social a {
+  font-size: 25px;
+  color: var(--main-color);
+  border: 2px solid rgb(243, 169, 72);
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  display: inline-block;
+  text-align: center;
+  border-radius: 50%;
+  margin: 0 10px;
+  transition: all 0.3s ease-in-out;
+}
+.footer .social a:hover {
+  transform: scale(1.2) translate(-10px);
+  background-color: var(--main-color);
+  color: black;
+  box-shadow: 0 0 25px var(--main-color);
+}
+.footer ul {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 0;
+  text-align: center;
+}
+.footer ul li a {
+  color: white;
+  border-bottom: 3px solid transparent;
+  transition: 0.3s ease-in-out;
+}
+.footer ul li a:hover {
+  border-bottom: 3px solid var(--main-color);
+}
+.footer ul li {
+  display: inline-block;
+  padding: 0 15px;
+}
+.footer .copyright {
+  margin-top: 50px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--main-color);
+}
+::selection {
+  background: black;
+  color: var(--main-color);
+}
+
+/* Updated CSS for Skills Section - Matches Project Aesthetic */
+
+.skills-section {
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding: 10rem 12%;
+  text-align: center;
+}
+
+.heading-skill {
+  font-size: 8rem;
+  text-align: center;
+  margin: 6rem 0;
+}
+
+.heading-skill span {
+  color: var(--main-color);
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+}
+
+/* --- Bar Section --- */
+.skills-bar {
+  flex: 1;
+  max-width: 500px;
+  text-align: left;
+}
+
+.skills-bar h2 {
+  font-size: 3.4rem;
+  text-decoration: underline;
+  margin-bottom: 3rem;
+}
+
+.bar {
+  margin-bottom: 2.4rem;
+}
+
+.bar i {
+  font-size: 2.8rem;
+  margin-right: 10px;
+}
+
+.bar span {
+  display: inline-block;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 20px;
+}
+
+.progress {
+  height: 100%;
+  line-height: 20px;
+  color: #ffffff;
+  padding-left: 10px;
+  background: linear-gradient(90deg, rgb(240, 168, 51), rgb(9, 108, 103));
+  width: 0;
+}
+
+/* Progress widths (final positions) */
+.skills-animate .progress.html {
+  animation: fillHTML 1.5s ease forwards;
+}
+.skills-animate .progress.css {
+  animation: fillCSS 1.5s ease forwards;
+}
+.skills-animate .progress.js {
+  animation: fillJS 1.5s ease forwards;
+}
+.skills-animate .progress.react {
+  animation: fillReact 1.5s ease forwards;
+}
+
+@keyframes fillHTML {
+  to {
+    width: 85%;
+  }
+}
+@keyframes fillCSS {
+  to {
+    width: 65%;
+  }
+}
+@keyframes fillJS {
+  to {
+    width: 85%;
+  }
+}
+@keyframes fillReact {
+  to {
+    width: 65%;
+  }
+}
+
+/* --- Circle Section --- */
+.skills-circle {
+  flex: 1;
+  max-width: 500px;
+  text-align: center;
+}
+
+.skills-circle h2 {
+  font-size: 3.4rem;
+  text-decoration: underline;
+  margin-bottom: 3rem;
+}
+
+.circle-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.radial-bar {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.radial-bar svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: rotate(-90deg);
+}
+
+.radial-bar circle {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.radial-bar .progress-bar {
+  stroke: #000000;
+  stroke-dasharray: 502;
+  stroke-dashoffset: 0;
+}
+
+.radial-bar .path {
+  stroke: var(--main-color);
+  stroke-dasharray: 502;
+  stroke-dashoffset: 502;
+}
+
+.skills-animate .path:nth-child(2) {
+  animation: radialFill1 2s ease forwards;
+}
+.skills-animate .path:nth-child(4) {
+  animation: radialFill2 2s ease forwards;
+}
+.skills-animate .path:nth-child(6) {
+  animation: radialFill3 2s ease forwards;
+}
+.skills-animate .path:nth-child(8) {
+  animation: radialFill4 2s ease forwards;
+}
+
+@keyframes radialFill1 {
+  to {
+    stroke-dashoffset: 85;
+  } /* 85% */
+}
+@keyframes radialFill2 {
+  to {
+    stroke-dashoffset: 65;
+  } /* 65% */
+}
+@keyframes radialFill3 {
+  to {
+    stroke-dashoffset: 60;
+  } /* 60% */
+}
+@keyframes radialFill4 {
+  to {
+    stroke-dashoffset: 80;
+  } /* 80% */
+}
+
+.percentage,
+.text {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  left: 0;
+  color: white;
+}
+
+.percentage {
+  top: 70px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.text {
+  bottom: -25px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* Before scroll animation - hidden */
+.skills-bar .progress,
+.skills-circle .path {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s ease;
+}
+
+/* After scroll or click into view - visible */
+.skills-animate .progress,
+.skills-animate .path {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* course section css */
+.courses {
+  background-color: var(--second-bg-color);
+  padding: 8rem 12%;
+  text-align: center;
+}
+
+.courses .heading-courses {
+  font-size: 6.8rem;
+  color: var(--main-color);
+  margin-bottom: 7rem;
+}
+
+.courses-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4.8rem;
+}
+
+.course-card {
+  background-color: var(--bg-color);
+  border: 2px solid var(--main-color);
+  border-radius: 2rem;
+  overflow: hidden;
+  box-shadow: 0 0 15px var(--main-color);
+  transition: transform 0.3s ease-in-out;
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+}
+
+.course-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.course-info {
+  padding: 4rem;
+  color: var(--text-color);
+}
+
+.course-info h3 {
+  font-size: 2rem;
+  margin-bottom: -2rem;
+  height: 70px;
+}
+
+.badge {
+  display: inline-block;
+  margin: 0.3rem 0.6rem 1.2rem 0;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-top: 2.8rem;
+}
+
+.live {
+  background-color: crimson;
+  color: white;
+}
+.heading-courses span {
+  color: white;
+}
+
+.lang {
+  background-color: #444;
+  color: white;
+}
+
+.price {
+  margin-top: 3.6rem;
+  font-size: 2.4rem;
+  margin-bottom: 2.3rem;
+}
+
+.price .current {
+  color: var(--main-color);
+  font-weight: bold;
+  margin-right: 1.4rem;
+}
+
+.price .original {
+  text-decoration: line-through;
+  color: gray;
+  margin-right: 1rem;
+}
+
+.price .discount {
+  color: lightgreen;
+}
+
+.coming-soon .btn {
+  background-color: gray !important;
+  color: #222;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.network-graph {
+  position: relative;
+  height: 100vh;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.network-graph .heading {
+  z-index: 2;
+  font-size: 7rem;
+  color: white;
+  text-align: center;
+}
+
+#network-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+
+
+/* =========================================================
+   RESPONSIVE LAYOUT + CSS FIXES
+   Append this section after the original stylesheet.
+   Breakpoints adapt to viewport width, not device inches.
+   ========================================================= */
+
+/* Fix invalid declarations in the original stylesheet */
+.timeline-content p {
+  color: white;
+}
+
+.testimonial-item:hover {
+  border: 3px solid var(--main-color);
+}
+
+.footer .social a {
+  transition: all 0.3s ease-in-out;
+}
+
+.service-info p {
+  max-height: none;
+}
+
+/* Global layout safety */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 10rem;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+section,
+.home,
+.home-content,
+.home-img,
+.services-container,
+.wrapper,
+.skills-container,
+.courses-container {
+  min-width: 0;
+}
+
+/* Fluid desktop sizing: suitable for MacBook, laptops and monitors */
+.header {
+  padding: 2.5rem clamp(2.4rem, 6vw, 12rem);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+}
+
+.navbar a {
+  margin-left: clamp(1.5rem, 2.5vw, 4rem);
+}
+
+section {
+  padding-left: clamp(2.4rem, 8vw, 12%);
+  padding-right: clamp(2.4rem, 8vw, 12%);
+}
+
+.home {
+  gap: clamp(3rem, 7vw, 15rem);
+}
+
+.home-content {
+  flex: 1 1 55%;
+  min-width: 0;
+}
+
+.home-content h1 {
+  font-size: clamp(4.8rem, 5.2vw, 7rem);
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.home-content h3 {
+  font-size: clamp(2.5rem, 3vw, 3.9rem);
+}
+
+.home-content p {
+  width: 100%;
+}
+
+.home-img {
+  flex: 0 1 40%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-img img {
+  display: block;
+  top: 0;
+  width: clamp(19rem, 23vw, 36rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.text-animation {
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(2.2rem, 2.5vw, 3.4rem);
+  overflow-wrap: anywhere;
+}
+
+.heading,
+.heading-skill {
+  font-size: clamp(4rem, 5.5vw, 8rem);
+  line-height: 1.15;
+}
+
+.timeline-content {
+  overflow-wrap: anywhere;
+}
+
+.services-container {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-box {
+  height: auto;
+  min-height: 30rem;
+}
+
+.service-box .service-info {
+  max-height: none;
+  height: 100%;
+  padding: clamp(2rem, 3vw, 5rem);
+}
+
+.service-info p {
+  margin: 0;
+}
+
+.wrapper {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.testimonial-item {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(2rem, 3vw, 4rem);
+  min-height: 42rem;
+  overflow-wrap: anywhere;
+}
+
+.contact form {
+  width: 100%;
+  max-width: 110rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact form .input-box {
+  width: 100%;
+  gap: 0 1.5rem;
+}
+
+.contact form .input-box input,
+.contact form textarea {
+  min-width: 0;
+}
+
+.skills-section,
+.courses {
+  padding-left: clamp(2.4rem, 8vw, 12%);
+  padding-right: clamp(2.4rem, 8vw, 12%);
+}
+
+.skills-container {
+  align-items: flex-start;
+  gap: clamp(3rem, 5vw, 5rem);
+}
+
+.skills-bar,
+.skills-circle {
+  min-width: 0;
+  flex: 1 1 35rem;
+}
+
+.circle-box {
+  gap: clamp(2rem, 3vw, 4rem);
+}
+
+.radial-bar {
+  flex: 0 0 16rem;
+}
+
+.radial-bar svg {
+  width: 16rem;
+  height: 16rem;
+}
+
+.courses-container {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: clamp(2rem, 3vw, 4.8rem);
+}
+
+.course-card {
+  min-width: 0;
+}
+
+.course-card img {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 15vw, 22rem);
+  object-fit: cover;
+}
+
+.course-info {
+  padding: clamp(2rem, 3vw, 4rem);
+}
+
+.course-info h3 {
+  height: auto;
+  min-height: 5rem;
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  margin-top: 1rem;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.network-graph {
+  min-height: 65rem;
+  height: 100svh;
+}
+
+.network-graph .heading {
+  max-width: 100%;
+  padding: 0 2rem;
+  overflow-wrap: anywhere;
+}
+
+#network-canvas {
+  display: block;
+}
+
+/* Medium laptops and tablets in landscape */
+@media (max-width: 1100px) {
+  .header {
+    padding: 2rem 5%;
+  }
+
+  .navbar a {
+    margin-left: 2rem;
+    font-size: 1.6rem;
+  }
+
+  .home {
+    gap: 4rem;
+  }
+
+  .home-content h1 {
+    font-size: clamp(4.5rem, 6vw, 6.2rem);
+  }
+
+  .home-img img {
+    width: clamp(20rem, 30vw, 30rem);
+  }
+
+  .timeline-content {
+    padding: 2.5rem 3rem;
+  }
+
+  .testimonial-item {
+    min-height: 40rem;
+  }
+
+  .services-container {
+    gap: 2rem;
+  }
+}
+
+/* Tablet portrait and mobile navigation */
+@media (max-width: 768px) {
+  html {
+    font-size: 55%;
+    scroll-padding-top: 8rem;
+  }
+
+  .header {
+    min-height: 7.5rem;
+    padding: 1.5rem 5%;
+  }
+
+  .logo {
+    font-size: 2.6rem;
+  }
+
+  #menu-icon {
+    display: block;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  /* JavaScript should toggle .active on .navbar */
+  .navbar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 5%;
+    background: rgba(0, 0, 0, 0.97);
+    backdrop-filter: blur(12px);
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: max-height 0.35s ease, opacity 0.25s ease,
+      visibility 0.25s ease, padding 0.35s ease;
+  }
+
+  .navbar.active {
+    max-height: 80vh;
+    padding: 1rem 5% 2rem;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar a {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 1.4rem 0;
+    font-size: 1.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  section {
+    min-height: auto;
+    padding: 9rem 5% 7rem;
+  }
+
+  .home {
+    min-height: calc(100svh - 7.5rem);
+    flex-direction: column-reverse;
+    justify-content: center;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .home-content {
+    width: 100%;
+    flex: none;
+    align-items: center;
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .home-content h1 {
+    font-size: clamp(4.5rem, 9vw, 6.5rem);
+  }
+
+  .home-content h3 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .home-content p {
+    max-width: 65rem;
+    font-size: 1.6rem;
+  }
+
+  .home-img {
+    flex: none;
+  }
+
+  .home-img img {
+    width: clamp(19rem, 36vw, 28rem);
+  }
+
+  .text-animation {
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+  }
+
+  .btn-group {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .education {
+    padding: 8rem 5%;
+  }
+
+  /* One-sided timeline prevents cramped two-column cards */
+  .timeline-items {
+    padding-left: 3.5rem;
+  }
+
+  .timeline-items::before {
+    left: 1rem;
+  }
+
+  .timeline-item,
+  .timeline-item:nth-child(odd),
+  .timeline-item:nth-child(even) {
+    width: 100%;
+    padding: 0 0 0 2rem;
+    text-align: left;
+  }
+
+  .timeline-dot {
+    left: 0.1rem;
+  }
+
+  .timeline-content {
+    padding: 2.5rem;
+    border-radius: 2.5rem;
+  }
+
+  .timeline-content p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .services-container {
+    grid-template-columns: 1fr;
+  }
+
+  .service-box {
+    min-height: 0;
+  }
+
+  .service-box .service-info {
+    padding: 3rem;
+  }
+
+  .service-info p {
+    font-size: 1.6rem;
+    line-height: 1.7;
+  }
+
+  .wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .testimonial-item {
+    min-height: 0;
+    padding: 2.5rem;
+  }
+
+  .contact form {
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 65rem;
+  }
+
+  .contact form .input-box {
+    width: 100%;
+  }
+
+  .contact form .input-box input,
+  .contact form textarea {
+    padding: 1.8rem;
+    font-size: 1.6rem;
+  }
+
+  .skills-section,
+  .courses {
+    padding: 8rem 5%;
+  }
+
+  .skills-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .skills-bar,
+  .skills-circle {
+    width: 100%;
+    max-width: 60rem;
+  }
+
+  .courses .heading-courses {
+    font-size: clamp(4rem, 8vw, 6rem);
+    margin-bottom: 4rem;
+  }
+
+  .courses-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .network-graph {
+    min-height: 55rem;
+    height: 70svh;
+  }
+
+  .network-graph .heading {
+    font-size: clamp(4rem, 8vw, 6rem);
+  }
+}
+
+/* Mobile phones */
+@media (max-width: 576px) {
+  html {
+    font-size: 52%;
+  }
+
+  section {
+    padding: 8rem 5% 6rem;
+  }
+
+  .home {
+    gap: 2.5rem;
+  }
+
+  .home-content h1 {
+    font-size: clamp(3.8rem, 10vw, 5.2rem);
+    line-height: 1.1;
+  }
+
+  .home-content h3 {
+    font-size: 2.5rem;
+  }
+
+  .home-content p {
+    font-size: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .home-img img {
+    width: clamp(17rem, 52vw, 23rem);
+  }
+
+  .text-animation {
+    min-width: 0;
+    font-size: 2.2rem;
+  }
+
+  .btn-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .btn-group .btn {
+    width: min(100%, 30rem);
+    text-align: center;
+  }
+
+  .social-icons a {
+    width: 4.2rem;
+    height: 4.2rem;
+    font-size: 2.1rem;
+    margin: 2rem 0.7rem;
+  }
+
+  .heading,
+  .heading-skill {
+    font-size: clamp(3.8rem, 10vw, 4.8rem);
+    margin: 3rem 0;
+  }
+
+  .education {
+    padding: 7rem 5%;
+  }
+
+  .timeline-items {
+    padding-left: 2.8rem;
+  }
+
+  .timeline-content {
+    padding: 2rem;
+    border-radius: 2rem;
+  }
+
+  .timeline-date {
+    font-size: 1.7rem;
+  }
+
+  .timeline-content h3 {
+    font-size: 1.8rem;
+  }
+
+  .timeline-content p {
+    font-size: 1.4rem;
+  }
+
+  .service-box .service-info {
+    padding: 2.5rem;
+  }
+
+  .service-info h4 {
+    font-size: 2.5rem;
+  }
+
+  .testimonial-item {
+    padding: 2.5rem 2rem;
+  }
+
+  .testimonial-item h2 {
+    font-size: 2.4rem;
+  }
+
+  .testimonial-item p {
+    font-size: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .contact form {
+    margin: 3rem auto;
+  }
+
+  .contact form .input-box {
+    flex-direction: column;
+  }
+
+  .contact form .input-box input,
+  .contact form textarea {
+    padding: 1.6rem;
+    font-size: 1.5rem;
+  }
+
+  .skills-section,
+  .courses {
+    padding: 7rem 5%;
+  }
+
+  .skills-bar h2,
+  .skills-circle h2 {
+    font-size: 2.8rem;
+  }
+
+  .bar span {
+    font-size: 1.6rem;
+  }
+
+  .circle-box {
+    gap: 3.5rem;
+  }
+
+  .radial-bar {
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .radial-bar svg {
+    width: 14rem;
+    height: 14rem;
+  }
+
+  .percentage {
+    top: 5.8rem;
+    font-size: 1.8rem;
+  }
+
+  .text {
+    bottom: -2.5rem;
+    font-size: 1.5rem;
+  }
+
+  .courses .heading-courses {
+    font-size: clamp(3.6rem, 10vw, 4.5rem);
+    margin-bottom: 3.5rem;
+  }
+
+  .courses-container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .course-card img {
+    height: 19rem;
+  }
+
+  .course-info {
+    padding: 2.5rem;
+  }
+
+  .course-info h3 {
+    min-height: 0;
+    font-size: 2.1rem;
+  }
+
+  .price {
+    font-size: 2.1rem;
+  }
+
+  .network-graph {
+    min-height: 45rem;
+    height: 60svh;
+  }
+
+  .network-graph .heading {
+    font-size: clamp(3.5rem, 10vw, 4.5rem);
+  }
+
+  .footer {
+    padding: 3rem 1.5rem;
+  }
+
+  .footer .social a {
+    margin: 0 0.5rem;
+  }
+
+  .footer ul {
+    font-size: 1.5rem;
+  }
+
+  .footer ul li {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .footer .copyright {
+    margin-top: 3rem;
+    padding: 0 1rem;
+    font-size: 1.4rem;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  html {
+    font-size: 48%;
+  }
+
+  .header {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .home-content h1 {
+    font-size: 3.6rem;
+  }
+
+  .home-img img {
+    width: 16rem;
+  }
+
+  .timeline-content {
+    padding: 1.6rem;
+  }
+
+  .circle-box {
+    gap: 3rem;
+  }
+
+  .radial-bar,
+  .radial-bar svg {
+    width: 12.5rem;
+    height: 12.5rem;
+  }
+
+  .percentage {
+    top: 5.2rem;
+  }
+
+  .footer ul li {
+    padding: 0.5rem;
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* =========================================================
+   RADIAL SKILL RINGS â€” FIXED
+   Assumes each .radial-bar contains an SVG with two circles:
+   the first is the track and the second has class="path".
+   Circle radius in the SVG should be 70 for a 160x160 viewBox.
+   ========================================================= */
+
+.radial-bar {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  flex: 0 0 160px;
+}
+
+.radial-bar svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.radial-bar circle {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+/* A 70px radius gives a circumference of approximately 439.82px. */
+.radial-bar .progress-bar {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-dasharray: 440;
+  stroke-dashoffset: 0;
+}
+
+.radial-bar .path {
+  stroke: var(--main-color);
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  opacity: 0;
+  transform: none;
+  transition: none;
+}
+
+/* Animate each ring independently; do not use circle nth-child selectors. */
+.skills-animate .radial-bar:nth-child(1) .path {
+  animation: skillRing85 1.6s ease-out forwards;
+}
+
+.skills-animate .radial-bar:nth-child(2) .path {
+  animation: skillRing65 1.6s ease-out forwards;
+}
+
+.skills-animate .radial-bar:nth-child(3) .path {
+  animation: skillRing60 1.6s ease-out forwards;
+}
+
+.skills-animate .radial-bar:nth-child(4) .path {
+  animation: skillRing80 1.6s ease-out forwards;
+}
+
+@keyframes skillRing85 {
+  from { stroke-dashoffset: 440; opacity: 1; }
+  to   { stroke-dashoffset: 66; opacity: 1; }
+}
+
+@keyframes skillRing65 {
+  from { stroke-dashoffset: 440; opacity: 1; }
+  to   { stroke-dashoffset: 154; opacity: 1; }
+}
+
+@keyframes skillRing60 {
+  from { stroke-dashoffset: 440; opacity: 1; }
+  to   { stroke-dashoffset: 176; opacity: 1; }
+}
+
+@keyframes skillRing80 {
+  from { stroke-dashoffset: 440; opacity: 1; }
+  to   { stroke-dashoffset: 88; opacity: 1; }
+}
+
+/* Keep percentage labels centered over their own rings. */
+.radial-bar .percentage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  color: var(--text-color);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Skill names sit below each ring without overlapping the next row. */
+.radial-bar .text {
+  position: absolute;
+  top: calc(100% + 1.2rem);
+  bottom: auto;
+  left: 50%;
+  width: max-content;
+  max-width: 150%;
+  transform: translateX(-50%);
+  color: var(--text-color);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Respect reduced-motion settings while still showing the final values. */
+@media (prefers-reduced-motion: reduce) {
+  .skills-animate .radial-bar:nth-child(1) .path { stroke-dashoffset: 66; opacity: 1; animation: none; }
+  .skills-animate .radial-bar:nth-child(2) .path { stroke-dashoffset: 154; opacity: 1; animation: none; }
+  .skills-animate .radial-bar:nth-child(3) .path { stroke-dashoffset: 176; opacity: 1; animation: none; }
+  .skills-animate .radial-bar:nth-child(4) .path { stroke-dashoffset: 88; opacity: 1; animation: none; }
+}

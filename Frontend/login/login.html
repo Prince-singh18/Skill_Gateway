@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register</title>
+
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/Frontend/login/login-register.css" />
+  <link rel="stylesheet" href="/Frontend/loader/global-loader.css" />
+  <script src="/Frontend/loader/global-loader.js" defer></script>
+
+  <style>
+    .hidden,
+    .form-box.hidden {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    .form-message {
+      min-height: 18px;
+      margin-top: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button class="back-btn" id="pageBackBtn" type="button">
+    ← Back
+  </button>
+
+  <div class="wrapper" id="authWrapper">
+
+    <!-- LOGIN -->
+    <div class="form-box login" id="loginPanel">
+
+      <h2>Login</h2>
+
+      <form id="loginForm">
+
+        <div class="input-box">
+          <input type="email" name="email" required autocomplete="email" />
+          <label>Email</label>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password"
+          />
+          <label>Password</label>
+        </div>
+
+        <div class="remember-forgot">
+          <label>
+            <input type="checkbox" name="remember" />
+            Remember me
+          </label>
+
+          <a href="#" id="forgotLink">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn" id="loginBtn">
+          Login
+        </button>
+
+        <div style="margin:15px 0;display:flex;align-items:center;gap:10px;">
+          <hr style="flex:1" />
+          <span style="font-size:12px;color:#aaa">OR</span>
+          <hr style="flex:1" />
+        </div>
+
+        <!-- GOOGLE LOGIN -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:10px;">
+
+          <a
+            href="/auth/google"
+            style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px;background:#fff;color:#444;border:1px solid #ccc;border-radius:5px;text-decoration:none;font-weight:500;font-size:14px;box-sizing:border-box;"
+          >
+            <img
+              src="https://developers.google.com/identity/images/g-logo.png"
+              alt="Google"
+              style="width:20px;height:20px"
+            />
+            Continue with Google
+          </a>
+
+        </div>
+
+        <div class="switch-form">
+          Don't have an account?
+          <a href="#" id="registerLink">Register</a>
+        </div>
+
+        <div
+          id="loginMessage"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </form>
+    </div>
+
+
+    <!-- REGISTER -->
+    <div class="form-box register hidden" id="registerPanel">
+
+      <h2>Register</h2>
+
+      <form id="registerForm">
+
+        <div class="input-box">
+          <input type="text" name="username" required autocomplete="name" />
+          <label>Username</label>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="email"
+            id="regEmail"
+            name="email"
+            required
+            autocomplete="email"
+          />
+          <label>Email</label>
+        </div>
+
+        <div class="input-box">
+          <input
+            type="password"
+            name="password"
+            id="regPassword"
+            required
+            autocomplete="new-password"
+          />
+          <label>Password</label>
+        </div>
+
+        <button type="submit" class="btn" id="registerBtn">
+          Register
+        </button>
+
+        <div class="switch-form">
+          Already have an account?
+          <a href="#" id="loginLink">Login</a>
+        </div>
+
+        <div
+          id="registerMessage"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </form>
+    </div>
+
+
+    <!-- FORGOT PASSWORD -->
+    <div class="form-box forgot hidden" id="forgotPanel">
+
+      <h2>Reset Password</h2>
+
+      <form id="forgotForm">
+
+        <div class="input-box">
+          <input
+            type="email"
+            id="fpEmail"
+            required
+            autocomplete="email"
+          />
+          <label>Email</label>
+        </div>
+
+        <button class="btn" type="button" id="sendOtpBtn">
+          Send OTP
+        </button>
+
+        <div class="input-box hidden" id="otpBox">
+          <input
+            type="text"
+            id="fpOtp"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+          />
+          <label>Enter OTP</label>
+        </div>
+
+        <div class="input-box hidden" id="newPassBox">
+          <input
+            type="password"
+            id="fpNewPass"
+            autocomplete="new-password"
+          />
+          <label>New Password</label>
+        </div>
+
+        <button
+          class="btn hidden"
+          type="button"
+          id="resetBtn"
+        >
+          Reset Password
+        </button>
+
+        <div
+          id="fpMsg"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <div class="switch-form">
+          <a href="#" id="backToLoginLink">
+            Back to Login
+          </a>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+
+  <!-- MAIN JAVASCRIPT -->
+  <script>
+
+    const API_BASE = "";
+
+    const loginPanel = document.getElementById("loginPanel");
+    const registerPanel = document.getElementById("registerPanel");
+    const forgotPanel = document.getElementById("forgotPanel");
+
+
+    // HIDE ALL PANELS
+    function hideAllPanels() {
+
+      loginPanel.classList.add("hidden");
+      registerPanel.classList.add("hidden");
+      forgotPanel.classList.add("hidden");
+
+    }
+
+
+    // CLEAR MESSAGES
+    function clearMessages() {
+
+      document.getElementById("loginMessage").textContent = "";
+      document.getElementById("registerMessage").textContent = "";
+      document.getElementById("fpMsg").textContent = "";
+
+    }
+
+
+    // SHOW LOGIN
+    function showLogin() {
+
+      hideAllPanels();
+
+      loginPanel.classList.remove("hidden");
+
+      clearMessages();
+
+    }
+
+
+    // SHOW REGISTER
+    function showRegister() {
+
+      hideAllPanels();
+
+      registerPanel.classList.remove("hidden");
+
+      clearMessages();
+
+    }
+
+
+    // SHOW FORGOT PASSWORD
+    function showForgot() {
+
+      hideAllPanels();
+
+      forgotPanel.classList.remove("hidden");
+
+      clearMessages();
+
+    }
+
+
+    // GLOBAL FUNCTIONS
+    window.showLogin = showLogin;
+    window.showRegister = showRegister;
+    window.showForgot = showForgot;
+
+
+    // BUTTON EVENTS
+    document.getElementById("forgotLink").addEventListener("click", (e) => {
+
+      e.preventDefault();
+
+      showForgot();
+
+    });
+
+
+    document.getElementById("registerLink").addEventListener("click", (e) => {
+
+      e.preventDefault();
+
+      showRegister();
+
+    });
+
+
+    document.getElementById("loginLink").addEventListener("click", (e) => {
+
+      e.preventDefault();
+
+      showLogin();
+
+    });
+
+
+    document.getElementById("backToLoginLink").addEventListener("click", (e) => {
+
+      e.preventDefault();
+
+      showLogin();
+
+    });
+
+
+    // PAGE BACK BUTTON
+    document.getElementById("pageBackBtn").addEventListener("click", () => {
+
+      if (
+        !registerPanel.classList.contains("hidden") ||
+        !forgotPanel.classList.contains("hidden")
+      ) {
+
+        showLogin();
+
+        return;
+
+      }
+
+      if (window.history.length > 1) {
+
+        window.history.back();
+
+      } else {
+
+        window.location.href =
+          `${API_BASE}/Frontend/course/home.html`;
+
+      }
+
+    });
+
+
+    // JSON RESPONSE HANDLER
+    async function readJsonResponse(response) {
+
+      const raw = await response.text();
+
+      try {
+
+        return raw ? JSON.parse(raw) : {};
+
+      } catch {
+
+        throw new Error(
+          "The server returned an invalid response. Please try again."
+        );
+
+      }
+
+    }
+
+
+    // LOGIN
+    document.getElementById("loginForm").addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const form = event.currentTarget;
+
+      const message = document.getElementById("loginMessage");
+
+      const button = document.getElementById("loginBtn");
+
+      const data = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
+      delete data.remember;
+
+      message.textContent = "";
+
+      button.disabled = true;
+
+      try {
+
+        const response = await fetch(`${API_BASE}/login`, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          credentials: "include",
+
+          body: JSON.stringify(data)
+
+        });
+
+        const result = await readJsonResponse(response);
+
+        if (response.ok && result.success) {
+
+          message.style.color = "lightgreen";
+
+          message.textContent =
+            "Login successful! Redirecting...";
+
+        window.location.href = result.redirect || "/Frontend/course/home.html";
+
+        } else {
+
+          message.style.color = "red";
+
+          message.textContent =
+            result.message || "Login failed. Please check your details.";
+
+        }
+
+      } catch (error) {
+
+        console.error("Login error:", error);
+
+        message.style.color = "red";
+
+        message.textContent =
+          error.message || "Network error. Please try again.";
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+
+    });
+
+
+    // REGISTER
+    document.getElementById("registerForm").addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const form = event.currentTarget;
+
+      const message = document.getElementById("registerMessage");
+
+      const button = document.getElementById("registerBtn");
+
+      const data = Object.fromEntries(
+        new FormData(form).entries()
+      );
+
+      message.textContent = "";
+
+      button.disabled = true;
+
+      try {
+
+        const response = await fetch(`${API_BASE}/register`, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          credentials: "include",
+
+          body: JSON.stringify(data)
+
+        });
+
+        const result = await readJsonResponse(response);
+
+        if (response.ok && result.success) {
+
+          message.style.color = "lightgreen";
+
+          message.textContent =
+            result.message || "Registered successfully!";
+
+          setTimeout(showLogin, 1500);
+
+        } else {
+
+          message.style.color = "red";
+
+          message.textContent =
+            result.message || "Registration failed.";
+
+        }
+
+      } catch (error) {
+
+        console.error("Registration error:", error);
+
+        message.style.color = "red";
+
+        message.textContent =
+          error.message || "Network error. Please try again.";
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+
+    });
+
+
+    // SEND OTP
+    document.getElementById("sendOtpBtn").addEventListener("click", async () => {
+
+      const emailInput = document.getElementById("fpEmail");
+
+      const message = document.getElementById("fpMsg");
+
+      const button = document.getElementById("sendOtpBtn");
+
+      const email = emailInput.value.trim();
+
+      message.textContent = "";
+
+      if (!email || !emailInput.checkValidity()) {
+
+        message.style.color = "red";
+
+        message.textContent =
+          "Please enter a valid email address.";
+
+        emailInput.focus();
+
+        return;
+
+      }
+
+      button.disabled = true;
+
+      try {
+
+        const response = await fetch(`${API_BASE}/forgot-password`, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({ email })
+
+        });
+
+        const result = await readJsonResponse(response);
+
+        if (response.ok && result.success) {
+
+          message.style.color = "lightgreen";
+
+          message.textContent =
+            "OTP sent to your email.";
+
+          document.getElementById("otpBox")
+            .classList.remove("hidden");
+
+          document.getElementById("newPassBox")
+            .classList.remove("hidden");
+
+          document.getElementById("resetBtn")
+            .classList.remove("hidden");
+
+        } else {
+
+          message.style.color = "red";
+
+          message.textContent =
+            result.message || "Could not send OTP.";
+
+        }
+
+      } catch (error) {
+
+        console.error("Send OTP error:", error);
+
+        message.style.color = "red";
+
+        message.textContent =
+          error.message || "Network error. Please try again.";
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+
+    });
+
+
+    // RESET PASSWORD
+    document.getElementById("resetBtn").addEventListener("click", async () => {
+
+      const email = document.getElementById("fpEmail").value.trim();
+
+      const otp = document.getElementById("fpOtp").value.trim();
+
+      const password = document.getElementById("fpNewPass").value;
+
+      const message = document.getElementById("fpMsg");
+
+      const button = document.getElementById("resetBtn");
+
+      message.textContent = "";
+
+      if (!otp || !password) {
+
+        message.style.color = "red";
+
+        message.textContent =
+          "Please enter the OTP and your new password.";
+
+        return;
+
+      }
+
+      button.disabled = true;
+
+      try {
+
+        const response = await fetch(`${API_BASE}/reset-password`, {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify({
+            email,
+            otp,
+            password
+          })
+
+        });
+
+        const result = await readJsonResponse(response);
+
+        if (response.ok && result.success) {
+
+          message.style.color = "lightgreen";
+
+          message.textContent =
+            "Password reset successful! Returning to login...";
+
+          setTimeout(showLogin, 1200);
+
+        } else {
+
+          message.style.color = "red";
+
+          message.textContent =
+            result.message || "Password reset failed.";
+
+        }
+
+      } catch (error) {
+
+        console.error("Reset password error:", error);
+
+        message.style.color = "red";
+
+        message.textContent =
+          error.message || "Network error. Please try again.";
+
+      } finally {
+
+        button.disabled = false;
+
+      }
+
+    });
+
+  </script>
+
+
+  <!-- FIREBASE INITIALIZATION -->
+  <script type="module">
+
+    import {
+      initializeApp
+    } from "https://www.gstatic.com/firebasejs/10.3.1/firebase-app.js";
+
+    import {
+      getAuth
+    } from "https://www.gstatic.com/firebasejs/10.3.1/firebase-auth.js";
+
+    import {
+      getAnalytics
+    } from "https://www.gstatic.com/firebasejs/10.3.1/firebase-analytics.js";
+
+
+    const firebaseConfig = {
+
+      apiKey: "AIzaSyBAArDl47slDuIt5VlM0AWmwX_xLoMMZ2E",
+
+      authDomain: "mywebapp-62407.firebaseapp.com",
+
+      projectId: "mywebapp-62407",
+
+      storageBucket: "mywebapp-62407.appspot.com",
+
+      messagingSenderId: "106287013769",
+
+      appId: "1:106287013769:web:6a3512652b507cf2d60b58",
+
+      measurementId: "G-Z4BDDSCHLS"
+
+    };
+
+
+    const app = initializeApp(firebaseConfig);
+
+    const auth = getAuth(app);
+
+    try {
+
+      getAnalytics(app);
+
+    } catch (error) {
+
+      console.warn(
+        "Analytics error (ignored):",
+        error.message
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Panel - Skill Gateway</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/Frontend/loader/global-loader.css" />
+    <script src="/Frontend/loader/global-loader.js" defer></script>
+
+    <style>
+      
+:root {
+  --page-bg: #050814;
+  --card-bg: #0b1020;
+  --card-elevated: #101a30;
+  --border: rgba(148, 163, 184, 0.2);
+  --text: #e5e7eb;
+  --text-soft: #9ca3af;
+  --accent: #06b6d4;
+  --accent-strong: #22d3ee;
+  --danger: #f97373;
+  --success: #4ade80;
+  --warning: #facc15;
+  --radius: 16px;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: clamp(10px, 2vw, 28px);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter",
+    "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at top left,
+      rgba(6, 182, 212, 0.09), transparent 38%),
+    var(--page-bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+#app {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.admin-box {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 30px);
+  background: linear-gradient(145deg,
+    rgba(15, 23, 42, 0.98),
+    rgba(8, 14, 28, 0.98));
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+#loginBox {
+  width: 100%;
+  max-width: 430px;
+  margin: clamp(40px, 12vh, 120px) auto;
+  text-align: center;
+}
+
+#loginBox h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  margin-bottom: 8px;
+}
+
+#loginBox p {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.form-field {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #030712;
+  color: var(--text);
+  font-size: 16px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.13);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 24px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#loginBox .btn-primary {
+  width: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 25px rgba(6, 182, 212, 0.25);
+}
+
+.btn-secondary,
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  background: #172238;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.logout-btn {
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.08);
+  color: #fecaca;
+}
+
+.logout-btn:hover {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+#dashboardBox {
+  display: none;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #22c55e, #06b6d4);
+  color: #020617;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.brand-title {
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-weight: 750;
+}
+
+.brand-subtitle {
+  margin-top: 4px;
+  color: var(--text-soft);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 7px;
+  width: 100%;
+  max-width: 100%;
+  margin: 16px 0 22px;
+  padding: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: rgba(2, 6, 23, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #164e63 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tab-btn:hover {
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--accent-strong);
+}
+
+.tab-btn.active {
+  border-color: rgba(34, 211, 238, 0.3);
+  background: rgba(6, 182, 212, 0.13);
+  color: var(--accent-strong);
+}
+
+section {
+  width: 100%;
+  min-width: 0;
+  margin-top: 14px;
+}
+
+section h3 {
+  margin-bottom: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-elevated);
+}
+
+.flex-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.message-item {
+  min-width: 0;
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.75);
+  transition: border-color 0.2s ease;
+}
+
+.message-item:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.msg-header {
+  margin-bottom: 10px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.msg-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 10px;
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.msg-details strong {
+  color: var(--text);
+  margin-right: 5px;
+}
+
+.msg-body {
+  color: #dbeafe;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  max-height: 65vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #070d1b;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #111c31;
+}
+
+thead th {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--border);
+  color: #cbd5e1;
+  font-weight: 650;
+  text-align: left;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  vertical-align: middle;
+  line-height: 1.5;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.35);
+}
+
+tbody tr:hover {
+  background: rgba(6, 182, 212, 0.07);
+}
+
+td a {
+  color: var(--accent-strong);
+  overflow-wrap: anywhere;
+}
+
+.amount-cell {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  border-color: rgba(250, 204, 21, 0.4);
+  background: rgba(250, 204, 21, 0.1);
+  color: var(--warning);
+}
+
+.status-approved {
+  border-color: rgba(74, 222, 128, 0.4);
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--success);
+}
+
+.status-rejected {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fecaca;
+}
+
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(148, 163, 184, 0.2);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-box {
+  position: relative;
+  width: min(100%, 650px);
+  max-height: 85vh;
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: #0b1222;
+  box-shadow: var(--shadow);
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #172238;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-content-body {
+  overflow-wrap: anywhere;
+}
+
+.modal-content-body p {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.modal-content-body strong {
+  color: white;
+}
+
+.toast {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  max-width: calc(100vw - 40px);
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #111c31;
+  color: white;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  box-shadow: var(--shadow);
+}
+
+.toast-success {
+  border-color: rgba(74, 222, 128, 0.6);
+  color: #bbf7d0;
+}
+
+.toast-error {
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #fecaca;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+#app,
+.admin-box,
+.card,
+section,
+.message-item,
+.table-wrapper {
+  min-width: 0;
+}
+
+.brand-title,
+.brand-subtitle,
+.msg-details,
+.msg-body {
+  overflow-wrap: anywhere;
+}
+
+/* Large monitors: 1440px and above */
+@media (min-width: 1440px) {
+  #app {
+    max-width: 1700px;
+  }
+
+  .admin-box {
+    padding: 32px;
+  }
+
+  table {
+    font-size: 0.88rem;
+  }
+
+  thead th,
+  tbody td {
+    padding: 15px 18px;
+  }
+}
+
+/* MacBooks and normal laptops */
+@media (min-width: 769px) and (max-width: 1439px) {
+  #app {
+    max-width: 1400px;
+  }
+
+  .admin-box {
+    padding: clamp(18px, 2vw, 28px);
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  body {
+    padding: 12px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+  }
+
+  .table-wrapper {
+    max-height: 60vh;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  body {
+    padding: 8px;
+  }
+
+  .admin-box {
+    padding: 15px 12px;
+    border-radius: 15px;
+  }
+
+  #loginBox {
+    margin: 12vh auto 0;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .dashboard-header > button {
+    align-self: flex-start;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .tab-nav {
+    margin: 12px 0 18px;
+    border-radius: 11px;
+  }
+
+  .tab-btn {
+    min-height: 42px;
+    padding: 10px 13px;
+    font-size: 0.78rem;
+  }
+
+  section h3 {
+    font-size: 0.98rem;
+  }
+
+  .message-item {
+    padding: 13px;
+  }
+
+  .msg-details {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .table-wrapper {
+    max-height: 55vh;
+    border-radius: 10px;
+  }
+
+  table {
+    min-width: 700px;
+    font-size: 0.76rem;
+  }
+
+  thead th,
+  tbody td {
+    padding: 11px 10px;
+  }
+
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  .modal-box {
+    max-height: 88dvh;
+    padding: 17px;
+  }
+
+  .toast {
+    left: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 20px);
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  body {
+    padding: 5px;
+  }
+
+  .admin-box {
+    padding: 12px 9px;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.68rem;
+  }
+
+  .tab-btn {
+    padding: 9px 11px;
+    font-size: 0.74rem;
+  }
+
+  .btn-secondary,
+  .logout-btn {
+    padding: 8px 11px;
+    font-size: 0.74rem;
+  }
+}
+
+/* Landscape phones */
+@media (max-height: 500px) and (orientation: landscape) {
+  body {
+    align-items: flex-start;
+  }
+
+  .table-wrapper {
+    max-height: 55vh;
+  }
+
+  .modal-box {
+    max-height: 90dvh;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <!-- LOGIN BOX -->
+      <div id="loginBox" class="admin-box">
+        <h2>Admin Login</h2>
+        <p>Use your admin credentials to manage Skill Gateway data.</p>
+
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input type="text" id="username" autocomplete="off" />
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="off" />
+        </div>
+
+        <button class="btn-primary" onclick="login()">
+          <span>Login</span>
+        </button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dashboardBox" class="admin-box" style="display: none">
+        <div class="dashboard-header">
+          <div>
+            <div class="brand">
+              <div class="brand-icon">SG</div>
+              <div>
+                <div class="brand-title">Skill Gateway — Admin</div>
+                <div class="brand-subtitle">
+                  Messages • Projects • Payments • Support • Activity • Hire Us
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-nav">
+          <button id="tab-messages" class="tab-btn active">Messages</button>
+          <button id="tab-projects" class="tab-btn">Project Submissions</button>
+          <button id="tab-payments" class="tab-btn">Payments</button>
+          <button id="tab-support" class="tab-btn">Support Messages</button>
+          <button id="tab-activity" class="tab-btn">User Activity</button>
+          <button id="tab-users" class="tab-btn">User Details</button>
+          <button id="tab-hireus" class="tab-btn">Hire Us Requests</button>
+        </div>
+
+        <!-- Messages Section -->
+        <section id="messagesSection">
+          <h3>Messages</h3>
+          <div id="messagesList"></div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projectsSection" style="display: none">
+          <h3>Project Submissions</h3>
+          <div
+            style="display: flex; justify-content: flex-end; margin-bottom: 8px"
+          >
+            <button
+              onclick="downloadProjectReport()"
+              style="
+                padding: 6px 14px;
+                font-size: 12px;
+                border-radius: 999px;
+                border: 1px solid rgba(34, 211, 238, 0.6);
+                background: rgba(15, 23, 42, 0.95);
+                color: #67e8f9;
+                cursor: pointer;
+                transition: all 0.2s ease;
+              "
+              onmouseover="this.style.background='rgba(34,211,238,0.15)'"
+              onmouseout="this.style.background='rgba(15,23,42,0.95)'"
+            >
+              📄 Download Report
+            </button>
+          </div>
+
+          <div
+            id="projectsError"
+            style="display: none; color: var(--danger); margin-bottom: 0.5rem"
+          ></div>
+          <div
+            id="projectsLoading"
+            class="loader"
+            style="display: none; padding: 1rem 0"
+          >
+            <div class="spinner"></div>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name / Email</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>GitHub</th>
+                  <th>File</th>
+                  <th>Submitted</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="projectsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Payments Section -->
+        <section id="paymentsSection" style="display: none">
+          <h3>Payments</h3>
+          <div
+            style="display: flex; justify-content: flex-end; margin-bottom: 8px"
+          >
+            <button
+              onclick="downloadPaymentReport()"
+              style="
+                padding: 6px 14px;
+                font-size: 12px;
+                border-radius: 999px;
+                border: 1px solid rgba(34, 197, 94, 0.6);
+                background: rgba(15, 23, 42, 0.95);
+                color: #86efac;
+                cursor: pointer;
+                transition: all 0.2s ease;
+              "
+              onmouseover="this.style.background='rgba(34,197,94,0.15)'"
+              onmouseout="this.style.background='rgba(15,23,42,0.95)'"
+            >
+              💰 Download Report
+            </button>
+          </div>
+
+          <div
+            style="
+              font-size: 0.8rem;
+              color: var(--text-soft);
+              margin-bottom: 0.35rem;
+            "
+          >
+            Verify UTR in your bank app and then approve / reject. Approved
+            payments will enroll the user into the course and create activity &
+            notifications.
+          </div>
+
+          <div class="flex-row" style="flex-wrap: wrap; margin-bottom: 0.4rem">
+            <div class="badge status-pending">Pending</div>
+            <div class="badge status-approved">Approved</div>
+            <div class="badge status-rejected">Rejected</div>
+          </div>
+
+          <div
+            id="paymentsError"
+            style="display: none; color: var(--danger); margin-bottom: 0.5rem"
+          ></div>
+          <div
+            id="paymentsLoading"
+            class="loader"
+            style="display: none; padding: 1rem 0"
+          >
+            <div class="spinner"></div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name / Email</th>
+                  <th>Phone</th>
+                  <th>Course</th>
+                  <th>Amount</th>
+                  <th>UTR</th>
+                  <th>Status</th>
+                  <th>Created At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="paymentsTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Support Messages Section -->
+        <section id="supportSection" style="display: none">
+          <h3>Support Messages</h3>
+          <div id="supportMessagesList"></div>
+        </section>
+
+        <!-- User Activity Section -->
+        <section id="activitySection" style="display: none">
+          <h3>User Activity Timeline</h3>
+          <p
+            style="
+              font-size: 0.78rem;
+              color: var(--text-soft);
+              margin-bottom: 0.4rem;
+            "
+          >
+            Real activity logs coming from <code>user_activity</code> table.
+          </p>
+
+          <div
+            id="activityError"
+            style="display: none; color: var(--danger); margin-bottom: 0.5rem"
+          ></div>
+          <div
+            id="activityLoading"
+            class="loader"
+            style="display: none; padding: 1rem 0"
+          >
+            <div class="spinner"></div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>User</th>
+                  <th>Activity</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="activityTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="usersSection" style="display: none">
+          <h3>User Details</h3>
+          <div
+            style="display: flex; justify-content: flex-end; margin-bottom: 8px"
+          >
+            <button
+              onclick="downloadUserReport()"
+              style="
+                padding: 6px 14px;
+                font-size: 12px;
+                border-radius: 999px;
+                border: 1px solid rgba(59, 130, 246, 0.6);
+                background: rgba(15, 23, 42, 0.95);
+                color: #93c5fd;
+                cursor: pointer;
+                transition: all 0.2s ease;
+              "
+              onmouseover="this.style.background='rgba(59,130,246,0.15)'"
+              onmouseout="this.style.background='rgba(15,23,42,0.95)'"
+            >
+              👤 Download Report
+            </button>
+          </div>
+
+          <div
+            id="usersSummary"
+            style="
+              font-size: 0.8rem;
+              color: var(--text-soft);
+              margin-bottom: 6px;
+            "
+          >
+            Total Users: <strong id="totalUsers">0</strong>
+          </div>
+
+          <div id="usersLoading" class="loader" style="display: none">
+            <div class="spinner"></div>
+          </div>
+
+          <div
+            id="usersError"
+            style="display: none; color: var(--danger)"
+          ></div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Hire Us Requests Section -->
+        <section id="hireusSection" style="display: none">
+          <h3>Hire Us Requests</h3>
+          <div id="hireusList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- PROJECT MODAL -->
+    <div id="projectModal" class="modal-overlay">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeProjectModal()">
+          &times;
+        </button>
+        <div id="projectModalContent" class="modal-content-body"></div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+      const BACKEND_BASE_URL = (() => {
+  const { protocol, hostname, port } = window.location;
+
+  // VS Code Live Server / Vite
+  if (["5500", "5501", "5173"].includes(port)) {
+    return `${protocol}//${hostname}:5001`;
+  }
+
+  // Express / zrok same-origin hosting
+  return "";
+})();
+      // ---------- TOAST ----------
+      let toastTimeout;
+      function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast toast-" + type;
+        toast.style.display = "flex";
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.style.display = "none";
+        }, 2600);
+      }
+
+      // ---------- LOGIN / LOGOUT ----------
+
+      function login() {
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+
+        if (!username || !password) {
+          showToast("Please enter username & password.", "error");
+          return;
+        }
+
+        fetch(BACKEND_BASE_URL + "/admin/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("Invalid credentials");
+            return res.json();
+          })
+          .then((data) => {
+            if (!data.token) throw new Error("No token returned");
+            localStorage.setItem("token", data.token);
+            showToast("Login successful!", "success");
+            showDashboard();
+          })
+          .catch((err) => {
+            console.error(err);
+            showToast("Login failed. Check credentials.", "error");
+          });
+      }
+
+      function logout() {
+        localStorage.removeItem("token");
+        document.getElementById("loginBox").style.display = "block";
+        document.getElementById("dashboardBox").style.display = "none";
+      }
+
+      function showDashboard() {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashboardBox").style.display = "block";
+        // Default tab
+        setActiveTab("messages");
+        loadMessages();
+      }
+
+      // ---------- TAB HANDLING ----------
+
+      function setActiveTab(tab) {
+        const tabs = [
+          "messages",
+          "projects",
+          "payments",
+          "support",
+          "activity",
+          "users",
+          "hireus",
+        ];
+
+        tabs.forEach((t) => {
+          const btn = document.getElementById("tab-" + t);
+          const section = document.getElementById(t + "Section");
+          if (!btn || !section) return;
+
+          if (t === tab) {
+            btn.classList.add("active");
+            section.style.display = "block";
+          } else {
+            btn.classList.remove("active");
+            section.style.display = "none";
+          }
+        });
+        if (tab === "users") loadUsers();
+        if (tab === "projects") loadProjects();
+        if (tab === "payments") loadPayments();
+      }
+
+      // ---------- DATA LOADERS ----------
+
+      function loadMessages() {
+        const token = localStorage.getItem("token");
+        const container = document.getElementById("messagesList");
+        container.innerHTML =
+          '<div class="loader"><div class="spinner"></div></div>';
+
+        fetch(BACKEND_BASE_URL + "/admin/messages", {
+          headers: { Authorization: "Bearer " + token },
+        })
+          .then((res) => {
+            if (!res.ok) {
+              if (res.status === 401 || res.status === 403) {
+                showToast("Session expired. Please login again.", "error");
+                logout();
+              }
+              throw new Error("Failed to load messages");
+            }
+            return res.json();
+          })
+          .then((data) => {
+            container.innerHTML = "";
+            if (!data || data.length === 0) {
+              container.innerHTML = "<p>No messages found.</p>";
+              return;
+            }
+
+            data.forEach((msg) => {
+              const div = document.createElement("div");
+              div.className = "message-item";
+              div.innerHTML = `
+                <div class="msg-header">${msg.name || "Anonymous"}</div>
+                <div class="msg-details">
+                  <div><strong>Email</strong> <span>${
+                    msg.email || "N/A"
+                  }</span></div>
+                  <div><strong>Phone</strong> <span>${
+                    msg.phone || "N/A"
+                  }</span></div>
+                  <div><strong>Subject</strong> <span>${
+                    msg.subject || "N/A"
+                  }</span></div>
+                  <div><strong>Created At</strong> <span>${
+                    msg.created_at
+                      ? new Date(msg.created_at).toLocaleString()
+                      : "-"
+                  }</span></div>
+                </div>
+                <div class="msg-body">${msg.message || ""}</div>
+              `;
+              container.appendChild(div);
+            });
+          })
+          .catch((err) => {
+            console.error(err);
+            container.innerHTML =
+              "<p style='color:#f87171;'>Error loading messages.</p>";
+          });
+      }
+
+      function loadProjects() {
+        const token = localStorage.getItem("token");
+        const tbody = document.getElementById("projectsTableBody");
+        const loading = document.getElementById("projectsLoading");
+        const errorBox = document.getElementById("projectsError");
+
+        if (!tbody || !loading || !errorBox) return;
+
+        tbody.innerHTML = "";
+        errorBox.style.display = "none";
+        loading.style.display = "flex";
+
+        fetch(BACKEND_BASE_URL + "/admin/projects", {
+          headers: { Authorization: "Bearer " + token },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("Failed to load projects");
+            return res.json();
+          })
+          .then((data) => {
+            loading.style.display = "none";
+            if (!data || data.length === 0) {
+              tbody.innerHTML =
+                "<tr><td colspan='8'>No project submissions found.</td></tr>";
+              return;
+            }
+
+            data.forEach((p, index) => {
+              const tr = document.createElement("tr");
+              const submittedAt =
+                p.created_at || p.submitted_at || p.createdAt || null;
+
+              tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td>
+                  <div><strong>${p.name || "N/A"}</strong></div>
+                  <div style="font-size:0.78rem; opacity:0.8;">${
+                    p.email || ""
+                  }</div>
+                </td>
+                <td>${p.title || "Untitled"}</td>
+                <td>${
+                  p.category ? `<span class="badge">${p.category}</span>` : "-"
+                }</td>
+                <td>${
+                  p.github
+                    ? `<a href="${p.github}" target="_blank">GitHub</a>`
+                    : "-"
+                }</td>
+                <td>${
+                  p.file_path
+                    ? `<a href="${BACKEND_BASE_URL}${p.file_path}" target="_blank">Download</a>`
+                    : p.file_name || "-"
+                }</td>
+                <td>${
+                  submittedAt ? new Date(submittedAt).toLocaleString() : "-"
+                }</td>
+                <td>
+                  <button class="btn-secondary" data-project-id="${
+                    p.id
+                  }">View</button>
+                </td>
+              `;
+
+              const viewBtn = tr.querySelector(".btn-secondary");
+              viewBtn.addEventListener("click", () => openProjectModal(p));
+
+              tbody.appendChild(tr);
+            });
+          })
+          .catch((err) => {
+            console.error(err);
+            loading.style.display = "none";
+            errorBox.textContent =
+              "Error loading projects. Check backend /admin/projects.";
+            errorBox.style.display = "block";
+          });
+      }
+
+      function loadPayments() {
+        const token = localStorage.getItem("token");
+        const tbody = document.getElementById("paymentsTableBody");
+        const loading = document.getElementById("paymentsLoading");
+        const errorBox = document.getElementById("paymentsError");
+
+        if (!tbody || !loading || !errorBox) return;
+
+        tbody.innerHTML = "";
+        errorBox.style.display = "none";
+        loading.style.display = "flex";
+
+        fetch(BACKEND_BASE_URL + "/admin/payments", {
+          headers: { Authorization: "Bearer " + token },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("Failed to load payments");
+            return res.json();
+          })
+          .then((data) => {
+            loading.style.display = "none";
+            if (!data || data.length === 0) {
+              tbody.innerHTML =
+                "<tr><td colspan='9'>No payment records found.</td></tr>";
+              return;
+            }
+
+            data.forEach((p, index) => {
+              const createdAt = p.created_at
+                ? new Date(p.created_at).toLocaleString()
+                : "-";
+              const rawStatus = (p.status || "PENDING").toUpperCase();
+              const statusClass =
+                rawStatus === "APPROVED"
+                  ? "status-approved"
+                  : rawStatus === "REJECTED"
+                  ? "status-rejected"
+                  : "status-pending";
+              const isPending = rawStatus === "PENDING";
+
+              const tr = document.createElement("tr");
+              tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td>
+                  <div><strong>${p.full_name || "N/A"}</strong></div>
+                  <div style="font-size:0.78rem; opacity:0.8;">${
+                    p.email || ""
+                  }</div>
+                </td>
+                <td>${p.phone || "-"}</td>
+                <td>${p.course_title || "-"}</td>
+                <td class="amount-cell">
+                  ₹${p.amount != null ? Number(p.amount).toFixed(2) : "0.00"}
+                </td>
+                <td style="font-size:0.8rem;">${
+                  p.utr || p.transaction_id || "-"
+                }</td>
+                <td>
+                  <span class="status-badge ${statusClass}">${rawStatus}</span>
+                </td>
+                <td>${createdAt}</td>
+                <td>
+                  <div class="table-actions">
+                  <button class="btn-secondary" onclick="updatePaymentStatus(${
+                    p.id
+                  }, 'APPROVED')">
+  Approve
+</button>
+
+<button class="btn-secondary" onclick="updatePaymentStatus(${
+                p.id
+              }, 'REJECTED')">
+  Reject
+</button>
+
+                  </div>
+                </td>
+              `;
+
+              const btns = tr.querySelectorAll(".btn-secondary");
+              btns.forEach((btn) => {
+                const status = btn.getAttribute("data-action");
+                btn.addEventListener("click", () =>
+                  updatePaymentStatus(p.id, status)
+                );
+              });
+
+              tbody.appendChild(tr);
+            });
+          })
+          .catch((err) => {
+            console.error(err);
+            loading.style.display = "none";
+            errorBox.textContent =
+              "Error loading payments. Check backend /admin/payments.";
+            errorBox.style.display = "block";
+          });
+      }
+
+      function updatePaymentStatus(id, status) {
+        const token = localStorage.getItem("token");
+        if (!id || !status) {
+          showToast("Invalid payment or status", "error");
+          return;
+        }
+
+        const nice =
+          status === "APPROVED"
+            ? "approve"
+            : status === "REJECTED"
+            ? "reject"
+            : "update";
+        if (!confirm(`Are you sure you want to ${nice} this payment?`)) return;
+
+        fetch(BACKEND_BASE_URL + "/admin/payments/update-status", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify({
+            id: id,
+            status: status.toUpperCase(),
+          }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (!data.success) {
+              showToast(
+                data.message || "Failed to update payment status",
+                "error"
+              );
+              return;
+            }
+            showToast(data.message, "success");
+            loadPayments();
+          })
+          .catch((err) => {
+            console.error(err);
+            showToast("Server error while updating status", "error");
+          });
+      }
+
+      function loadSupportMessages() {
+        const token = localStorage.getItem("token");
+        const container = document.getElementById("supportMessagesList");
+        container.innerHTML =
+          '<div class="loader"><div class="spinner"></div></div>';
+
+        fetch(BACKEND_BASE_URL + "/admin/support", {
+          headers: { Authorization: "Bearer " + token },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("Failed to load support messages");
+            return res.json();
+          })
+          .then((data) => {
+            container.innerHTML = "";
+            if (!data || data.length === 0) {
+              container.innerHTML = "<p>No support messages found.</p>";
+              return;
+            }
+
+            data.forEach((msg) => {
+              const createdAt = msg.created_at
+                ? new Date(msg.created_at).toLocaleString()
+                : "-";
+              const status = msg.status || "new";
+              const source = msg.source_page || "support_page";
+
+              const div = document.createElement("div");
+              div.className = "message-item";
+              div.innerHTML = `
+                <div class="msg-header">${msg.name || "Anonymous"}</div>
+                <div class="msg-details">
+                  <div><strong>Email</strong> <span>${
+                    msg.email || "N/A"
+                  }</span></div>
+                  <div><strong>Status</strong> <span style="text-transform:capitalize;">${status}</span></div>
+                  <div><strong>Source</strong> <span>${source}</span></div>
+                  <div><strong>Created At</strong> <span>${createdAt}</span></div>
+                </div>
+                <div class="msg-body">${msg.message || ""}</div>
+              `;
+              container.appendChild(div);
+            });
+          })
+          .catch((err) => {
+            console.error(err);
+            container.innerHTML =
+              "<p style='color:#f87171;'>Error loading support messages.</p>";
+          });
+      }
+
+      // --------- USER ACTIVITY LOADER ---------
+
+      function loadUserActivity() {
+        const token = localStorage.getItem("token");
+        const tbody = document.getElementById("activityTableBody");
+        const loading = document.getElementById("activityLoading");
+        const errorBox = document.getElementById("activityError");
+
+        if (!tbody || !loading || !errorBox) return;
+
+        tbody.innerHTML = "";
+        errorBox.style.display = "none";
+        loading.style.display = "flex";
+
+        fetch(BACKEND_BASE_URL + "/admin/user-activity", {
+          headers: { Authorization: "Bearer " + token },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("Failed to load activity");
+            return res.json();
+          })
+          .then((data) => {
+            loading.style.display = "none";
+
+            if (!data || data.length === 0) {
+              tbody.innerHTML =
+                "<tr><td colspan='4'>No activity records found.</td></tr>";
+              return;
+            }
+
+            data.forEach((row, index) => {
+              const tr = document.createElement("tr");
+              const displayTime = row.time || row.created_at || "-";
+              tr.innerHTML = `
+                <td>${index + 1}</td>
+                <td>
+                  <div><strong>${
+                    row.username || "User #" + row.user_id
+                  }</strong></div>
+                  <div style="font-size:0.78rem; opacity:0.8;">${
+                    row.email || ""
+                  }</div>
+                </td>
+                <td>${row.action || row.text || "-"}</td>
+                <td>${displayTime}</td>
+              `;
+              tbody.appendChild(tr);
+            });
+          })
+          .catch((err) => {
+            console.error(err);
+            loading.style.display = "none";
+            errorBox.textContent =
+              "Error loading user activity. Check /admin/user-activity.";
+            errorBox.style.display = "block";
+          });
+      }
+
+      function loadHireRequests() {
+        const token = localStorage.getItem("token");
+        const container = document.getElementById("hireusList");
+        container.innerHTML =
+          '<div class="loader"><div class="spinner"></div></div>';
+
+        fetch(BACKEND_BASE_URL + "/admin/hire-requests", {
+          headers: { Authorization: "Bearer " + token },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("Failed to load hire requests");
+            return res.json();
+          })
+          .then((data) => {
+            container.innerHTML = "";
+            if (!data || data.length === 0) {
+              container.innerHTML = "<p>No hire requests found.</p>";
+              return;
+            }
+
+            data.forEach((req) => {
+              const createdAt = req.created_at
+                ? new Date(req.created_at).toLocaleString()
+                : "-";
+
+              const div = document.createElement("div");
+              div.className = "message-item";
+              div.innerHTML = `
+                <div class="msg-header">${req.name || "Unknown"}</div>
+                <div class="msg-details">
+                  <div><strong>Email</strong> <span>${
+                    req.email || "N/A"
+                  }</span></div>
+                  <div><strong>Phone</strong> <span>${
+                    req.phone || "N/A"
+                  }</span></div>
+                  <div><strong>Institute / Company</strong> <span>${
+                    req.org || "N/A"
+                  }</span></div>
+                  <div><strong>Requirement Type</strong> <span>${
+                    req.subject || "N/A"
+                  }</span></div>
+                  <div><strong>Created At</strong> <span>${createdAt}</span></div>
+                </div>
+                <div class="msg-body">${req.message || ""}</div>
+              `;
+              container.appendChild(div);
+            });
+          })
+          .catch((err) => {
+            console.error(err);
+            container.innerHTML =
+              "<p style='color:#f87171;'>Error loading hire requests.</p>";
+          });
+      }
+
+      /*--------------user loader function---------------*/
+      function loadUsers() {
+        const token = localStorage.getItem("token");
+        const tbody = document.getElementById("usersTableBody");
+        const loading = document.getElementById("usersLoading");
+        const errorBox = document.getElementById("usersError");
+
+        tbody.innerHTML = "";
+        loading.style.display = "flex";
+        errorBox.style.display = "none";
+
+        fetch(BACKEND_BASE_URL + "/admin/users", {
+          headers: { Authorization: "Bearer " + token },
+        })
+          .then((res) => {
+            if (!res.ok) throw new Error("Failed to load users");
+            return res.json();
+          })
+          .then((data) => {
+            loading.style.display = "none";
+            document.getElementById("totalUsers").textContent =
+              data.totalUsers || 0;
+
+            if (!data.users || data.users.length === 0) {
+              tbody.innerHTML = "<tr><td colspan='4'>No users found.</td></tr>";
+              return;
+            }
+
+            data.users.forEach((u, index) => {
+              const tr = document.createElement("tr");
+              tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${u.username || "N/A"}</td>
+          <td>${u.email}</td>
+          <td>${new Date(u.created_at).toLocaleDateString()}</td>
+        `;
+              tbody.appendChild(tr);
+            });
+          })
+          .catch((err) => {
+            console.error(err);
+            loading.style.display = "none";
+            errorBox.textContent = "Error loading user details.";
+            errorBox.style.display = "block";
+          });
+      }
+
+      ///////////////////////// pdf download logical part /////////////////////////////
+
+      function downloadProjectReport() {
+        const token = localStorage.getItem("token");
+        window.open(
+          `/admin/reports/projects?token=${token}`,
+          "_blank"
+        );
+      }
+
+      function downloadPaymentReport() {
+        const token = localStorage.getItem("token");
+        window.open(
+          `/admin/reports/payments?token=${token}`,
+          "_blank"
+        );
+      }
+
+      function downloadUserReport() {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+          alert("Admin not logged in");
+          return;
+        }
+
+        window.open(
+          `/admin/reports/users?token=${token}`,
+          "_blank"
+        );
+      }
+
+      // ---------- PROJECT MODAL ----------
+
+      function openProjectModal(project) {
+        const modal = document.getElementById("projectModal");
+        const content = document.getElementById("projectModalContent");
+        if (!modal || !content) return;
+
+        content.innerHTML = `
+          <h3 style="margin-top:0;margin-bottom:0.6rem;">${
+            project.title || "Untitled Project"
+          }</h3>
+          <p><strong>Project ID:</strong> ${project.id || "-"}</p>
+          <p><strong>Name:</strong> ${project.name || "-"}</p>
+          <p><strong>Email:</strong> ${project.email || "-"}</p>
+          <p><strong>Category:</strong> ${project.category || "-"}</p>
+          <p><strong>GitHub:</strong> ${
+            project.github
+              ? `<a href="${project.github}" target="_blank">${project.github}</a>`
+              : "-"
+          }</p>
+          <p><strong>File:</strong> ${
+            project.file_path
+              ? `<a href="${BACKEND_BASE_URL}${project.file_path}" target="_blank">Download file</a>`
+              : project.file_name || "Not uploaded"
+          }</p>
+          <p><strong>Submitted At:</strong> ${
+            project.created_at || project.submitted_at || "-"
+          }</p>
+          <p style="margin-top:0.6rem;"><strong>Description:</strong></p>
+          <div style="margin-top:0.2rem; white-space:pre-wrap; font-size:0.85rem;">
+            ${project.description || ""}
+          </div>
+        `;
+
+        modal.style.display = "flex";
+      }
+
+      function closeProjectModal() {
+        const modal = document.getElementById("projectModal");
+        if (modal) modal.style.display = "none";
+      }
+
+      window.addEventListener("click", (e) => {
+        const modal = document.getElementById("projectModal");
+        if (e.target === modal) {
+          closeProjectModal();
+        }
+      });
+
+      // ---------- INIT ON LOAD ----------
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const token = localStorage.getItem("token");
+        if (token) {
+          showDashboard();
+        }
+
+        const tabMap = {
+          "tab-messages": () => {
+            setActiveTab("messages");
+            loadMessages();
+          },
+          "tab-projects": () => {
+            setActiveTab("projects");
+            loadProjects();
+          },
+          "tab-payments": () => {
+            setActiveTab("payments");
+            loadPayments();
+          },
+          "tab-support": () => {
+            setActiveTab("support");
+            loadSupportMessages();
+          },
+          "tab-activity": () => {
+            setActiveTab("activity");
+            loadUserActivity();
+          },
+          "tab-users": () => {
+            setActiveTab("users");
+            loadUserActivity();
+          },
+          "tab-hireus": () => {
+            setActiveTab("hireus");
+            loadHireRequests();
+            cd;
+          },
+        };
+
+        Object.keys(tabMap).forEach((id) => {
+          const btn = document.getElementById(id);
+          if (btn) btn.addEventListener("click", tabMap[id]);
+        });
+      });
+    </script>
+  </body>
+</html>
