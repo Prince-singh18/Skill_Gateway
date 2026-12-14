@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Terms & Conditions — Skill Gateway</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms &amp; Conditions | Skill Gateway</title>
 
     <meta
       name="description"
@@ -13,126 +13,273 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Sync Light/Dark theme with Skill Gateway Dashboard & other pages
+      (function () {
+        try {
+          var saved = localStorage.getItem("skill_gateway_theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+              ? "dark"
+              : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
 
     <style>
-      :root {
-        --bg: #0f1724;
-        --card: #0b1220;
-        --muted: #98a0b3;
-        --accent: #7c5cff;
-        --glass: rgba(255, 255, 255, 0.04);
-        color-scheme: dark;
-        --radius: 18px;
-        --max-width: 1100px;
-        font-family: "Inter", system-ui;
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
       }
 
-      * {
-        box-sizing: border-box;
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root,
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --subtle: #64748b;
+        --border: #e2e8f0;
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --primary-soft: #eef2ff;
+        --accent: #059669;
+        --accent-soft: #ecfdf5;
+        --shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #090e1a;
+        --surface: #111827;
+        --surface-soft: #182234;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --border: #263248;
+        --primary: #818cf8;
+        --primary-hover: #6366f1;
+        --primary-soft: rgba(129, 140, 248, 0.14);
+        --accent: #34d399;
+        --accent-soft: rgba(52, 211, 153, 0.13);
+        --shadow: 0 22px 52px rgba(0, 0, 0, 0.46);
       }
 
       body {
         margin: 0;
-        background: linear-gradient(180deg, #071022 0%, #07162a 60%);
-        color: #e6eef8;
-        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
       }
 
-      .accent {
-        color: var(--accent);
-        font-weight: 600;
+      /* Top Utility Bar */
+      .top-bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 22px 24px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
       }
 
-      /* BACK BUTTON */
       .back-btn {
-        position: fixed;
-        top: 16px;
-        left: 16px;
-        padding: 8px 14px;
-        background: var(--accent);
-        color: #050816;
-        border: none;
-        border-radius: 999px;
-        cursor: pointer;
-        font-size: 0.9rem;
-        font-weight: 600;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        z-index: 50;
-        transition: 0.18s ease;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.18s ease;
       }
+
       .back-btn:hover {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateX(-2px);
       }
 
-      .container {
-        max-width: var(--max-width);
-        margin: 64px auto 48px auto;
-        padding: 28px;
-        border-radius: 20px;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.02),
-          rgba(255, 255, 255, 0.01)
-        );
-        box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
-      }
-
-      header {
+      .top-actions {
         display: flex;
-        gap: 20px;
         align-items: center;
-        margin-bottom: 18px;
+        gap: 10px;
       }
 
-      .logo {
-        width: 64px;
-        height: 64px;
-        background: linear-gradient(135deg, var(--accent), #4cc9f0);
-        border-radius: 14px;
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 4px var(--primary-soft);
+      }
+
+      .icon-action-btn {
+        height: 38px;
+        padding: 0 12px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        transition: all 0.18s ease;
+      }
+
+      .icon-action-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      /* Container */
+      .container {
+        max-width: 1120px;
+        margin: 24px auto 64px;
+        padding: 0 24px;
+      }
+
+      /* Header Banner */
+      .policy-header {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 32px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .logo-badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--primary);
+        color: #ffffff;
         font-weight: 800;
-        font-size: 1.8rem;
-        color: #061226;
+        font-size: 22px;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 6px 20px rgba(124, 92, 255, 0.18);
+        flex-shrink: 0;
+        box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
       }
 
       h1 {
         margin: 0;
-        font-size: 1.7rem;
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: var(--text);
       }
 
-      p.lead {
-        margin: 6px 0 0;
-        color: var(--muted);
+      .lead {
+        margin: 5px 0 0;
+        font-size: 13.5px;
+        color: var(--subtle);
+        line-height: 1.5;
       }
 
+      .lead strong {
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* Layout Grid */
       .grid {
         display: grid;
-        grid-template-columns: 320px 1fr;
-        gap: 28px;
-        margin-top: 20px;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 26px;
+        margin-top: 24px;
+        align-items: start;
       }
 
+      /* Sticky Table of Contents */
       nav.toc {
-        background: var(--card);
-        padding: 18px;
-        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 20px 16px;
+        border-radius: 18px;
+        box-shadow: var(--shadow);
         position: sticky;
-        top: 28px;
+        top: 22px;
       }
 
       nav.toc h3 {
-        margin-top: 0;
-        font-size: 1rem;
+        margin: 0 0 12px;
+        padding: 0 10px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--subtle);
       }
 
       nav.toc ul {
@@ -141,261 +288,571 @@
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 4px;
       }
 
       nav.toc a {
         text-decoration: none;
         color: var(--muted);
-        padding: 8px;
+        padding: 8px 12px;
         border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
         display: block;
-        font-size: 0.95rem;
+        transition: all 0.16s ease;
       }
 
       nav.toc a:hover {
-        background: var(--glass);
-        color: #fff;
+        background: var(--surface-soft);
+        color: var(--primary);
       }
 
+      nav.toc a.is-active {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+
+      /* Main Policy Article */
       article.card {
-        padding: 26px;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.01),
-          rgba(255, 255, 255, 0.005)
-        );
-        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 34px 36px;
+        box-shadow: var(--shadow);
       }
 
-      article h2 {
-        margin-top: 0;
-        font-size: 1.2rem;
+      .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 20px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--subtle);
+      }
+
+      .meta-bar a,
+      .inline-link {
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .meta-bar a:hover,
+      .inline-link:hover {
+        text-decoration: underline;
       }
 
       section {
-        margin-bottom: 20px;
+        scroll-margin-top: 24px;
+        padding-bottom: 26px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--border);
       }
 
-      .muted {
+      section:last-of-type {
+        border-bottom: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+
+      article h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sec-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-size: 12.5px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .body-text {
+        margin: 0 0 10px;
+        font-size: 14.5px;
+        line-height: 1.72;
         color: var(--muted);
       }
 
-      footer {
+      .clean-list {
+        margin: 10px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.75;
+      }
+
+      .clean-list li {
+        margin-bottom: 6px;
+      }
+
+      .clean-list strong {
+        color: var(--text);
+      }
+
+      /* Contact Box */
+      .info-callout {
         margin-top: 12px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+      }
+
+      .email-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      .copy-email-btn {
+        padding: 4px 10px;
+        border-radius: 7px;
+        border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .copy-email-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      address.support-address {
+        font-style: normal;
+        font-size: 14px;
+        line-height: 1.65;
         color: var(--muted);
-        font-size: 0.9rem;
       }
 
-      /* HOME BUTTON */
+      /* Footer */
+      .article-footer {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-note {
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+
       .home-btn {
-        display: block;
-        width: 210px;
-        margin: 20px auto 0 auto;
-        padding: 11px 0;
-        text-align: center;
-        font-size: 0.98rem;
-        color: #050816;
-        background: #22c55e;
-        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 22px;
+        border-radius: 12px;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 700;
         text-decoration: none;
-        font-weight: 600;
-        box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
-        transition: 0.2s ease;
-      }
-      .home-btn:hover {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 10px 26px rgba(34, 197, 94, 0.6);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+        transition: background-color 0.18s ease, transform 0.18s ease;
       }
 
-      @media (max-width: 880px) {
+      .home-btn:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
         .grid {
           grid-template-columns: 1fr;
         }
         nav.toc {
           position: static;
         }
-        .container {
-          margin-top: 72px;
+        nav.toc ul {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        nav.toc a {
+          padding: 7px 11px;
+          font-size: 12.5px;
+          background: var(--surface-soft);
         }
       }
 
-      /* Print */
-      @media print {
-        body {
-          background: white;
-          color: black;
+      @media (max-width: 600px) {
+        .top-bar {
+          padding: 16px 16px 0;
         }
         .container {
-          box-shadow: none;
-          background: white;
-          border-radius: 0;
-          margin: 0;
+          padding: 0 16px;
+          margin: 18px auto 44px;
         }
+        .policy-header {
+          padding: 22px 20px;
+        }
+        article.card {
+          padding: 24px 20px;
+        }
+        .print-label {
+          display: none;
+        }
+      }
+
+      @media print {
+        .top-bar,
         nav.toc,
-        .logo,
-        .back-btn,
-        .home-btn {
+        .home-btn,
+        .copy-email-btn {
           display: none !important;
+        }
+        body {
+          background: #ffffff;
+          color: #000000;
+        }
+        .container {
+          margin: 0;
+          padding: 0;
+        }
+        .policy-header,
+        article.card {
+          box-shadow: none;
+          border: 1px solid #cbd5e1;
         }
       }
     </style>
   </head>
 
   <body>
-    <!-- BACK BUTTON -->
-    <button class="back-btn" onclick="history.back()">← Back</button>
+    <header class="top-bar">
+      <button type="button" class="back-btn" id="smartBackBtn">
+        <span>←</span>
+        <span>Back</span>
+      </button>
+
+      <div class="top-actions">
+        <a href="../home.html" class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>Skill Gateway</span>
+        </a>
+        <button
+          type="button"
+          class="icon-action-btn"
+          onclick="window.print()"
+          title="Print or Save as PDF"
+        >
+          <span>🖨️</span>
+          <span class="print-label">Print</span>
+        </button>
+        <button
+          type="button"
+          class="icon-action-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle color theme"
+          title="Switch Light / Dark mode"
+        >
+          🌙
+        </button>
+      </div>
+    </header>
 
     <main class="container">
-      <header>
-        <div class="logo">S</div>
-        <div>
-          <h1>Terms & Conditions</h1>
-          <p class="lead">
-            Last updated: <span class="accent">January 1, 2025</span>
-          </p>
+      <div class="policy-header">
+        <div class="header-left">
+          <div class="logo-badge" aria-hidden="true">S</div>
+          <div>
+            <h1>Terms &amp; Conditions</h1>
+            <p class="lead">
+              Last updated: <strong>January 1, 2025</strong> — Guidelines for
+              using Skill Gateway courses and services.
+            </p>
+          </div>
         </div>
-      </header>
+        <span class="status-pill">Platform Usage Agreement</span>
+      </div>
 
       <div class="grid">
         <!-- Sidebar -->
-        <nav class="toc">
+        <nav class="toc" aria-label="Table of contents">
           <h3>On this page</h3>
           <ul>
-            <li><a href="#intro">Introduction</a></li>
-            <li><a href="#account">Account Terms</a></li>
-            <li><a href="#payments">Payments & Refunds</a></li>
-            <li><a href="#usage">Acceptable Usage</a></li>
-            <li><a href="#copyright">Copyright & Content</a></li>
-            <li><a href="#liability">Limitation of Liability</a></li>
-            <li><a href="#termination">Termination</a></li>
-            <li><a href="#changes">Changes to Terms</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#intro">1. Introduction</a></li>
+            <li><a href="#account">2. Account Terms</a></li>
+            <li><a href="#payments">3. Payments &amp; Refunds</a></li>
+            <li><a href="#usage">4. Acceptable Usage</a></li>
+            <li><a href="#copyright">5. Copyright &amp; Content</a></li>
+            <li><a href="#liability">6. Limitation of Liability</a></li>
+            <li><a href="#termination">7. Termination</a></li>
+            <li><a href="#changes">8. Changes to Terms</a></li>
+            <li><a href="#contact">9. Contact</a></li>
           </ul>
         </nav>
 
         <!-- Content -->
         <article class="card">
-          <h2>Skill Gateway — Terms & Conditions</h2>
+          <div class="meta-bar">
+            <span>Effective Date: <strong>January 1, 2025</strong></span>
+            <span aria-hidden="true">•</span>
+            <a href="./privacy.html">Privacy Policy</a>
+            <span aria-hidden="true">•</span>
+            <a href="./pricing&refund.html">Refund Policy</a>
+          </div>
 
           <section id="intro">
-            <h3>1. Introduction</h3>
-            <p class="muted">
-              These Terms & Conditions govern your use of the Skill Gateway
-              platform, courses, and related services. By accessing or using our
+            <h2><span class="sec-num">1</span>Introduction</h2>
+            <p class="body-text">
+              These Terms &amp; Conditions govern your access to and use of the
+              Skill Gateway platform, student dashboard, courses, and related
+              learning services. By registering an account or accessing our
               website, you agree to comply with these terms.
             </p>
           </section>
 
           <section id="account">
-            <h3>2. Account Terms</h3>
-            <ul class="muted">
-              <li>You must provide accurate and complete information.</li>
+            <h2><span class="sec-num">2</span>Account Terms</h2>
+            <ul class="clean-list">
               <li>
-                You are responsible for maintaining confidentiality of your
-                login details.
+                You must provide accurate and complete registration details.
               </li>
               <li>
-                You must not share your account or distribute paid course
-                content.
+                You are responsible for maintaining the confidentiality of your
+                login credentials and all activity under your account.
               </li>
               <li>
-                Skill Gateway may suspend accounts involved in misuse or fraud.
+                Accounts are strictly personal—you must not share login access
+                or distribute paid course materials to others.
+              </li>
+              <li>
+                Skill Gateway reserves the right to suspend or restrict accounts
+                involved in unauthorized sharing, misuse, or fraudulent
+                activity.
               </li>
             </ul>
           </section>
 
           <section id="payments">
-            <h3>3. Payments & Refunds</h3>
-            <p class="muted">
+            <h2><span class="sec-num">3</span>Payments &amp; Refunds</h2>
+            <p class="body-text">
               Payments for Skill Gateway courses are processed securely via our
-              payment partners. Refunds are allowed only under conditions
-              mentioned on the specific course purchase page.
+              authorized payment partners. Refunds are governed by the
+              eligibility criteria detailed in our
+              <a href="./pricing&refund.html" class="inline-link"
+                >Pricing &amp; Refund Policy</a
+              >.
             </p>
           </section>
 
           <section id="usage">
-            <h3>4. Acceptable Usage</h3>
-            <ul class="muted">
-              <li>You may not copy, resell, or redistribute our content.</li>
+            <h2><span class="sec-num">4</span>Acceptable Usage</h2>
+            <ul class="clean-list">
               <li>
-                You may not use the platform to upload harmful or illegal
-                material.
+                You may not record, copy, resell, or publicly redistribute our
+                lectures, notes, or problem sets.
               </li>
               <li>
-                Any attempt to hack, bypass, or misuse the system is strictly
-                prohibited.
+                You may not use the platform or project submission portal to
+                upload malicious, harmful, or illegal content.
+              </li>
+              <li>
+                Any attempt to bypass access controls, scrape content, or
+                disrupt platform infrastructure is strictly prohibited.
               </li>
             </ul>
           </section>
 
           <section id="copyright">
-            <h3>5. Copyright & Intellectual Property</h3>
-            <p class="muted">
-              All videos, PDFs, lessons, graphics, and materials on Skill
-              Gateway are protected by copyright. Unauthorized distribution or
-              reproduction may lead to legal action.
+            <h2>
+              <span class="sec-num">5</span>Copyright &amp; Intellectual
+              Property
+            </h2>
+            <p class="body-text">
+              All video lectures, PDFs, study notes, source code templates,
+              graphics, and branding on Skill Gateway are protected under
+              applicable copyright laws. Unauthorized reproduction or commercial
+              distribution may result in immediate account termination and legal
+              action.
             </p>
           </section>
 
           <section id="liability">
-            <h3>6. Limitation of Liability</h3>
-            <p class="muted">
-              Skill Gateway is not liable for technical issues, data loss,
-              account misuse, or any indirect damages. We provide educational
-              services on an “as-is” basis without guarantees.
+            <h2><span class="sec-num">6</span>Limitation of Liability</h2>
+            <p class="body-text">
+              Skill Gateway provides educational content and tools on an
+              &ldquo;as-is&rdquo; basis without warranties of specific exam or
+              placement outcomes. To the fullest extent permitted by law, Skill
+              Gateway is not liable for indirect damages, temporary service
+              interruptions, or loss resulting from unauthorized account access.
             </p>
           </section>
 
           <section id="termination">
-            <h3>7. Termination</h3>
-            <p class="muted">
-              Skill Gateway may suspend or terminate your account if you violate
-              these terms or engage in harmful activities.
+            <h2><span class="sec-num">7</span>Termination</h2>
+            <p class="body-text">
+              Skill Gateway may suspend or terminate your access if you breach
+              these Terms &amp; Conditions or engage in activities that compromise
+              platform integrity or other learners&apos; experience.
             </p>
           </section>
 
           <section id="changes">
-            <h3>8. Changes to Terms</h3>
-            <p class="muted">
-              We may modify these Terms & Conditions anytime. Updated versions
-              will be posted on this page with a new “Last updated” date.
+            <h2><span class="sec-num">8</span>Changes to Terms</h2>
+            <p class="body-text">
+              We may revise these Terms &amp; Conditions periodically as the
+              platform evolves. Updated terms will be published on this page
+              with a revised &ldquo;Last updated&rdquo; date.
             </p>
           </section>
 
           <section id="contact">
-            <h3>9. Contact</h3>
-            <p class="muted">For questions or support regarding these terms:</p>
-            <address class="muted">
-              Skill Gateway<br />
-              Legal Team<br />
-              support@skillgateway.com
-            </address>
+            <h2><span class="sec-num">9</span>Contact</h2>
+            <p class="body-text">
+              For questions or clarifications regarding these Terms &amp;
+              Conditions, reach out to our team:
+            </p>
+            <div class="info-callout">
+              <address class="support-address">
+                <strong>Skill Gateway — Legal &amp; Support Team</strong>
+              </address>
+              <div class="email-row">
+                <span id="legalEmail">support@skillgateway.com</span>
+                <button
+                  type="button"
+                  class="copy-email-btn"
+                  id="copyEmailBtn"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
           </section>
 
-          <footer>
-            <small class="muted">
-              These Terms & Conditions are for general informational use. Please
-              consult legal experts for compliance requirements.
-            </small>
-          </footer>
+          <div class="article-footer">
+            <span class="footer-note">
+              These Terms &amp; Conditions are provided for general guidance and
+              platform transparency.
+            </span>
+            <a href="../home.html" class="home-btn">← Back to Home</a>
+          </div>
         </article>
       </div>
-
-      <!-- HOME BUTTON -->
-      <a href="../home.html" class="home-btn">🏠 Go to Home</a>
     </main>
 
-    <!-- Smooth Scroll Script -->
     <script>
-      document.querySelectorAll("nav.toc a").forEach((a) => {
-        a.addEventListener("click", (e) => {
-          e.preventDefault();
-          document
-            .querySelector(a.getAttribute("href"))
-            .scrollIntoView({ behavior: "smooth", block: "start" });
+      // Smart Back Button with fallback
+      document
+        .getElementById("smartBackBtn")
+        .addEventListener("click", function () {
+          if (window.history.length > 1 && document.referrer) {
+            window.history.back();
+          } else {
+            window.location.href = "../home.html";
+          }
         });
-      });
+
+      // Theme toggle synced with Dashboard & other pages
+      (function () {
+        var btn = document.getElementById("themeToggleBtn");
+        function syncIcon() {
+          var isDark = document.documentElement.dataset.theme === "dark";
+          btn.textContent = isDark ? "☀️" : "🌙";
+        }
+        syncIcon();
+        btn.addEventListener("click", function () {
+          var next =
+            document.documentElement.dataset.theme === "dark"
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("skill_gateway_theme", next);
+          } catch (e) {}
+          syncIcon();
+        });
+      })();
+
+      // Copy Legal Email button
+      document
+        .getElementById("copyEmailBtn")
+        .addEventListener("click", function () {
+          var btn = this;
+          var email = document.getElementById("legalEmail").textContent.trim();
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(email).then(function () {
+              btn.textContent = "Copied!";
+              setTimeout(function () {
+                btn.textContent = "Copy";
+              }, 1800);
+            });
+          }
+        });
+
+      // Smooth Scroll + Scroll-Spy highlight for Table of Contents
+      (function () {
+        var links = document.querySelectorAll("nav.toc a");
+        var sections = Array.from(links)
+          .map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+          })
+          .filter(Boolean);
+
+        links.forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            e.preventDefault();
+            var target = document.querySelector(a.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        function onScroll() {
+          var scrollPos = window.scrollY + 120;
+          var activeId = sections[0] ? sections[0].id : "";
+          sections.forEach(function (sec) {
+            if (sec.offsetTop <= scrollPos) {
+              activeId = sec.id;
+            }
+          });
+          links.forEach(function (link) {
+            var isMatch = link.getAttribute("href") === "#" + activeId;
+            link.classList.toggle("is-active", isMatch);
+          });
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
     </script>
   </body>
 </html>

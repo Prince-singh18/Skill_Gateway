@@ -2,306 +2,849 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Support | Skill Gateway</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support &amp; Help Center | Skill Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Sync Light/Dark theme with Skill Gateway Dashboard & other pages
+      (function () {
+        try {
+          var saved = localStorage.getItem("skill_gateway_theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+              ? "dark"
+              : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
     <style>
-      body {
-        font-family: "Segoe UI", sans-serif;
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
         margin: 0;
-        background: linear-gradient(180deg, #e8f1fc, #f9fdfb);
-        color: #1f2a44;
+        padding: 0;
       }
 
-      /* BACK BUTTON */
+      :root,
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --subtle: #64748b;
+        --border: #e2e8f0;
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --primary-soft: #eef2ff;
+        --accent: #059669;
+        --accent-soft: #ecfdf5;
+        --danger: #dc2626;
+        --danger-soft: #fef2f2;
+        --shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #090e1a;
+        --surface: #111827;
+        --surface-soft: #182234;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --border: #263248;
+        --primary: #818cf8;
+        --primary-hover: #6366f1;
+        --primary-soft: rgba(129, 140, 248, 0.14);
+        --accent: #34d399;
+        --accent-soft: rgba(52, 211, 153, 0.13);
+        --danger: #f87171;
+        --danger-soft: rgba(248, 113, 113, 0.14);
+        --shadow: 0 24px 56px rgba(0, 0, 0, 0.48);
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      /* Top Utility Bar */
+      .top-bar {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 22px 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
       .back-btn {
-        position: fixed;
-        top: 16px;
-        left: 16px;
-        padding: 8px 14px;
-        background: linear-gradient(90deg, #2463c8, #2fa87c);
-        color: #ffffff;
-        border: none;
-        border-radius: 999px;
-        cursor: pointer;
-        font-size: 0.9rem;
-        font-weight: 600;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        z-index: 50;
-        transition: 0.18s ease;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.18s ease;
       }
+
       .back-btn:hover {
-        transform: translateY(-1px) scale(1.03);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateX(-2px);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 4px var(--primary-soft);
+      }
+
+      .theme-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 15px;
+        transition: all 0.18s ease;
+      }
+
+      .theme-btn:hover {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      /* Main Wrapper */
+      .page-wrap {
+        max-width: 880px;
+        margin: 24px auto 64px;
+        padding: 0 20px;
       }
 
       .support-container {
-        max-width: 800px;
-        margin: 70px auto 50px;
-        background: #fff;
-        border-radius: 18px;
-        padding: 40px 30px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      /* Header Band */
+      .support-header {
+        padding: 32px 36px 26px;
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(
+          145deg,
+          var(--primary-soft) 0%,
+          var(--surface) 75%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .logo-badge {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 22px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
       }
 
       h1 {
-        color: #2463c8;
-        text-align: center;
-        font-size: 2rem;
-        margin-bottom: 8px;
+        font-size: clamp(22px, 3.1vw, 28px);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: var(--text);
+        line-height: 1.2;
       }
 
-      p {
-        text-align: center;
-        color: #6b7b92;
-        margin-bottom: 25px;
+      .lead {
+        margin-top: 4px;
+        font-size: 14px;
+        color: var(--subtle);
       }
 
-      .section-title {
-        color: #2fa87c;
-        font-weight: 600;
-        margin: 25px 0 10px;
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      /* Content Body */
+      .support-body {
+        padding: 32px 36px 36px;
+      }
+
+      .section-block + .section-block {
+        margin-top: 32px;
+      }
+
+      .section-label {
+        font-size: 12.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--subtle);
+        margin-bottom: 14px;
+      }
+
+      /* FAQ Accordion */
+      .faq-list {
+        border: 1px solid var(--border);
+        border-radius: 15px;
+        overflow: hidden;
+        background: var(--surface-soft);
       }
 
       .faq-item {
-        background: #f3f6fc;
-        border-left: 4px solid #2463c8;
-        border-radius: 8px;
-        padding: 12px 14px;
-        margin-bottom: 10px;
+        border-bottom: 1px solid var(--border);
       }
 
-      .faq-question {
-        color: #2463c8;
-        font-weight: 600;
+      .faq-item:last-child {
+        border-bottom: 0;
       }
+
+      .faq-btn {
+        width: 100%;
+        padding: 15px 18px;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 700;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        transition: background-color 0.16s ease;
+      }
+
+      .faq-btn:hover {
+        background: var(--primary-soft);
+      }
+
+      .faq-arrow {
+        font-size: 13px;
+        color: var(--subtle);
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+      }
+
+      .faq-item.open .faq-arrow {
+        transform: rotate(180deg);
+        color: var(--primary);
+      }
+
       .faq-answer {
+        display: none;
+        padding: 0 18px 16px;
+        font-size: 13.8px;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .faq-item.open .faq-answer {
+        display: block;
+      }
+
+      /* Contact Cards Grid */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .contact-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--text);
+        transition: border-color 0.18s ease, transform 0.18s ease;
+      }
+
+      .contact-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      .contact-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        flex-shrink: 0;
+      }
+
+      .contact-meta {
+        min-width: 0;
+      }
+
+      .contact-type {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--subtle);
+      }
+
+      .contact-val {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
         margin-top: 2px;
       }
 
-      .contact-info span {
-        display: block;
-        color: #2fa87c;
-        font-weight: 500;
-        margin: 6px 0;
-      }
-      .contact-info a {
-        color: #2463c8;
-        text-decoration: underline;
-      }
-
+      /* Quick Links */
       .quick-links {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin: 15px 0 25px;
       }
 
       .quick-link {
-        padding: 9px 16px;
-        border-radius: 20px;
-        background: #eef3ff;
-        color: #2463c8;
-        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 15px;
+        border-radius: 11px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
         text-decoration: none;
-        transition: all 0.2s;
-        box-shadow: 0 2px 6px rgba(36, 99, 200, 0.1);
+        transition: all 0.18s ease;
       }
 
       .quick-link:hover {
-        background: #e4f6f0;
-        color: #2fa87c;
-        transform: scale(1.04);
+        border-color: var(--primary);
+        background: var(--primary-soft);
+        color: var(--primary);
+        transform: translateY(-1px);
       }
 
+      /* Contact Form */
       .contact-form {
-        background: #f8fdfb;
-        border-radius: 8px;
-        padding: 20px;
-        box-shadow: 0 2px 10px rgba(47, 168, 124, 0.08);
+        padding: 24px;
+        border-radius: 16px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+      }
+
+      .form-title {
+        font-size: 17px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+
+      .form-sub {
+        font-size: 13px;
+        color: var(--subtle);
+        margin-bottom: 20px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .form-group {
+        margin-bottom: 14px;
       }
 
       label {
         display: block;
-        font-weight: 600;
-        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+
+      .req-star {
+        color: var(--danger);
       }
 
       input,
       textarea {
         width: 100%;
-        padding: 8px;
-        border: 1px solid #b7c7e5;
-        border-radius: 6px;
-        font-size: 1rem;
-        margin-top: 4px;
-        transition: 0.2s;
+        padding: 11px 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: var(--subtle);
+        opacity: 0.85;
       }
 
       input:focus,
       textarea:focus {
-        border-color: #2463c8;
-        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
       }
 
       textarea {
-        min-height: 60px;
+        min-height: 110px;
         resize: vertical;
+        line-height: 1.55;
       }
 
       .send-btn {
-        display: block;
-        margin: 15px auto 0;
-        padding: 11px 38px;
-        border-radius: 28px;
-        border: none;
+        width: 100%;
+        min-height: 45px;
+        margin-top: 4px;
+        padding: 11px 24px;
+        border-radius: 12px;
+        border: 1px solid var(--primary);
+        font-family: inherit;
         font-weight: 700;
+        font-size: 14.5px;
         cursor: pointer;
-        color: #fff;
-        font-size: 1.05rem;
-        background: linear-gradient(90deg, #2463c8, #2fa87c);
-        transition: 0.2s;
+        color: #ffffff;
+        background: var(--primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 10px 24px rgba(79, 70, 229, 0.22);
+        transition: background-color 0.18s ease, transform 0.18s ease;
       }
 
-      .send-btn:hover {
-        transform: scale(1.05);
-        box-shadow: 0 3px 12px rgba(36, 99, 200, 0.25);
+      .send-btn:hover:not(:disabled) {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
       }
 
-      /* SUCCESS + ERROR MESSAGES */
+      .send-btn:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+      }
+
+      /* Success + Error Messages */
       .success-msg,
       .error-msg {
-        margin-top: 12px;
-        padding: 10px 12px;
-        border-radius: 10px;
-        font-size: 0.9rem;
+        margin-top: 14px;
+        padding: 11px 14px;
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 600;
         display: none;
       }
+
       .success-msg {
-        background: #e4f9f0;
-        border: 1px solid #2fa87c;
-        color: #116a48;
-      }
-      .error-msg {
-        background: #ffecec;
-        border: 1px solid #f87171;
-        color: #b91c1c;
+        background: var(--accent-soft);
+        border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+        color: var(--accent);
       }
 
-      @media (max-width: 550px) {
-        .support-container {
-          padding: 20px;
-          margin-top: 70px;
+      .error-msg {
+        background: var(--danger-soft);
+        border: 1px solid color-mix(in srgb, var(--danger) 32%, transparent);
+        color: var(--danger);
+      }
+
+      @media (max-width: 680px) {
+        .top-bar {
+          padding: 16px 16px 0;
         }
-        h1 {
-          font-size: 1.5rem;
+        .page-wrap {
+          padding: 0 16px;
+          margin: 18px auto 44px;
+        }
+        .support-header {
+          padding: 24px 20px 20px;
+        }
+        .support-body {
+          padding: 24px 20px 28px;
+        }
+        .contact-grid,
+        .form-row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .form-row {
+          gap: 0;
         }
       }
     </style>
   </head>
+
   <body>
-    <!-- BACK BUTTON -->
-    <button class="back-btn" onclick="history.back()">← Back</button>
+    <header class="top-bar">
+      <button type="button" class="back-btn" id="smartBackBtn">
+        <span>←</span>
+        <span>Back</span>
+      </button>
 
-    <div class="support-container">
-      <h1>Support & Help Center</h1>
-      <p>Need help? Check FAQs, quick links, or contact us below.</p>
-
-      <div class="section-title">Frequently Asked Questions</div>
-      <div class="faq-item">
-        <div class="faq-question">How do I access lecture videos?</div>
-        <div class="faq-answer">
-          Log in and go to the Lectures section to view all uploads.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Can I request custom topics?</div>
-        <div class="faq-answer">
-          Yes! Use the form below to suggest topics or doubt sessions.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Who do I contact for tech issues?</div>
-        <div class="faq-answer">
-          Reach out via our support numbers or email for quick help.
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Where can I find policies?</div>
-        <div class="faq-answer">
-          Use the Quick Links below to view all policies and terms.
-        </div>
-      </div>
-
-      <div class="section-title">Get in Touch</div>
-      <div class="contact-info">
-        <span>Phone 1: +91 8982809968</span>
-        <span>Phone 2: +91 7024136832</span>
-        <span
-          >Email:
-          <a href="mailto:hello@princesingh-18.gmail.com"
-            >hello@princesingh-18.gmail.com</a
-          ></span
+      <div class="top-actions">
+        <a href="../home.html" class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>Skill Gateway</span>
+        </a>
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle color theme"
+          title="Switch Light / Dark mode"
         >
-        <span>Discord: <a href="#">Skill Gateway Community</a></span>
+          🌙
+        </button>
       </div>
+    </header>
 
-      <div class="section-title">Quick Links</div>
-      <div class="quick-links">
-        <a class="quick-link" href="./privacy.html">Privacy Policy</a>
-        <a class="quick-link" href="./Term&condition.html"
-          >Terms & Conditions</a
-        >
-        <a class="quick-link" href="./pricing&refund.html">Refund Policy</a>
-        <a class="quick-link" href="">Hire From Us</a>
-        <a class="quick-link" href="./submitProject.html">Submit Projects</a>
-      </div>
-
-      <!-- CONTACT FORM -->
-      <form class="contact-form" id="supportForm">
-        <div class="section-title">Leave a Message</div>
-
-        <label for="name">Name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          placeholder="Your name"
-          required
-        />
-
-        <label for="email">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          placeholder="Your email"
-          required
-        />
-
-        <label for="message">Message</label>
-        <textarea
-          id="message"
-          name="message"
-          placeholder="How can we help you?"
-          required
-        ></textarea>
-
-        <button class="send-btn" type="submit">Send Message</button>
-
-        <!-- SUCCESS / ERROR MESSAGES -->
-        <div id="successMsg" class="success-msg">
-          ✅ Thank you! Your message has been sent.
+    <main class="page-wrap">
+      <div class="support-container">
+        <div class="support-header">
+          <div class="header-left">
+            <div class="logo-badge" aria-hidden="true">S</div>
+            <div>
+              <h1>Support &amp; Help Center</h1>
+              <p class="lead">
+                Find quick answers, browse policies, or message our team
+                directly.
+              </p>
+            </div>
+          </div>
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            <span>Support Online</span>
+          </span>
         </div>
-        <div id="errorMsg" class="error-msg"></div>
-      </form>
-    </div>
 
-    <!-- FRONTEND JS TO CALL BACKEND + REFRESH AFTER SUBMIT -->
+        <div class="support-body">
+          <!-- 1. FAQs -->
+          <section class="section-block" aria-labelledby="faqHeading">
+            <div class="section-label" id="faqHeading">
+              Frequently Asked Questions
+            </div>
+            <div class="faq-list">
+              <div class="faq-item open">
+                <button type="button" class="faq-btn" aria-expanded="true">
+                  <span>How do I access lecture videos?</span>
+                  <span class="faq-arrow" aria-hidden="true">▾</span>
+                </button>
+                <div class="faq-answer">
+                  Sign in to your account and open the
+                  <strong>Lectures</strong> or <strong>My Courses</strong>
+                  section from your dashboard to watch all available video
+                  lessons and notes.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-btn" aria-expanded="false">
+                  <span>Can I request custom topics or doubt sessions?</span>
+                  <span class="faq-arrow" aria-hidden="true">▾</span>
+                </button>
+                <div class="faq-answer">
+                  Yes! Use the message form below to suggest specific DSA,
+                  Logical Reasoning, or BCA subjects you want covered next.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-btn" aria-expanded="false">
+                  <span>Who do I contact for technical or login issues?</span>
+                  <span class="faq-arrow" aria-hidden="true">▾</span>
+                </button>
+                <div class="faq-answer">
+                  You can call or WhatsApp our support numbers below, email us
+                  directly, or submit a support ticket through the form on this
+                  page.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-btn" aria-expanded="false">
+                  <span>Where can I find pricing, refund, and privacy policies?</span>
+                  <span class="faq-arrow" aria-hidden="true">▾</span>
+                </button>
+                <div class="faq-answer">
+                  All official policies and student portals are accessible
+                  anytime from the <strong>Quick Links</strong> section right
+                  below.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Get in Touch -->
+          <section class="section-block" aria-labelledby="contactHeading">
+            <div class="section-label" id="contactHeading">Get in Touch</div>
+            <div class="contact-grid">
+              <a href="tel:+918982809968" class="contact-card">
+                <div class="contact-icon" aria-hidden="true">📞</div>
+                <div class="contact-meta">
+                  <div class="contact-type">Support Phone 1</div>
+                  <div class="contact-val">+91 8982809968</div>
+                </div>
+              </a>
+
+              <a href="tel:+917024136832" class="contact-card">
+                <div class="contact-icon" aria-hidden="true">📱</div>
+                <div class="contact-meta">
+                  <div class="contact-type">Support Phone 2</div>
+                  <div class="contact-val">+91 7024136832</div>
+                </div>
+              </a>
+
+              <a
+                href="mailto:hello@princesingh-18.gmail.com"
+                class="contact-card"
+              >
+                <div class="contact-icon" aria-hidden="true">✉️</div>
+                <div class="contact-meta">
+                  <div class="contact-type">Email Support</div>
+                  <div class="contact-val">hello@princesingh-18.gmail.com</div>
+                </div>
+              </a>
+
+              <a href="#" class="contact-card">
+                <div class="contact-icon" aria-hidden="true">💬</div>
+                <div class="contact-meta">
+                  <div class="contact-type">Community</div>
+                  <div class="contact-val">Skill Gateway Discord ↗</div>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- 3. Quick Links -->
+          <section class="section-block" aria-labelledby="linksHeading">
+            <div class="section-label" id="linksHeading">Quick Links</div>
+            <div class="quick-links">
+              <a class="quick-link" href="./privacy.html">Privacy Policy</a>
+              <a class="quick-link" href="./Term&condition.html"
+                >Terms &amp; Conditions</a
+              >
+              <a class="quick-link" href="./pricing&refund.html"
+                >Refund Policy</a
+              >
+              <a class="quick-link" href="./hire.html">Hire From Us</a>
+              <a class="quick-link" href="./submitProject.html"
+                >Submit Projects</a
+              >
+            </div>
+          </section>
+
+          <!-- 4. Contact Form -->
+          <section class="section-block" aria-labelledby="formHeading">
+            <form class="contact-form" id="supportForm">
+              <h2 class="form-title" id="formHeading">Leave a Message</h2>
+              <p class="form-sub">
+                Have a question or feedback? Drop a message and we&apos;ll reply
+                soon.
+              </p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">
+                    Name <span class="req-star">*</span>
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">
+                    Email <span class="req-star">*</span>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="message">
+                  Message <span class="req-star">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Describe your issue, topic request, or question..."
+                  required
+                ></textarea>
+              </div>
+
+              <button class="send-btn" id="sendBtn" type="submit">
+                <span>Send Message</span>
+                <span>↗</span>
+              </button>
+
+              <!-- SUCCESS / ERROR MESSAGES -->
+              <div id="successMsg" class="success-msg" role="status">
+                ✅ Thank you! Your message has been sent.
+              </div>
+              <div id="errorMsg" class="error-msg" role="alert"></div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+
     <script>
+      // Smart Back Button with fallback
+      document
+        .getElementById("smartBackBtn")
+        .addEventListener("click", function () {
+          if (window.history.length > 1 && document.referrer) {
+            window.history.back();
+          } else {
+            window.location.href = "../home.html";
+          }
+        });
+
+      // Theme toggle synced with Dashboard & other pages
+      (function () {
+        var btn = document.getElementById("themeToggleBtn");
+        function syncIcon() {
+          var isDark = document.documentElement.dataset.theme === "dark";
+          btn.textContent = isDark ? "☀️" : "🌙";
+        }
+        syncIcon();
+        btn.addEventListener("click", function () {
+          var next =
+            document.documentElement.dataset.theme === "dark"
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("skill_gateway_theme", next);
+          } catch (e) {}
+          syncIcon();
+        });
+      })();
+
+      // FAQ Accordion toggle
+      document.querySelectorAll(".faq-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.closest(".faq-item");
+          var isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
+
+      // Frontend JS to call /api/support + reload after submit
       const form = document.getElementById("supportForm");
+      const sendBtn = document.getElementById("sendBtn");
       const successMsg = document.getElementById("successMsg");
       const errorMsg = document.getElementById("errorMsg");
 
@@ -322,6 +865,9 @@
           return;
         }
 
+        sendBtn.disabled = true;
+        sendBtn.innerHTML = "<span>Sending Message...</span>";
+
         try {
           const res = await fetch("/api/support", {
             method: "POST",
@@ -339,11 +885,8 @@
             successMsg.style.display = "block";
             form.reset();
 
-            // Same behaviour as project submit page – refresh after short delay
             setTimeout(() => {
               window.location.reload();
-              // 👉 If later you want to send them to home instead:
-              // window.location.href = "../home.html";
             }, 1500);
           } else {
             errorMsg.textContent =
@@ -355,6 +898,9 @@
           errorMsg.textContent =
             "Unable to connect to server. Please try again later.";
           errorMsg.style.display = "block";
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = "<span>Send Message</span><span>↗</span>";
         }
       });
     </script>

@@ -1,5 +1,5 @@
 // src/App.jsx
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import axios from "axios";
 import CoursePlayer from "./CoursePlayer";
 
@@ -8,6 +8,10 @@ const API_BASE = "";
 const api = axios.create({
   baseURL: API_BASE,
   withCredentials: true,
+  headers: {
+    "Cache-Control": "no-cache",
+    Pragma: "no-cache",
+  },
   validateStatus: () => true,
 });
 
@@ -26,10 +30,17 @@ const getArray = (data, keys = []) => {
 
 function App() {
   const [activeTab, setActiveTab] = useState("overview");
-  // Theme is shared by the complete dashboard and persisted on this device.
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Light / Dark Mode Theme (persisted & synced with <html>)
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem("skill_gateway_theme") === "dark" ? "dark" : "light";
+      const saved = localStorage.getItem("skill_gateway_theme");
+      if (saved === "dark" || saved === "light") return saved;
+      return window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     } catch {
       return "light";
     }
@@ -37,6 +48,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
     try {
       localStorage.setItem("skill_gateway_theme", theme);
     } catch (err) {
@@ -44,7 +56,9 @@ function App() {
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((current) => current === "dark" ? "light" : "dark");
+  const toggleTheme = () =>
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+
   const [user, setUser] = useState(null);
   const [stats, setStats] = useState(null);
   const [courses, setCourses] = useState([]);
@@ -56,7 +70,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
 
-  // 👉 active course player
+  // Active course player
   const [activeCourseId, setActiveCourseId] = useState(null);
 
   // Avatar popup
@@ -70,28 +84,70 @@ function App() {
   const [showNotif, setShowNotif] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  // ================== INVOICE DOWNLOAD (FIXED) ==================
+  const notifRef = useRef(null);
+  const avatarRef = useRef(null);
+
+  // Close popovers & mobile drawer on outside click or Escape key
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (notifRef.current && !notifRef.current.contains(e.target)) {
+        setShowNotif(false);
+      }
+      if (avatarRef.current && !avatarRef.current.contains(e.target)) {
+        setShowAvatarPopup(false);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setShowNotif(false);
+        setShowAvatarPopup(false);
+        setMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  // Lock body scroll when mobile drawer is open
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  const handleSelectTab = (tab) => {
+    setActiveTab(tab);
+    setMobileMenuOpen(false);
+  };
+
+  // ================== INVOICE DOWNLOAD ==================
   const downloadInvoice = (paymentId) => {
     if (!paymentId) {
       alert("Invoice not available for this course yet.");
       return;
     }
-
     window.open(`/api/invoice/${paymentId}`, "_blank");
   };
 
   // ---------- helper: format activity ----------
- const formatActivity = (rows) => {
-  return getArray(rows, ["activities", "activity", "data", "rows"]).map(
-    (a, index) => ({
-      id: a.id || index + 1,
-      text: a.text || a.description || "",
-      time: a.time || a.created_at || "",
-    })
-  );
-};
+  const formatActivity = (rows) => {
+    return getArray(rows, ["activities", "activity", "data", "rows"]).map(
+      (a, index) => ({
+        id: a.id || index + 1,
+        text: a.text || a.description || "",
+        time: a.time || a.created_at || "",
+      })
+    );
+  };
 
-  // helper: unread kitne hai
+  // ---------- helper: unread notifications count ----------
   const getUnreadCount = (list = []) =>
     list.filter((n) => {
       const v = n.is_read;
@@ -107,7 +163,7 @@ function App() {
   // ---------- helper: reload ONLY activity ----------
   const reloadActivity = async () => {
     try {
-      const res = await api.get("/api/dashboard/activity");
+      const res = await api.get(`/api/dashboard/activity?_t=${Date.now()}`);
       if (res.status >= 200 && res.status < 300) {
         setActivity(formatActivity(res.data));
       }
@@ -119,7 +175,9 @@ function App() {
   // ---------- helper: reload notifications ----------
   const reloadNotifications = async () => {
     try {
-      const res = await api.get("/api/dashboard/notifications");
+      const res = await api.get(
+        `/api/dashboard/notifications?_t=${Date.now()}`
+      );
       if (res.status >= 200 && res.status < 300) {
         const list = getArray(res.data, ["notifications", "data", "rows"]);
         setNotifications(list);
@@ -133,9 +191,10 @@ function App() {
   // ---------- helper: reload overview + courses ----------
   const reloadCoursesAndStats = async () => {
     try {
+      const ts = Date.now();
       const [overviewRes, coursesRes] = await Promise.all([
-        api.get("/api/dashboard/overview"),
-        api.get("/api/dashboard/courses"),
+        api.get(`/api/dashboard/overview?_t=${ts}`),
+        api.get(`/api/dashboard/courses?_t=${ts}`),
       ]);
 
       const overviewData =
@@ -165,16 +224,17 @@ function App() {
       ]);
 
       const coursesData =
-  coursesRes.status >= 200 && coursesRes.status < 300
-    ? getArray(coursesRes.data, ["courses", "data", "rows"])
-    : [];
+        coursesRes.status >= 200 && coursesRes.status < 300
+          ? getArray(coursesRes.data, ["courses", "data", "rows"])
+          : [];
+
       const formattedCourses = coursesData.map((c) => ({
         id: c.course_id,
         title: c.title,
         level: c.level || "Beginner",
         progress: c.progress || 0,
         lastLesson: c.last_lesson || "Start now",
-        paymentId: c.payment_id, // ✅ VERY IMPORTANT
+        paymentId: c.payment_id,
       }));
 
       setCourses(formattedCourses);
@@ -192,7 +252,7 @@ function App() {
     }
   };
 
-  // 👉 CoursePlayer se jab progress update aata hai
+  // CoursePlayer progress update
   const handleProgressUpdate = async () => {
     await reloadCoursesAndStats();
     await reloadActivity();
@@ -200,155 +260,182 @@ function App() {
   };
 
   // ------------------- MAIN DASHBOARD LOAD -------------------
-  useEffect(() => {
-    const fetchAll = async () => {
-      try {
-        setLoading(true);
-        setErrorMsg("");
+  const fetchAll = useCallback(async (showSpinner = true) => {
+    try {
+      if (showSpinner) setLoading(true);
+      setErrorMsg("");
 
-        const [
-          profileRes,
-          overviewRes,
-          coursesRes,
-          activityRes,
-          ticketsRes,
-          notifRes,
-        ] = await Promise.all([
-          api.get("/api/dashboard/profile"),
-          api.get("/api/dashboard/overview"),
-          api.get("/api/dashboard/courses"),
-          api.get("/api/dashboard/activity"),
-          api.get("/api/dashboard/support-tickets"),
-          api.get("/api/dashboard/notifications"),
-        ]);
+      const ts = Date.now();
+      const [
+        profileRes,
+        overviewRes,
+        coursesRes,
+        activityRes,
+        ticketsRes,
+        notifRes,
+      ] = await Promise.all([
+        api.get(`/api/dashboard/profile?_t=${ts}`),
+        api.get(`/api/dashboard/overview?_t=${ts}`),
+        api.get(`/api/dashboard/courses?_t=${ts}`),
+        api.get(`/api/dashboard/activity?_t=${ts}`),
+        api.get(`/api/dashboard/support-tickets?_t=${ts}`),
+        api.get(`/api/dashboard/notifications?_t=${ts}`),
+      ]);
 
-        if (profileRes.status === 401) {
-          setErrorMsg(
-            "Not logged in (401). Please open /login.html and login."
-          );
-          setLoading(false);
-          return;
-        }
-
-        if (
-          !profileRes ||
-          profileRes.status < 200 ||
-          profileRes.status >= 300
-        ) {
-          throw new Error("Profile fetch failed");
-        }
-
-        const profileData = profileRes.data;
-        const username = profileData.username || "Learner";
-        const email = profileData.email || "";
-        const backendAvatar = profileData.avatar_url || profileData.avatar;
-        const defaultAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-          username
-        )}&background=111827&color=fff`;
-
-        let avatarUrl;
+      if (profileRes.status === 401) {
         try {
-          const emailKey = email ? `skill_user_avatar_${email}` : null;
-          const storedAvatar = emailKey && localStorage.getItem(emailKey || "");
-          if (storedAvatar) {
-            avatarUrl = storedAvatar;
-          } else {
-            avatarUrl = backendAvatar || defaultAvatar;
-          }
-        } catch (e) {
-          avatarUrl = backendAvatar || defaultAvatar;
-        }
-
-        const userObj = { name: username, email, avatar: avatarUrl };
-        setUser(userObj);
-
-        try {
-          if (email) {
-            localStorage.setItem(`skill_user_avatar_${email}`, avatarUrl);
-            localStorage.setItem("skill_user_email", email);
-          }
-          localStorage.setItem("skill_user_avatar", avatarUrl);
-          localStorage.setItem("skill_user_name", username);
-        } catch (e) {
-          console.warn("LocalStorage error:", e);
-        }
-
-        const overviewData =
-          overviewRes.status >= 200 && overviewRes.status < 300
-            ? overviewRes.data
-            : { total_courses: 0, hours_learned: 0, certificates: 0 };
-
-        setStats([
-          {
-            id: 1,
-            label: "Total Courses",
-            value: overviewData.total_courses || 0,
-            tag: "",
-          },
-          {
-            id: 2,
-            label: "Hours Learned",
-            value: overviewData.hours_learned || 0,
-            tag: "Consistency 🔥",
-          },
-          {
-            id: 3,
-            label: "Certificates",
-            value: overviewData.certificates || 0,
-            tag: "More coming soon",
-          },
-        ]);
-
-        const coursesData =
-          coursesRes.status >= 200 && coursesRes.status < 300
-            ? getArray(coursesRes.data, ["courses", "data", "rows"])
-            : [];
-        const formattedCourses = (coursesData || []).map((c) => ({
-          id: c.course_id,
-          title: c.title,
-          level: c.level || "Beginner",
-          progress: c.progress || 0,
-          lastLesson: c.last_lesson || "Start now",
-          paymentId: c.payment_id, // 🔥 MOST IMPORTANT LINE
-        }));
-
-        setCourses(formattedCourses);
-        setSelectedCourse(formattedCourses[0] || null);
-const activityData =
-  activityRes.status >= 200 && activityRes.status < 300
-    ? getArray(activityRes.data, ["activities", "activity", "data", "rows"])
-    : [];
-        setActivity(formatActivity(activityData));
-
-        const ticketsData =
-  ticketsRes.status >= 200 && ticketsRes.status < 300
-    ? getArray(ticketsRes.data, ["tickets", "data", "rows"])
-    : [];
-        const formattedTickets = (ticketsData || []).map((t) => ({
-          id: t.id,
-          text: t.message || t.text || t.body || t.content || "",
-          status: t.status || "open",
-          created_at: t.created_at || t.createdAt || null,
-        }));
-        setSupportList(formattedTickets);
-
-        if (notifRes.status >= 200 && notifRes.status < 300) {
-          const list = getArray(notifRes.data, ["notifications", "data", "rows"]);
-          setNotifications(list);
-          setUnreadCount(getUnreadCount(list));
-        }
-      } catch (err) {
-        console.error("Dashboard load error:", err);
-        setErrorMsg("Failed to load dashboard. Please refresh or try again.");
-      } finally {
+          localStorage.removeItem("skill_user_name");
+          localStorage.removeItem("skill_user_email");
+          localStorage.removeItem("skill_user_avatar");
+        } catch {}
+        setUser(null);
+        setErrorMsg("Not logged in (401). Please open /login.html and login.");
         setLoading(false);
+        return;
+      }
+
+      if (
+        !profileRes ||
+        profileRes.status < 200 ||
+        profileRes.status >= 300
+      ) {
+        throw new Error("Profile fetch failed");
+      }
+
+      const profileData = profileRes.data;
+      const username = profileData.username || "Learner";
+      const email = profileData.email || "";
+      const backendAvatar = profileData.avatar_url || profileData.avatar;
+      const defaultAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+        username
+      )}&background=4f46e5&color=fff`;
+
+      let avatarUrl;
+      try {
+        const emailKey = email ? `skill_user_avatar_${email}` : null;
+        const storedAvatar = emailKey && localStorage.getItem(emailKey);
+        avatarUrl = backendAvatar || storedAvatar || defaultAvatar;
+      } catch {
+        avatarUrl = backendAvatar || defaultAvatar;
+      }
+
+      const userObj = { name: username, email, avatar: avatarUrl };
+      setUser(userObj);
+
+      try {
+        if (email) {
+          localStorage.setItem(`skill_user_avatar_${email}`, avatarUrl);
+          localStorage.setItem("skill_user_email", email);
+        }
+        localStorage.setItem("skill_user_avatar", avatarUrl);
+        localStorage.setItem("skill_user_name", username);
+      } catch (e) {
+        console.warn("LocalStorage error:", e);
+      }
+
+      const overviewData =
+        overviewRes.status >= 200 && overviewRes.status < 300
+          ? overviewRes.data
+          : { total_courses: 0, hours_learned: 0, certificates: 0 };
+
+      setStats([
+        {
+          id: 1,
+          label: "Total Courses",
+          value: overviewData.total_courses || 0,
+          tag: "",
+        },
+        {
+          id: 2,
+          label: "Hours Learned",
+          value: overviewData.hours_learned || 0,
+          tag: "Consistency 🔥",
+        },
+        {
+          id: 3,
+          label: "Certificates",
+          value: overviewData.certificates || 0,
+          tag: "More coming soon",
+        },
+      ]);
+
+      const coursesData =
+        coursesRes.status >= 200 && coursesRes.status < 300
+          ? getArray(coursesRes.data, ["courses", "data", "rows"])
+          : [];
+
+      const formattedCourses = (coursesData || []).map((c) => ({
+        id: c.course_id,
+        title: c.title,
+        level: c.level || "Beginner",
+        progress: c.progress || 0,
+        lastLesson: c.last_lesson || "Start now",
+        paymentId: c.payment_id,
+      }));
+
+      setCourses(formattedCourses);
+      setSelectedCourse((prev) => {
+        if (!formattedCourses.length) return null;
+        const found = formattedCourses.find((c) => c.id === prev?.id);
+        return found || formattedCourses[0];
+      });
+
+      const activityData =
+        activityRes.status >= 200 && activityRes.status < 300
+          ? getArray(activityRes.data, ["activities", "activity", "data", "rows"])
+          : [];
+      setActivity(formatActivity(activityData));
+
+      const ticketsData =
+        ticketsRes.status >= 200 && ticketsRes.status < 300
+          ? getArray(ticketsRes.data, ["tickets", "data", "rows"])
+          : [];
+      const formattedTickets = (ticketsData || []).map((t) => ({
+        id: t.id,
+        text: t.message || t.text || t.body || t.content || "",
+        status: t.status || "open",
+        created_at: t.created_at || t.createdAt || null,
+      }));
+      setSupportList(formattedTickets);
+
+      if (notifRes.status >= 200 && notifRes.status < 300) {
+        const list = getArray(notifRes.data, ["notifications", "data", "rows"]);
+        setNotifications(list);
+        setUnreadCount(getUnreadCount(list));
+      }
+    } catch (err) {
+      console.error("Dashboard load error:", err);
+      setErrorMsg("Failed to load dashboard. Please refresh or try again.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchAll(true);
+
+    const handlePageShow = (event) => {
+      if (event.persisted) {
+        setUser(null);
+        fetchAll(true);
       }
     };
 
-    fetchAll();
-  }, []);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        fetchAll(false);
+      }
+    };
 
-  // Overview / Activity tab pe aate hi latest timeline
+    window.addEventListener("pageshow", handlePageShow);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [fetchAll]);
+
   useEffect(() => {
     if (activeTab === "overview" || activeTab === "activity") {
       reloadActivity();
@@ -359,13 +446,12 @@ const activityData =
     c.title.toLowerCase().includes(search.toLowerCase())
   );
 
-  // 🔁 UPDATED FUNCTION: support ticket + admin copy
+  // Support ticket + admin copy
   const handleSupportSubmit = async (e) => {
     e.preventDefault();
     if (!supportMessage.trim()) return;
 
     try {
-      // 1) User ke liye ticket create (support_tickets table)
       const ticketRes = await api.post("/api/dashboard/support-tickets", {
         subject: "Dashboard support",
         message: supportMessage.trim(),
@@ -380,7 +466,6 @@ const activityData =
         throw new Error("Support ticket submit failed");
       }
 
-      // 2) Admin ke liye copy /api/support (support_messages table)
       try {
         await api.post("/api/support", {
           name: user?.name || "Dashboard User",
@@ -391,7 +476,6 @@ const activityData =
         console.warn("Admin support copy failed (ignored):", copyErr);
       }
 
-      // 3) Local list update
       const created = ticketRes.data?.ticket || ticketRes.data?.data;
       const newTicket = created
         ? {
@@ -418,22 +502,25 @@ const activityData =
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      localStorage.removeItem("skill_user_name");
+      localStorage.removeItem("skill_user_email");
+      localStorage.removeItem("skill_user_avatar");
+      setUser(null);
 
-const handleLogout = async () => {
-  try {
-    const res = await api.get("/logout");
+      const res = await api.get("/logout");
 
-    if (res.status >= 200 && res.status < 400) {
-      window.location.href = "/login.html";
-    } else {
-      alert("Logout failed. Please try again.");
+      if (res.status >= 200 && res.status < 400) {
+        window.location.replace("/login.html");
+      } else {
+        alert("Logout failed. Please try again.");
+      }
+    } catch (error) {
+      console.error("Logout error:", error);
+      alert("Unable to logout. Please try again.");
     }
-  } catch (error) {
-    console.error("Logout error:", error);
-    alert("Unable to logout. Please try again.");
-  }
-};
-
+  };
 
   const handleLogoClick = () => {
     window.location.href = "/Frontend/course/home.html";
@@ -443,6 +530,7 @@ const handleLogout = async () => {
 
   // ------------------- AVATAR HANDLERS -------------------
   const handleAvatarClick = () => {
+    setShowNotif(false);
     setAvatarError("");
     setAvatarFile(null);
     setAvatarPreview("");
@@ -531,6 +619,7 @@ const handleLogout = async () => {
 
   // ------------------- NOTIFICATION HANDLERS -------------------
   const handleNotifClick = async () => {
+    setShowAvatarPopup(false);
     const next = !showNotif;
     setShowNotif(next);
 
@@ -552,62 +641,84 @@ const handleLogout = async () => {
   // ------------------- RENDER -------------------
   return (
     <div className="dash-root" data-theme={theme}>
-      {/* Sidebar */}
-      <aside className="dash-sidebar">
+      {/* Mobile / Tablet Drawer Backdrop */}
+      {mobileMenuOpen && (
         <div
-          className="dash-logo"
-          onClick={handleLogoClick}
-          style={{ cursor: "pointer" }}
-        >
-          <span className="logo-dot" />
-          <span className="logo-text">Skill Gateway</span>
+          className="dash-backdrop"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      {/* Sidebar (Fixed on Desktop, Slide-Out Drawer on Mobile/Tablet) */}
+      <aside className={`dash-sidebar ${mobileMenuOpen ? "is-open" : ""}`}>
+        <div className="dash-sidebar-header">
+          <div
+            className="dash-logo"
+            onClick={handleLogoClick}
+            style={{ cursor: "pointer" }}
+          >
+            <span className="logo-dot" />
+            <span className="logo-text">Skill Gateway</span>
+          </div>
+
+          <button
+            type="button"
+            className="sidebar-close-btn"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
         </div>
 
-        <nav className="dash-nav">
+        <nav className="dash-nav" aria-label="Dashboard sections">
           <button
             className={
               "nav-item" + (activeTab === "overview" ? " nav-item-active" : "")
             }
-            onClick={() => setActiveTab("overview")}
+            onClick={() => handleSelectTab("overview")}
           >
-            <span>🏠</span>
-            <span>Overview</span>
+            <span className="nav-icon">🏠</span>
+            <span className="nav-label">Overview</span>
           </button>
           <button
             className={
               "nav-item" + (activeTab === "courses" ? " nav-item-active" : "")
             }
-            onClick={() => setActiveTab("courses")}
+            onClick={() => handleSelectTab("courses")}
           >
-            <span>📚</span>
-            <span>My Courses</span>
+            <span className="nav-icon">📚</span>
+            <span className="nav-label">My Courses</span>
           </button>
           <button
             className={
               "nav-item" + (activeTab === "activity" ? " nav-item-active" : "")
             }
-            onClick={() => setActiveTab("activity")}
+            onClick={() => handleSelectTab("activity")}
           >
-            <span>⚡</span>
-            <span>Activity</span>
+            <span className="nav-icon">⚡</span>
+            <span className="nav-label">Activity</span>
           </button>
           <button
             className={
               "nav-item" + (activeTab === "support" ? " nav-item-active" : "")
             }
-            onClick={() => setActiveTab("support")}
+            onClick={() => handleSelectTab("support")}
           >
-            <span>💬</span>
-            <span>Support</span>
+            <span className="nav-icon">💬</span>
+            <span className="nav-label">Support</span>
           </button>
         </nav>
 
         <div className="dash-sidebar-footer">
-          <p className="sidebar-tip-title">Today&apos;s tip</p>
-          <p className="sidebar-tip-text">
-            45–60 minutes of focused learning &amp; a short revision is better
-            than 4 hours of scrolling. 🧠
-          </p>
+          <div className="sidebar-tip-card">
+            <p className="sidebar-tip-title">Today&apos;s tip</p>
+            <p className="sidebar-tip-text">
+              45–60 minutes of focused learning &amp; a short revision is better
+              than 4 hours of scrolling. 🧠
+            </p>
+          </div>
           <button className="sidebar-logout" onClick={handleLogout}>
             Logout
           </button>
@@ -618,13 +729,31 @@ const handleLogout = async () => {
       <main className="dash-main">
         {/* Topbar */}
         <header className="dash-topbar">
-          <div className="dash-title-wrap">
-            <h1 className="dash-title">Hi, {firstName} 👋</h1>
-            <p className="dash-subtitle">Welcome back to your dashboard.</p>
+          <div className="dash-topbar-left">
+            {/* Easy-Access Menu Button (Mobile & Tablet) */}
+            <button
+              type="button"
+              className="menu-toggle-btn"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open sections menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              <span className="menu-toggle-bars" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span className="menu-toggle-text">Menu</span>
+            </button>
+
+            <div className="dash-title-wrap">
+              <h1 className="dash-title">Hi, {firstName} 👋</h1>
+              <p className="dash-subtitle">Welcome back to your dashboard.</p>
+            </div>
           </div>
 
           <div className="dash-topbar-right">
-            {/* 🌙 / ☀️ Cool Theme Toggle Button */}
+            {/* Light / Dark Mode Toggle */}
             <button
               type="button"
               className="theme-toggle"
@@ -636,10 +765,11 @@ const handleLogout = async () => {
                 {theme === "dark" ? "☀️" : "🌙"}
               </span>
               <span className="theme-toggle-label">
-                {theme === "dark" ? "Light Mode" : "Dark Mode"}
+                {theme === "dark" ? "Light" : "Dark"}
               </span>
             </button>
 
+            {/* Search */}
             <div className="dash-search">
               <input
                 type="text"
@@ -650,10 +780,13 @@ const handleLogout = async () => {
             </div>
 
             {/* Notifications */}
-            <div className="notif-wrapper">
+            <div className="notif-wrapper" ref={notifRef}>
               <button
-                className="dash-icon-btn"
+                type="button"
+                className={`dash-icon-btn ${showNotif ? "is-active" : ""}`}
                 title="Notifications"
+                aria-label="Notifications"
+                aria-expanded={showNotif}
                 onClick={handleNotifClick}
               >
                 <span className="bell-icon">🔔</span>
@@ -663,49 +796,76 @@ const handleLogout = async () => {
               </button>
 
               {showNotif && (
-                <div className="notif-popover">
+                <div className="notif-popover" role="dialog" aria-label="Notifications">
                   <div className="notif-header">
                     <span>Notifications</span>
-                    {!notifications.length && (
-                      <span className="notif-empty">No notifications yet</span>
-                    )}
+                    <button
+                      type="button"
+                      className="popover-close-btn"
+                      onClick={() => setShowNotif(false)}
+                      aria-label="Close notifications"
+                    >
+                      ×
+                    </button>
                   </div>
-                  <div className="notif-list">
-                    {notifications.map((n) => (
-                      <div
-                        key={n.id}
-                        className={
-                          "notif-item" + (n.is_read ? "" : " notif-item-unread")
-                        }
-                      >
-                        <p className="notif-text">{n.message}</p>
-                        <p className="notif-time">{n.time}</p>
-                      </div>
-                    ))}
-                  </div>
+
+                  {!notifications.length ? (
+                    <div className="notif-empty-state">
+                      <span className="notif-empty-icon">🔕</span>
+                      <p>You&apos;re all caught up! No notifications yet.</p>
+                    </div>
+                  ) : (
+                    <div className="notif-list">
+                      {notifications.map((n) => (
+                        <div
+                          key={n.id}
+                          className={
+                            "notif-item" + (n.is_read ? "" : " notif-item-unread")
+                          }
+                        >
+                          <p className="notif-text">{n.message}</p>
+                          <p className="notif-time">{n.time}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
 
-            {/* User / avatar */}
-            <div className="dash-user">
-              <div
-                className="dash-user-avatar-wrapper"
+            {/* User / Avatar */}
+            <div className="dash-user" ref={avatarRef}>
+              <button
+                type="button"
+                className={`dash-user-trigger ${showAvatarPopup ? "is-active" : ""}`}
                 onClick={handleAvatarClick}
-                title="Change profile picture"
+                title="Profile & avatar settings"
+                aria-expanded={showAvatarPopup}
               >
-                {user && <img src={user.avatar} alt="avatar" />}
-              </div>
+                <div className="dash-user-avatar-wrapper">
+                  {user ? (
+                    <img src={user.avatar} alt={user.name || "avatar"} />
+                  ) : (
+                    <span className="avatar-fallback">👤</span>
+                  )}
+                </div>
 
-              {/* NEW COMPACT AVATAR MODAL (app-style) */}
+                <div className="dash-user-meta">
+                  <p className="dash-user-name">{user?.name || "Loading..."}</p>
+                  <p className="dash-user-email">{user?.email || ""}</p>
+                </div>
+              </button>
+
+              {/* Avatar & Profile Modal */}
               {showAvatarPopup && (
-                <div className="avatar-modal">
+                <div className="avatar-modal" role="dialog" aria-label="Profile photo">
                   <div className="avatar-modal-header">
-                    <span>Profile photo</span>
+                    <span>Profile &amp; Photo</span>
                     <button
                       type="button"
                       className="avatar-modal-close"
                       onClick={() => setShowAvatarPopup(false)}
+                      aria-label="Close profile popup"
                     >
                       ×
                     </button>
@@ -763,19 +923,36 @@ const handleLogout = async () => {
                       className="primary-btn small"
                       onClick={handleAvatarSave}
                     >
-                      Save
+                      Save Photo
                     </button>
                   </div>
                 </div>
               )}
-
-              <div>
-                <p className="dash-user-name">{user?.name || "Loading..."}</p>
-                <p className="dash-user-email">{user?.email || ""}</p>
-              </div>
             </div>
           </div>
         </header>
+
+        {/* Quick Section Pill Bar for Mobile/Tablet Instant Jump */}
+        <div className="mobile-quick-tabs" role="tablist" aria-label="Quick section switcher">
+          {[
+            { id: "overview", icon: "🏠", label: "Overview" },
+            { id: "courses", icon: "📚", label: "My Courses" },
+            { id: "activity", icon: "⚡", label: "Activity" },
+            { id: "support", icon: "💬", label: "Support" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              className={`quick-tab-pill ${activeTab === tab.id ? "is-active" : ""}`}
+              onClick={() => handleSelectTab(tab.id)}
+            >
+              <span>{tab.icon}</span>
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
 
         {/* Content */}
         <section className="dash-content">
@@ -783,7 +960,9 @@ const handleLogout = async () => {
             <p style={{ padding: "12px" }}>Loading your dashboard...</p>
           )}
           {errorMsg && !loading && (
-            <p style={{ padding: "12px", color: "red" }}>{errorMsg}</p>
+            <p style={{ padding: "12px", color: "var(--dash-danger)" }}>
+              {errorMsg}
+            </p>
           )}
 
           {!loading && !errorMsg && (
@@ -808,6 +987,7 @@ const handleLogout = async () => {
                   downloadInvoice={downloadInvoice}
                 />
               )}
+
               {activeTab === "activity" && <ActivityTab activity={activity} />}
 
               {activeTab === "support" && (
@@ -822,7 +1002,7 @@ const handleLogout = async () => {
           )}
         </section>
 
-        {/* 👉 Course player overlay */}
+        {/* Course player overlay */}
         {activeCourseId && (
           <CoursePlayer
             courseId={activeCourseId}
@@ -915,13 +1095,16 @@ function Overview({
               </div>
               <button
                 className="primary-btn"
+                style={{ marginTop: "14px" }}
                 onClick={() => onOpenCourse(selectedCourse.id)}
               >
                 Continue course
               </button>
             </>
           ) : (
-            <p>No course selected yet.</p>
+            <p className="panel-text" style={{ marginTop: "10px" }}>
+              No course selected yet.
+            </p>
           )}
         </div>
 
@@ -979,27 +1162,31 @@ function CoursesTab({
                 />
               </div>
 
-              <p className="course-meta">
+              <p className="course-meta" style={{ marginTop: "8px" }}>
                 Progress: <strong>{course.progress}%</strong>
               </p>
 
-              <button
-                className="secondary-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpenCourse(course.id);
-                }}
-              >
-                Open course
-              </button>
+              <div className="course-card-actions">
+                <button
+                  className="secondary-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenCourse(course.id);
+                  }}
+                >
+                  Open course
+                </button>
 
-              {/* ✅ NEW BUTTON */}
-              <button
-                className="secondary-btn"
-                onClick={() => downloadInvoice(course.paymentId)}
-              >
-                Download Invoice
-              </button>
+                <button
+                  className="secondary-btn"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    downloadInvoice(course.paymentId);
+                  }}
+                >
+                  Download Invoice
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -1017,7 +1204,9 @@ function CoursesTab({
             </ul>
           </>
         ) : (
-          <p>Select a course to see your learning plan.</p>
+          <p className="panel-text" style={{ marginTop: "10px" }}>
+            Select a course to see your learning plan.
+          </p>
         )}
       </div>
     </div>
@@ -1045,7 +1234,6 @@ function ActivityTab({ activity }) {
   );
 }
 
-// Render common Markdown-like structures without adding a new package.
 function SkillBotMessage({ text }) {
   const source = String(text || "").replace(/\r\n/g, "\n");
   const lines = source.split("\n");
@@ -1121,9 +1309,11 @@ function SkillBotMessage({ text }) {
 
   const renderInline = (value) => {
     return value.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-      part.startsWith("**") && part.endsWith("**")
-        ? <strong key={index}>{part.slice(2, -2)}</strong>
-        : part
+      part.startsWith("**") && part.endsWith("**") ? (
+        <strong key={index}>{part.slice(2, -2)}</strong>
+      ) : (
+        part
+      )
     );
   };
 
@@ -1132,12 +1322,26 @@ function SkillBotMessage({ text }) {
       {blocks.map((block, index) => {
         if (block.type === "ul" || block.type === "ol") {
           const ListTag = block.type;
-          return <ListTag key="{index}">{block.items.map((item, i) => <li key={i}>{renderInline(item)}</li>)}</ListTag>;
+          return (
+            <ListTag key="{index}">
+              {block.items.map((item, i) => (
+                <li key={i}>{renderInline(item)}</li>
+              ))}
+            </ListTag>
+          );
         }
-        if (block.type === "code") return <pre className="skillbot-code" key={index}><code>{block.value}</code></pre>;
+        if (block.type === "code") {
+          return (
+            <pre className="skillbot-code" key={index}>
+              <code>{block.value}</code>
+            </pre>
+          );
+        }
         if (block.type.startsWith("h")) {
           const HeadingTag = block.type;
-          return <HeadingTag key="{index}">{renderInline(block.value)}</HeadingTag>;
+          return (
+            <HeadingTag key="{index}">{renderInline(block.value)}</HeadingTag>
+          );
         }
         return <p key={index}>{renderInline(block.value)}</p>;
       })}
@@ -1192,7 +1396,9 @@ function ChatbotPanel() {
 
       if (res.status < 200 || res.status >= 300) {
         throw new Error(
-          res.data?.error || res.data?.message || `SkillBot request failed (${res.status})`
+          res.data?.error ||
+            res.data?.message ||
+            `SkillBot request failed (${res.status})`
         );
       }
 
@@ -1250,15 +1456,17 @@ function ChatbotPanel() {
             }
           >
             <div className="chat-text">
-  <SkillBotMessage text={m.text} />
-</div>
+              <SkillBotMessage text="{m.text}"/>
+            </div>
             <span className="chat-time">{m.time}</span>
           </div>
         ))}
 
         {isBotTyping && (
           <div className="chat-bubble chat-bubble-bot">
-            <p className="chat-text">SkillBot is thinking<span className="chat-ellipsis">...</span></p>
+            <p className="chat-text">
+              SkillBot is thinking<span className="chat-ellipsis">...</span>
+            </p>
           </div>
         )}
       </div>

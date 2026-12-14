@@ -2,522 +2,1105 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy — Skill Gateway</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy | Skill Gateway</title>
     <meta
       name="description"
-      content="Privacy policy for Skill Gateway - how we collect, use and protect user data."
+      content="Privacy policy for Skill Gateway — how we collect, use, and protect user data."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Sync Light/Dark theme with Skill Gateway Dashboard & other pages
+      (function () {
+        try {
+          var saved = localStorage.getItem("skill_gateway_theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+              ? "dark"
+              : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
     <style>
-      :root {
-        --bg: #0f1724;
-        --card: #0b1220;
-        --muted: #98a0b3;
-        --accent: #7c5cff;
-        --glass: rgba(255, 255, 255, 0.04);
-        --radius: 18px;
-        color-scheme: dark;
-        --max-width: 1100px;
-        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial;
-      }
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-        background: linear-gradient(180deg, #071022 0%, #07162a 60%);
-        color: #e6eef8;
-        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial;
+
+      html {
+        scroll-behavior: smooth;
       }
 
-      /* Back Button */
+      :root,
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --subtle: #64748b;
+        --border: #e2e8f0;
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --primary-soft: #eef2ff;
+        --accent: #059669;
+        --accent-soft: #ecfdf5;
+        --shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #090e1a;
+        --surface: #111827;
+        --surface-soft: #182234;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --border: #263248;
+        --primary: #818cf8;
+        --primary-hover: #6366f1;
+        --primary-soft: rgba(129, 140, 248, 0.14);
+        --accent: #34d399;
+        --accent-soft: rgba(52, 211, 153, 0.13);
+        --shadow: 0 22px 52px rgba(0, 0, 0, 0.46);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      /* Top Utility Bar */
+      .top-bar {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 22px 24px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
       .back-btn {
-        position: fixed;
-        top: 16px;
-        left: 16px;
-        padding: 8px 14px;
-        background: var(--accent);
-        color: #050816;
-        border: none;
-        border-radius: 999px;
-        cursor: pointer;
-        font-size: 0.9rem;
-        font-weight: 600;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        z-index: 50;
-        transition: 0.18s ease;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.18s ease;
       }
+
       .back-btn:hover {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateX(-2px);
       }
 
-      .container {
-        max-width: var(--max-width);
-        margin: 64px auto 48px auto;
-        padding: 28px;
-        border-radius: 20px;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.02),
-          rgba(255, 255, 255, 0.01)
-        );
-        box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
-      }
-
-      header {
+      .top-actions {
         display: flex;
-        gap: 20px;
         align-items: center;
-        margin-bottom: 18px;
+        gap: 10px;
       }
-      .logo {
-        width: 64px;
-        height: 64px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, var(--accent), #4cc9f0);
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 4px var(--primary-soft);
+      }
+
+      .icon-action-btn {
+        height: 38px;
+        padding: 0 12px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        transition: all 0.18s ease;
+      }
+
+      .icon-action-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      /* Container */
+      .container {
+        max-width: 1120px;
+        margin: 24px auto 64px;
+        padding: 0 24px;
+      }
+
+      /* Header Banner */
+      .policy-header {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 32px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .logo-badge {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 22px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 800;
-        color: #061226;
-        box-shadow: 0 6px 20px rgba(124, 92, 255, 0.18);
-      }
-      h1 {
-        font-size: 1.6rem;
-        margin: 0;
-      }
-      p.lead {
-        color: var(--muted);
-        margin: 6px 0 0;
-        font-size: 0.95rem;
+        flex-shrink: 0;
+        box-shadow: 0 10px 24px rgba(79, 70, 229, 0.25);
       }
 
+      h1 {
+        margin: 0;
+        font-size: clamp(22px, 3vw, 28px);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: var(--text);
+      }
+
+      .lead {
+        margin: 5px 0 0;
+        font-size: 13.5px;
+        color: var(--subtle);
+        line-height: 1.5;
+      }
+
+      .lead strong {
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* Layout Grid */
       .grid {
         display: grid;
-        grid-template-columns: 320px 1fr;
-        gap: 28px;
-        margin-top: 20px;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 26px;
+        margin-top: 24px;
+        align-items: start;
       }
+
+      /* Sticky Table of Contents */
       nav.toc {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 20px 16px;
+        border-radius: 18px;
+        box-shadow: var(--shadow);
         position: sticky;
-        top: 28px;
-        padding: 18px;
-        background: var(--card);
-        border-radius: 14px;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+        top: 22px;
       }
+
       nav.toc h3 {
         margin: 0 0 12px;
-        font-size: 0.95rem;
+        padding: 0 10px;
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--subtle);
       }
+
       nav.toc ul {
         list-style: none;
         padding: 0;
         margin: 0;
         display: flex;
         flex-direction: column;
-        gap: 8px;
-      }
-      nav.toc a {
-        display: block;
-        padding: 8px;
-        border-radius: 10px;
-        color: var(--muted);
-        text-decoration: none;
-        font-size: 0.95rem;
-      }
-      nav.toc a:hover {
-        background: var(--glass);
-        color: #fff;
+        gap: 4px;
       }
 
-      article.card {
-        padding: 26px;
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, 0.01),
-          rgba(255, 255, 255, 0.005)
-        );
-        border-radius: 14px;
-      }
-      article h2 {
-        font-size: 1.15rem;
-        margin-top: 0;
-      }
-      .meta {
-        display: flex;
-        gap: 12px;
-        align-items: center;
+      nav.toc a {
+        text-decoration: none;
         color: var(--muted);
-        font-size: 0.9rem;
-        margin-bottom: 18px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 13.5px;
+        font-weight: 600;
+        display: block;
+        transition: all 0.16s ease;
+      }
+
+      nav.toc a:hover {
+        background: var(--surface-soft);
+        color: var(--primary);
+      }
+
+      nav.toc a.is-active {
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+
+      /* Main Policy Article */
+      article.card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 34px 36px;
+        box-shadow: var(--shadow);
+      }
+
+      .meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 20px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+        color: var(--subtle);
+      }
+
+      .meta-bar a {
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .meta-bar a:hover {
+        text-decoration: underline;
       }
 
       section {
-        margin-bottom: 20px;
-      }
-      .muted {
-        color: var(--muted);
-      }
-      .accent {
-        color: var(--accent);
-        font-weight: 600;
+        scroll-margin-top: 24px;
+        padding-bottom: 26px;
+        margin-bottom: 26px;
+        border-bottom: 1px solid var(--border);
       }
 
-      dl {
-        display: grid;
-        grid-template-columns: 180px 1fr;
-        gap: 6px 14px;
-      }
-      dt {
-        color: var(--muted);
-        font-weight: 600;
-      }
-      dd {
-        margin: 0;
-        color: #dbe9ff;
+      section:last-of-type {
+        border-bottom: 0;
+        padding-bottom: 0;
+        margin-bottom: 0;
       }
 
-      /* accordion */
-      .accordion {
-        border-radius: 12px;
+      article h2 {
+        margin: 0 0 10px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .sec-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-size: 12.5px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      .body-text {
+        margin: 0 0 12px;
+        font-size: 14.5px;
+        line-height: 1.72;
+        color: var(--muted);
+      }
+
+      .clean-list {
+        margin: 10px 0 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.75;
+      }
+
+      .clean-list li {
+        margin-bottom: 6px;
+      }
+
+      .clean-list strong {
+        color: var(--text);
+      }
+
+      /* Structured Data Grid (Information We Collect) */
+      .data-grid {
+        margin-top: 14px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.03);
       }
+
+      .data-row {
+        display: grid;
+        grid-template-columns: 185px minmax(0, 1fr);
+        gap: 14px;
+        padding: 13px 16px;
+        background: var(--surface-soft);
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .data-row:last-child {
+        border-bottom: 0;
+      }
+
+      .data-label {
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .data-value {
+        color: var(--muted);
+      }
+
+      /* Cookie Accordion */
+      .accordion {
+        margin-top: 14px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface-soft);
+      }
+
       .item {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        border-bottom: 1px solid var(--border);
       }
+
+      .item:last-child {
+        border-bottom: 0;
+      }
+
       .item button {
         width: 100%;
         text-align: left;
-        padding: 16px;
+        padding: 15px 18px;
         border: 0;
         background: transparent;
-        color: inherit;
+        color: var(--text);
+        font-family: inherit;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-weight: 600;
-        font-size: 0.98rem;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background-color 0.16s ease;
       }
-      .item button:focus {
-        outline: 2px solid rgba(124, 92, 255, 0.18);
+
+      .item button:hover {
+        background: var(--primary-soft);
       }
+
+      .acc-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .cookie-tag {
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        background: var(--primary-soft);
+        color: var(--primary);
+      }
+
+      .cookie-tag.required {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .acc-arrow {
+        font-size: 13px;
+        color: var(--subtle);
+        transition: transform 0.2s ease;
+      }
+
+      .item.open .acc-arrow {
+        transform: rotate(180deg);
+        color: var(--primary);
+      }
+
       .panel {
-        padding: 0 16px 16px 16px;
+        padding: 0 18px 16px;
         color: var(--muted);
-        line-height: 1.6;
+        font-size: 13.8px;
+        line-height: 1.65;
         display: none;
       }
+
+      .panel p {
+        margin: 0;
+      }
+
       .item.open .panel {
         display: block;
-        color: #dbe9ff;
       }
 
-      footer {
+      /* Contact Box */
+      .info-callout {
         margin-top: 12px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+      }
+
+      .email-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 14px;
+        margin-top: 8px;
+      }
+
+      .copy-email-btn {
+        padding: 4px 10px;
+        border-radius: 7px;
+        border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .copy-email-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      address.support-address {
+        font-style: normal;
+        font-size: 14px;
+        line-height: 1.65;
         color: var(--muted);
-        font-size: 0.9rem;
       }
 
-      /* Home Button */
+      /* Footer */
+      .article-footer {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-note {
+        font-size: 12.5px;
+        color: var(--subtle);
+      }
+
       .home-btn {
-        display: block;
-        width: 210px;
-        margin: 20px auto 0 auto;
-        padding: 11px 0;
-        text-align: center;
-        font-size: 0.98rem;
-        color: #050816;
-        background: #22c55e;
-        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 22px;
+        border-radius: 12px;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 700;
         text-decoration: none;
-        font-weight: 600;
-        box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
-        transition: 0.2s ease;
-      }
-      .home-btn:hover {
-        transform: translateY(-2px) scale(1.02);
-        box-shadow: 0 10px 26px rgba(34, 197, 94, 0.6);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+        transition: background-color 0.18s ease, transform 0.18s ease;
       }
 
-      @media (max-width: 880px) {
+      .home-btn:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
         .grid {
           grid-template-columns: 1fr;
         }
         nav.toc {
           position: static;
         }
+        nav.toc ul {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        nav.toc a {
+          padding: 7px 11px;
+          font-size: 12.5px;
+          background: var(--surface-soft);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .top-bar {
+          padding: 16px 16px 0;
+        }
         .container {
-          margin-top: 72px;
+          padding: 0 16px;
+          margin: 18px auto 44px;
+        }
+        .policy-header {
+          padding: 22px 20px;
+        }
+        article.card {
+          padding: 24px 20px;
+        }
+        .data-row {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .print-label {
+          display: none;
         }
       }
 
       @media print {
+        .top-bar,
+        nav.toc,
+        .home-btn,
+        .copy-email-btn {
+          display: none !important;
+        }
         body {
-          background: white;
-          color: black;
+          background: #ffffff;
+          color: #000000;
         }
         .container {
-          box-shadow: none;
-          border-radius: 0;
-          background: white;
           margin: 0;
+          padding: 0;
         }
-        nav.toc,
-        .logo,
-        .back-btn,
-        .home-btn {
-          display: none !important;
+        .policy-header,
+        article.card {
+          box-shadow: none;
+          border: 1px solid #cbd5e1;
+        }
+        .panel {
+          display: block !important;
         }
       }
     </style>
   </head>
 
   <body>
-    <!-- BACK BUTTON -->
-    <button class="back-btn" onclick="history.back()">← Back</button>
+    <header class="top-bar">
+      <button type="button" class="back-btn" id="smartBackBtn">
+        <span>←</span>
+        <span>Back</span>
+      </button>
+
+      <div class="top-actions">
+        <a href="../home.html" class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>Skill Gateway</span>
+        </a>
+        <button
+          type="button"
+          class="icon-action-btn"
+          onclick="window.print()"
+          title="Print or Save as PDF"
+        >
+          <span>🖨️</span>
+          <span class="print-label">Print</span>
+        </button>
+        <button
+          type="button"
+          class="icon-action-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle color theme"
+          title="Switch Light / Dark mode"
+        >
+          🌙
+        </button>
+      </div>
+    </header>
 
     <main class="container" role="main">
-      <header>
-        <div class="logo">S</div>
-        <div>
-          <h1>Privacy Policy</h1>
-          <p class="lead">
-            Effective date: <span class="accent">January 1, 2025</span> — Skill
-            Gateway helps students learn in an effective and smarter way.
-          </p>
+      <div class="policy-header">
+        <div class="header-left">
+          <div class="logo-badge" aria-hidden="true">S</div>
+          <div>
+            <h1>Privacy Policy</h1>
+            <p class="lead">
+              Effective date: <strong>January 1, 2025</strong> — How Skill
+              Gateway collects, uses, and protects your data.
+            </p>
+          </div>
         </div>
-      </header>
+        <span class="status-pill">We Never Sell Your Data</span>
+      </div>
 
       <div class="grid">
         <nav class="toc" aria-label="Table of contents">
           <h3>On this page</h3>
           <ul>
-            <li><a href="#overview">Overview</a></li>
-            <li><a href="#info-we-collect">Information we collect</a></li>
-            <li><a href="#how-we-use">How we use it</a></li>
-            <li><a href="#sharing">Sharing &amp; disclosure</a></li>
-            <li><a href="#your-rights">Your rights</a></li>
-            <li><a href="#security">Security</a></li>
-            <li><a href="#cookies">Cookies &amp; tracking</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#overview">1. Overview</a></li>
+            <li><a href="#info-we-collect">2. Information We Collect</a></li>
+            <li><a href="#how-we-use">3. How We Use It</a></li>
+            <li><a href="#sharing">4. Sharing &amp; Disclosure</a></li>
+            <li><a href="#your-rights">5. Your Rights</a></li>
+            <li><a href="#security">6. Security</a></li>
+            <li><a href="#cookies">7. Cookies &amp; Tracking</a></li>
+            <li><a href="#children">8. Children&apos;s Privacy</a></li>
+            <li><a href="#changes">9. Policy Changes</a></li>
+            <li><a href="#contact">10. Contact</a></li>
           </ul>
         </nav>
 
         <article class="card" aria-labelledby="privacy-title">
-          <h2 id="privacy-title">Skill Gateway — Privacy Policy</h2>
-          <div class="meta">
-            <span class="muted">Last updated: January 1, 2025</span>
+          <div class="meta-bar" id="privacy-title">
+            <span>Last updated: <strong>January 1, 2025</strong></span>
             <span aria-hidden="true">•</span>
-            <a href="#contact" class="muted">Contact us</a>
+            <a href="#contact">Contact Privacy Team ↓</a>
           </div>
 
+          <!-- 1. Overview -->
           <section id="overview">
-            <h3>Overview</h3>
-            <p class="muted">
-              Skill Gateway respects your privacy. This policy explains what
-              information we collect, why we collect it, and how you can manage
-              or delete your data.
+            <h2><span class="sec-num">1</span>Overview</h2>
+            <p class="body-text">
+              Skill Gateway respects your privacy. This policy explains clearly
+              what personal information we collect when you use our courses and
+              student dashboard, why we collect it, and how you can manage,
+              export, or delete your data at any time.
             </p>
           </section>
 
+          <!-- 2. Information We Collect -->
           <section id="info-we-collect">
-            <h3>Information we collect</h3>
-            <dl>
-              <dt>Account data</dt>
-              <dd>
-                Full name, email address, password (hashed), profile info.
-              </dd>
+            <h2><span class="sec-num">2</span>Information We Collect</h2>
+            <div class="data-grid">
+              <div class="data-row">
+                <div class="data-label">Account Data</div>
+                <div class="data-value">
+                  Full name, email address, hashed password (or Google OAuth
+                  profile), and optional profile avatar.
+                </div>
+              </div>
 
-              <dt>Usage data</dt>
-              <dd>
-                Pages you visit, actions within the platform, timestamps,
-                learning analytics.
-              </dd>
+              <div class="data-row">
+                <div class="data-label">Usage &amp; Learning Data</div>
+                <div class="data-value">
+                  Pages visited, enrolled courses, lesson completion progress,
+                  quiz attempts, and timestamps.
+                </div>
+              </div>
 
-              <dt>Device &amp; technical</dt>
-              <dd>
-                IP address, browser type, operating system, device identifiers.
-              </dd>
+              <div class="data-row">
+                <div class="data-label">Device &amp; Technical</div>
+                <div class="data-value">
+                  IP address, browser type, operating system, and basic session
+                  security identifiers.
+                </div>
+              </div>
 
-              <dt>Payment</dt>
-              <dd>
-                Billing details &amp; transactions (processed securely by our
-                payment partners — we never store full card numbers).
-              </dd>
+              <div class="data-row">
+                <div class="data-label">Payment Records</div>
+                <div class="data-value">
+                  Order IDs, invoices, and transaction status processed securely
+                  by our payment partners — we never store full card or UPI PIN
+                  details.
+                </div>
+              </div>
 
-              <dt>Marketing</dt>
-              <dd>Email preferences, promotional interactions.</dd>
-            </dl>
+              <div class="data-row">
+                <div class="data-label">Communication</div>
+                <div class="data-value">
+                  Support tickets, SkillBot queries, and email notification
+                  preferences.
+                </div>
+              </div>
+            </div>
           </section>
 
+          <!-- 3. How We Use It -->
           <section id="how-we-use">
-            <h3>How we use your information</h3>
-            <ul class="muted">
-              <li>To provide and improve Skill Gateway services.</li>
-              <li>To process course purchases & payments.</li>
-              <li>To communicate with you and offer support.</li>
+            <h2><span class="sec-num">3</span>How We Use Your Information</h2>
+            <ul class="clean-list">
               <li>
-                To personalize content, recommendations, and learning insights.
+                To operate, maintain, and improve Skill Gateway courses and
+                dashboard features.
               </li>
-              <li>To protect against fraud and comply with legal rules.</li>
+              <li>
+                To process course enrollments, payments, and generate downloadable
+                invoices.
+              </li>
+              <li>
+                To respond to support tickets and send important account or
+                course updates.
+              </li>
+              <li>
+                To track your lesson progress and personalize learning
+                recommendations.
+              </li>
+              <li>
+                To detect unauthorized account sharing, prevent fraud, and
+                comply with applicable laws.
+              </li>
             </ul>
           </section>
 
+          <!-- 4. Sharing & Disclosure -->
           <section id="sharing">
-            <h3>Sharing &amp; disclosure</h3>
-            <p class="muted">We never sell your data. We may share it with:</p>
-            <ul class="muted">
-              <li>Service providers (hosting, payments, analytics).</li>
-              <li>Legal authorities when legally required.</li>
+            <h2><span class="sec-num">4</span>Sharing &amp; Disclosure</h2>
+            <p class="body-text">
+              We <strong>never sell or rent</strong> your personal data to third
+              parties. Information is shared only in limited cases:
+            </p>
+            <ul class="clean-list">
               <li>
-                Business acquirers during a merger or acquisition (with notice).
+                <strong>Trusted Service Providers:</strong> Cloud hosting,
+                authentication, and authorized payment gateway partners needed to
+                run the platform.
+              </li>
+              <li>
+                <strong>Legal Compliance:</strong> When required by valid legal
+                process or government authorities.
+              </li>
+              <li>
+                <strong>Business Transfers:</strong> In the event of a merger or
+                acquisition, with prior notice to registered users.
               </li>
             </ul>
           </section>
 
+          <!-- 5. Your Rights -->
           <section id="your-rights">
-            <h3>Your rights</h3>
-            <p class="muted">Depending on your region, you may request:</p>
-            <ul class="muted">
-              <li>Access — a copy of your personal data.</li>
-              <li>Correction — fix incorrect information.</li>
-              <li>Deletion — remove your account/data.</li>
-              <li>Portability — export your data.</li>
-              <li>Restriction — limit how we use your data.</li>
+            <h2><span class="sec-num">5</span>Your Rights</h2>
+            <p class="body-text">
+              Depending on your jurisdiction, you have the right to request:
+            </p>
+            <ul class="clean-list">
+              <li>
+                <strong>Access:</strong> Obtain a copy of the personal data we
+                hold about you.
+              </li>
+              <li>
+                <strong>Correction:</strong> Update or fix inaccurate profile
+                information.
+              </li>
+              <li>
+                <strong>Deletion:</strong> Request permanent removal of your
+                account and associated personal records.
+              </li>
+              <li>
+                <strong>Portability &amp; Restriction:</strong> Export your data
+                or limit specific non-essential processing.
+              </li>
             </ul>
-            <p class="muted">
-              To request any of these, contact us. Verification may be required.
+            <p class="body-text" style="margin-top: 8px">
+              To exercise any of these rights, contact our privacy team below.
+              Identity verification may be required.
             </p>
           </section>
 
+          <!-- 6. Security -->
           <section id="security">
-            <h3>Security</h3>
-            <p class="muted">
-              Skill Gateway uses modern technical and physical safeguards to
-              protect your data. While no system is 100% secure, we follow all
-              legal requirements for breach notifications.
+            <h2><span class="sec-num">6</span>Security</h2>
+            <p class="body-text">
+              Skill Gateway uses encrypted HTTPS connections, hashed credential
+              storage, and strict server access controls to protect your data.
+              While no online system can guarantee 100% immunity, we actively
+              monitor for vulnerabilities and follow legal breach-notification
+              standards.
             </p>
           </section>
 
+          <!-- 7. Cookies & Tracking -->
           <section id="cookies">
-            <h3>Cookies &amp; tracking</h3>
-            <p class="muted">
-              We use cookies to improve your learning experience. You may manage
-              or block cookies through your browser.
+            <h2><span class="sec-num">7</span>Cookies &amp; Tracking</h2>
+            <p class="body-text">
+              We use cookies and local browser storage to keep you signed in and
+              remember your preferences (such as Light/Dark mode). Click any
+              category below to inspect details:
             </p>
 
             <div class="accordion" aria-label="Cookie categories">
-              <div class="item" id="essential">
-                <button aria-expanded="false">
-                  Essential cookies <span class="muted">(required)</span>
+              <div class="item open" id="essential">
+                <button type="button" aria-expanded="true">
+                  <span class="acc-left">
+                    <span>Essential Cookies</span>
+                    <span class="cookie-tag required">Required</span>
+                  </span>
+                  <span class="acc-arrow" aria-hidden="true">▾</span>
                 </button>
                 <div class="panel">
                   <p>
-                    Required for basic functionality such as login, sessions,
-                    and security.
+                    Necessary for core platform functionality including login
+                    authentication, session security, and theme preferences.
                   </p>
                 </div>
               </div>
 
               <div class="item" id="analytics">
-                <button aria-expanded="false">
-                  Analytics cookies <span class="muted">(anonymous)</span>
+                <button type="button" aria-expanded="false">
+                  <span class="acc-left">
+                    <span>Analytics Cookies</span>
+                    <span class="cookie-tag">Anonymous</span>
+                  </span>
+                  <span class="acc-arrow" aria-hidden="true">▾</span>
                 </button>
                 <div class="panel">
                   <p>
-                    Help us improve Skill Gateway by measuring usage patterns.
+                    Help us understand page performance and aggregated learning
+                    patterns so we can improve course structure and speed.
                   </p>
                 </div>
               </div>
 
               <div class="item" id="marketing">
-                <button aria-expanded="false">Marketing cookies</button>
+                <button type="button" aria-expanded="false">
+                  <span class="acc-left">
+                    <span>Marketing Cookies</span>
+                    <span class="cookie-tag">Optional</span>
+                  </span>
+                  <span class="acc-arrow" aria-hidden="true">▾</span>
+                </button>
                 <div class="panel">
                   <p>
-                    Used for promotional targeting and relevant offers. You can
-                    opt out anytime.
+                    Used only to share relevant course announcements or workshop
+                    updates. You can block or opt out anytime via your browser
+                    settings.
                   </p>
                 </div>
               </div>
             </div>
           </section>
 
+          <!-- 8. Children's Privacy -->
           <section id="children">
-            <h3>Children's privacy</h3>
-            <p class="muted">
-              Skill Gateway is not intended for children under 13. We do not
-              knowingly collect data from such users.
+            <h2><span class="sec-num">8</span>Children&apos;s Privacy</h2>
+            <p class="body-text">
+              Skill Gateway is not directed toward children under the age of 13.
+              We do not knowingly collect personal information from children
+              under 13; if such data is identified, it will be promptly removed.
             </p>
           </section>
 
+          <!-- 9. Changes -->
           <section id="changes">
-            <h3>Changes to this policy</h3>
-            <p class="muted">
-              We may update this privacy policy. Significant changes will be
-              communicated clearly.
+            <h2><span class="sec-num">9</span>Changes to This Policy</h2>
+            <p class="body-text">
+              We may update this Privacy Policy periodically as new features are
+              added. Any material changes will be reflected by updating the
+              effective date at the top of this page.
             </p>
           </section>
 
+          <!-- 10. Contact -->
           <section id="contact">
-            <h3>Contact</h3>
-            <p class="muted">For privacy or data-related requests:</p>
-            <address class="muted">
-              Skill Gateway<br />
-              Privacy Team<br />
-              privacy@skillgateway.com
-            </address>
+            <h2><span class="sec-num">10</span>Contact</h2>
+            <p class="body-text">
+              For privacy inquiries, data export, or account deletion requests,
+              reach out to our Privacy Team:
+            </p>
+            <div class="info-callout">
+              <address class="support-address">
+                <strong>Skill Gateway — Privacy Team</strong>
+              </address>
+              <div class="email-row">
+                <span id="privacyEmail">privacy@skillgateway.com</span>
+                <button
+                  type="button"
+                  class="copy-email-btn"
+                  id="copyEmailBtn"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
           </section>
 
-          <footer>
-            <small class="muted"
-              >This privacy policy is for general guidance. Consult legal
-              professionals for full compliance.</small
-            >
-          </footer>
+          <div class="article-footer">
+            <span class="footer-note">
+              This privacy policy is provided for transparency and general
+              guidance.
+            </span>
+            <a href="../home.html" class="home-btn">← Back to Home</a>
+          </div>
         </article>
       </div>
-
-      <!-- HOME BUTTON -->
-      <a href="../home.html" class="home-btn">🏠 Go to Home</a>
     </main>
 
     <script>
-      document.querySelectorAll("nav.toc a").forEach((a) => {
-        a.addEventListener("click", (e) => {
-          e.preventDefault();
-          document
-            .querySelector(a.getAttribute("href"))
-            .scrollIntoView({ behavior: "smooth", block: "start" });
+      // Smart Back Button with fallback
+      document
+        .getElementById("smartBackBtn")
+        .addEventListener("click", function () {
+          if (window.history.length > 1 && document.referrer) {
+            window.history.back();
+          } else {
+            window.location.href = "../home.html";
+          }
+        });
+
+      // Theme toggle synced with Dashboard & other pages
+      (function () {
+        var btn = document.getElementById("themeToggleBtn");
+        function syncIcon() {
+          var isDark = document.documentElement.dataset.theme === "dark";
+          btn.textContent = isDark ? "☀️" : "🌙";
+        }
+        syncIcon();
+        btn.addEventListener("click", function () {
+          var next =
+            document.documentElement.dataset.theme === "dark"
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("skill_gateway_theme", next);
+          } catch (e) {}
+          syncIcon();
+        });
+      })();
+
+      // Cookie Accordion
+      document.querySelectorAll(".accordion .item button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.closest(".item");
+          var open = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(open));
         });
       });
 
-      document.querySelectorAll(".accordion .item button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const item = btn.closest(".item");
-          const open = item.classList.toggle("open");
-          btn.setAttribute("aria-expanded", open);
+      // Copy Privacy Email button
+      document
+        .getElementById("copyEmailBtn")
+        .addEventListener("click", function () {
+          var btn = this;
+          var email = document
+            .getElementById("privacyEmail")
+            .textContent.trim();
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(email).then(function () {
+              btn.textContent = "Copied!";
+              setTimeout(function () {
+                btn.textContent = "Copy";
+              }, 1800);
+            });
+          }
         });
-      });
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Tab") document.body.classList.add("show-focus");
-      });
+      // Scroll-spy highlight for Table of Contents
+      (function () {
+        var links = document.querySelectorAll("nav.toc a");
+        var sections = Array.from(links)
+          .map(function (link) {
+            return document.querySelector(link.getAttribute("href"));
+          })
+          .filter(Boolean);
+
+        function onScroll() {
+          var scrollPos = window.scrollY + 120;
+          var activeId = sections[0] ? sections[0].id : "";
+          sections.forEach(function (sec) {
+            if (sec.offsetTop <= scrollPos) {
+              activeId = sec.id;
+            }
+          });
+          links.forEach(function (link) {
+            var isMatch = link.getAttribute("href") === "#" + activeId;
+            link.classList.toggle("is-active", isMatch);
+          });
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
     </script>
   </body>
 </html>

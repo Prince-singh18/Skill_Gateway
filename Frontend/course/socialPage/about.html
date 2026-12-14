@@ -2,192 +2,583 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About | Skill Gateway</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Sync Light/Dark mode seamlessly with Skill Gateway Dashboard
+      (function () {
+        try {
+          var saved = localStorage.getItem("skill_gateway_theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : prefersDark
+              ? "dark"
+              : "light";
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
     <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root,
+      html[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f4f6fb;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --subtle: #64748b;
+        --border: #e2e8f0;
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --primary-soft: #eef2ff;
+        --accent: #059669;
+        --accent-soft: #ecfdf5;
+        --shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #090e1a;
+        --surface: #111827;
+        --surface-soft: #182234;
+        --text: #f1f5f9;
+        --muted: #cbd5e1;
+        --subtle: #94a3b8;
+        --border: #263248;
+        --primary: #818cf8;
+        --primary-hover: #6366f1;
+        --primary-soft: rgba(129, 140, 248, 0.14);
+        --accent: #34d399;
+        --accent-soft: rgba(52, 211, 153, 0.12);
+        --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      }
+
       body {
-        font-family: "Segoe UI", Arial, sans-serif;
-        background: #f6f7fb;
         margin: 0;
-        padding: 0;
-        color: #222;
+        min-height: 100vh;
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
       }
 
-      /* Back Button */
+      /* Top Utility Bar */
+      .top-bar {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 22px 20px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
       .back-btn {
-        position: absolute;
-        top: 15px;
-        left: 15px;
-        padding: 8px 14px;
-        background: #2274a5;
-        color: white;
-        border: none;
-        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
         cursor: pointer;
-        font-size: 0.95rem;
-        transition: 0.2s ease;
+        text-decoration: none;
+        transition: all 0.18s ease;
       }
+
       .back-btn:hover {
-        background: #195d85;
-        transform: translateY(-2px);
+        border-color: var(--primary);
+        color: var(--primary);
+        transform: translateX(-2px);
       }
 
-      .about-container {
-        max-width: 700px;
-        margin: 70px auto;
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        padding: 36px 30px 50px 30px;
-        position: relative;
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
       }
 
-      h1 {
-        font-size: 2rem;
-        color: #2274a5;
-        margin-bottom: 5px;
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 13px;
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
       }
-      h2 {
-        font-size: 1.25rem;
-        color: #338a2d;
-        margin-top: 0;
-      }
-      .avatar {
-        width: 100px;
-        height: 100px;
-        background: #d1e9fc;
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 0 4px var(--primary-soft);
+      }
+
+      .theme-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 15px;
+        transition: all 0.18s ease;
+      }
+
+      .theme-btn:hover {
+        border-color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      /* Main Card */
+      .page-wrap {
+        max-width: 860px;
+        margin: 24px auto 64px;
+        padding: 0 20px;
+      }
+
+      .about-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      /* Founder Header Band */
+      .founder-header {
+        padding: 36px 36px 28px;
+        border-bottom: 1px solid var(--border);
+        background: linear-gradient(
+          135deg,
+          var(--primary-soft) 0%,
+          var(--surface) 68%
+        );
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .avatar-badge {
+        width: 76px;
+        height: 76px;
+        border-radius: 20px;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
         display: flex;
         align-items: center;
         justify-content: center;
-        margin: 0 auto 18px;
-        font-size: 2.7rem;
-        color: #2274a5;
-      }
-      .info {
-        margin-bottom: 22px;
-        font-size: 1.07rem;
-        line-height: 1.7;
-      }
-      .skills-section {
-        margin-top: 20px;
-      }
-      .skills-list {
-        padding-left: 18px;
-        margin: 10px 0 0 4px;
-      }
-      .section-title {
-        color: #338a2d;
-        font-weight: 600;
-        margin-bottom: 0;
+        flex-shrink: 0;
+        box-shadow: 0 12px 24px rgba(79, 70, 229, 0.25);
       }
 
-      /* Portfolio Button */
-      .portfolio-btn {
-        display: block;
-        width: 210px;
-        margin: 38px auto 0 auto;
-        padding: 13px 0;
-        text-align: center;
-        font-size: 1.05rem;
-        color: #fff;
-        background: linear-gradient(90deg, #2274a5 40%, #338a2d 100%);
-        border: none;
-        border-radius: 30px;
-        font-weight: 600;
-        text-decoration: none;
-        box-shadow: 0 3px 18px rgba(34, 116, 165, 0.1);
-        transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
-      }
-      .portfolio-btn:hover {
-        background: linear-gradient(90deg, #338a2d 10%, #2274a5 100%);
-        box-shadow: 0 6px 25px rgba(34, 116, 165, 0.19);
-        transform: translateY(-2px) scale(1.03);
+      .founder-meta {
+        min-width: 0;
       }
 
-      /* Home Button */
-      .home-btn {
-        display: block;
-        width: 190px;
-        margin: 18px auto 0 auto;
-        padding: 11px 0;
-        text-align: center;
-        font-size: 1rem;
-        color: #fff;
-        background: #338a2d;
-        border-radius: 25px;
-        text-decoration: none;
-        font-weight: 600;
-        transition: 0.2s;
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 11.5px;
+        font-weight: 700;
+        margin-bottom: 8px;
       }
-      .home-btn:hover {
-        background: #276c22;
+
+      h1 {
+        margin: 0;
+        font-size: clamp(24px, 3.4vw, 31px);
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        color: var(--text);
+        line-height: 1.2;
+      }
+
+      .subtitle {
+        margin: 6px 0 0;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--subtle);
+      }
+
+      /* Body Content */
+      .card-body {
+        padding: 32px 36px 36px;
+      }
+
+      .story-text {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.78;
+        color: var(--muted);
+      }
+
+      .story-text + .story-text {
+        margin-top: 14px;
+      }
+
+      .story-text strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      /* Section Heading */
+      .section-block {
+        margin-top: 32px;
+      }
+
+      .section-label {
+        margin: 0 0 14px;
+        font-size: 13px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--subtle);
+      }
+
+      /* Topics Grid */
+      .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .topic-item {
+        padding: 18px;
+        border-radius: 15px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        transition: border-color 0.18s ease, transform 0.18s ease;
+      }
+
+      .topic-item:hover {
+        border-color: var(--primary);
         transform: translateY(-2px);
       }
 
-      /* Responsive for mobile */
-      @media (max-width: 500px) {
-        .about-container {
-          padding: 22px 9px 40px 9px;
-          margin-top: 55px;
+      .topic-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        margin-bottom: 12px;
+      }
+
+      .topic-title {
+        margin: 0 0 6px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .topic-desc {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--subtle);
+      }
+
+      /* Stay Tuned Callout */
+      .callout-box {
+        margin-top: 28px;
+        padding: 18px 20px;
+        border-radius: 15px;
+        background: var(--surface-soft);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .callout-icon {
+        font-size: 20px;
+        line-height: 1.3;
+      }
+
+      .callout-title {
+        margin: 0 0 4px;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .callout-text {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      /* CTA Buttons */
+      .cta-row {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.18s ease;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+        border: 1px solid var(--primary);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+        transform: translateY(-1px);
+      }
+
+      .btn-secondary {
+        background: var(--surface-soft);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-soft);
+      }
+
+      /* Responsive */
+      @media (max-width: 720px) {
+        .topics-grid {
+          grid-template-columns: 1fr;
         }
-        .portfolio-btn,
-        .home-btn {
-          width: 90%;
+        .founder-header {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 26px 22px 22px;
+        }
+        .card-body {
+          padding: 24px 22px 28px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .cta-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .btn-primary,
+        .btn-secondary {
+          width: 100%;
         }
       }
     </style>
   </head>
 
   <body>
-    <!-- BACK BUTTON ADDED -->
-    <button class="back-btn" onclick="history.back()">← Back</button>
+    <header class="top-bar">
+      <button type="button" class="back-btn" id="smartBackBtn">
+        <span>←</span>
+        <span>Back</span>
+      </button>
 
-    <div class="about-container">
-      <div class="avatar">PS</div>
-      <h1>About Skill Gateway</h1>
-      <h2>Prince Singh | BCA 3rd Year Student</h2>
-
-      <div class="info">
-        Welcome to <strong>Skill Gateway</strong> – your smart path to mastering
-        competitive and academic subjects! I am Prince Singh, a third-year BCA
-        student from Chhattisgarh. My mission is to guide students through
-        <strong>logical reasoning</strong>,
-        <strong>data structures & algorithms</strong> (DSA), and key concepts in
-        BCA.<br /><br />
-        On this website, you’ll find upcoming lecture videos, practical tips,
-        and resources to help you excel in exams and sharpen your skills. Join
-        me on your learning journey!
+      <div class="top-actions">
+        <a href="../home.html" class="brand-pill">
+          <span class="brand-dot"></span>
+          <span>Skill Gateway</span>
+        </a>
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle color theme"
+          title="Switch Light / Dark mode"
+        >
+          🌙
+        </button>
       </div>
+    </header>
 
-      <div class="skills-section">
-        <div class="section-title">Topics Offered:</div>
-        <ul class="skills-list">
-          <li>Logical Reasoning (Competitive Exams & Practice)</li>
-          <li>Data Structures & Algorithms (DSA Fundamentals)</li>
-          <li>BCA Core Subjects (Lecture Series)</li>
-        </ul>
-      </div>
+    <main class="page-wrap">
+      <article class="about-card">
+        <div class="founder-header">
+          <div class="avatar-badge" aria-hidden="true">PS</div>
+          <div class="founder-meta">
+            <span class="eyebrow">Creator &amp; Educator • Chhattisgarh</span>
+            <h1>About Skill Gateway</h1>
+            <p class="subtitle">
+              Prince Kumar Singh • MCA @ NIT Jamshedpur (BCA Graduate)
+            </p>
+          </div>
+        </div>
 
-      <div class="skills-section" style="margin-top: 18px">
-        <div class="section-title">Stay Tuned!</div>
-        <p>
-          Follow along for regular lecture updates, expert tips, and study
-          strategies to boost your skills and confidence.
-        </p>
-      </div>
+        <div class="card-body">
+          <p class="story-text">
+            Welcome to <strong>Skill Gateway</strong> — a focused learning
+            platform built to simplify competitive and computer science
+            subjects without unnecessary fluff. I&apos;m
+            <strong>Prince Singh</strong> from Chhattisgarh, and I created this
+            space to help students build strong fundamentals in
+            <strong>Logical Reasoning</strong>,
+            <strong>Data Structures &amp; Algorithms (DSA)</strong>, and core
+            computer application subjects.
+          </p>
 
-      <!-- Portfolio Button -->
-      <a
-        href="/Frontend/portfolio/index.html"
-        target="_blank"
-        class="portfolio-btn"
-      >
-        Visit My Portfolio
-      </a>
+          <p class="story-text">
+            Whether you are preparing for university exams, entrance tests, or
+            technical interviews, you&apos;ll find structured video lectures,
+            practical problem-solving approaches, and concise revision notes
+            designed for real understanding.
+          </p>
 
-      <!-- HOME BUTTON ADDED -->
-      <a href="../home.html" class="home-btn">🏠 Go to Home</a>
-    </div>
+          <section class="section-block" aria-labelledby="topicsHeading">
+            <h2 class="section-label" id="topicsHeading">What You Can Learn</h2>
+            <div class="topics-grid">
+              <div class="topic-item">
+                <div class="topic-icon">🧠</div>
+                <h3 class="topic-title">Logical Reasoning</h3>
+                <p class="topic-desc">
+                  Pattern recognition, analytical puzzles, and speed-building
+                  techniques for competitive exams.
+                </p>
+              </div>
+
+              <div class="topic-item">
+                <div class="topic-icon">⚡</div>
+                <h3 class="topic-title">DSA Fundamentals</h3>
+                <p class="topic-desc">
+                  Step-by-step intuition behind arrays, recursion, trees,
+                  graphs, and time-complexity thinking.
+                </p>
+              </div>
+
+              <div class="topic-item">
+                <div class="topic-icon">💻</div>
+                <h3 class="topic-title">BCA &amp; CS Core</h3>
+                <p class="topic-desc">
+                  Clear, exam-oriented lecture series covering programming,
+                  architecture, and foundational theory.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div class="callout-box">
+            <div class="callout-icon" aria-hidden="true">📌</div>
+            <div>
+              <h3 class="callout-title">Regular Updates &amp; Study Roadmaps</h3>
+              <p class="callout-text">
+                New lectures, practice sets, and exam strategies are added
+                regularly. Jump into the courses section or track your progress
+                right from your dashboard.
+              </p>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a
+              href="/Frontend/portfolio/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Visit My Portfolio ↗
+            </a>
+            <a href="../home.html" class="btn-secondary">Back to Home</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <script>
+      // Smart back button with safe fallback to home.html
+      document
+        .getElementById("smartBackBtn")
+        .addEventListener("click", function () {
+          if (window.history.length > 1 && document.referrer) {
+            window.history.back();
+          } else {
+            window.location.href = "../home.html";
+          }
+        });
+
+      // Theme toggle button synced with dashboard localStorage key
+      (function () {
+        var btn = document.getElementById("themeToggleBtn");
+        function syncIcon() {
+          var isDark = document.documentElement.dataset.theme === "dark";
+          btn.textContent = isDark ? "☀️" : "🌙";
+        }
+        syncIcon();
+        btn.addEventListener("click", function () {
+          var next =
+            document.documentElement.dataset.theme === "dark"
+              ? "light"
+              : "dark";
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem("skill_gateway_theme", next);
+          } catch (e) {}
+          syncIcon();
+        });
+      })();
+    </script>
   </body>
 </html>
