@@ -537,7 +537,7 @@ input:focus {
 
     <script>
       const API_BASE = ""; // backend
-      const DASHBOARD_URL = "http://localhost:5173/"; // user dashboard (React)
+      const DASHBOARD_URL = "https://130.210.67.237.sslip.io/dashboard/"; // user dashboard (React)
       
 
       document.getElementById("back-btn").addEventListener("click", () => {
@@ -572,7 +572,8 @@ input:focus {
 
           try {
             const res = await fetch(`${API_BASE}/api/payments/create`, {
-              method: "POST",
+            method: "POST",
+            credentials: "include",
               headers: {
                 "Content-Type": "application/json",
               },

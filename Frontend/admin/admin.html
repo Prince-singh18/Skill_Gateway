@@ -1099,7 +1099,7 @@ section,
 
   // VS Code Live Server / Vite
   if (["5500", "5501", "5173"].includes(port)) {
-    return `${protocol}//${hostname}:5001`;
+    return (hostname === "localhost" || hostname === "127.0.0.1") ? "http://localhost:5001" : "";
   }
 
   // Express / zrok same-origin hosting

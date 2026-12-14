@@ -8,6 +8,14 @@ const cors = require("cors");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const session = require("express-session");
+const MySQLStore = require("express-mysql-session")(session);
+const sessionStore = new MySQLStore({
+  host: process.env.DB_HOST || "localhost",
+  port: process.env.DB_PORT || 3306,
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASS || "8982809968#",
+  database: process.env.DB_NAME || "portfolio_db"
+});
 const path = require("path");
 const passport = require("passport");
 const GoogleStrategy = require("passport-google-oauth20").Strategy;
@@ -29,9 +37,11 @@ const razorpay =
       })
     : null;
 const app = express();
+app.set("trust proxy", 1);
 //app.use("/videos", express.static(path.join(__dirname, "assets/videos")));
 const JWT_SECRET = process.env.JWT_SECRET || "supersecretkey";
 //const app = express();
+app.set("trust proxy", 1);
 // pehle:
 // ===== VIDEO STATIC (TOP PRIORITY) =====
 app.get("/assets/videos/:filename", (req, res) => {
@@ -87,8 +97,11 @@ app.get("/__debug/files", (req, res) => {
 // ================== VIDEO STATIC (FINAL FIX) ==================
 app.use("/", express.static(path.join(__dirname, "Frontend")));
 // Serve dashboard/admin folders if present (optional)
-app.use("/dashboard", express.static(path.join(__dirname, "dashboard")));
-app.use("/admin", express.static(path.join(__dirname, "admin")));
+app.use("/dashboard", express.static(path.join(__dirname, "../dashboard/dist")));
+app.use("/dashboard", (req, res) => res.sendFile(path.join(__dirname, "../dashboard/dist/index.html")));
+
+app.use("/admin", express.static(path.join(__dirname, "../Frontend/admin")));
+app.get("/admin", (req, res) => res.sendFile(path.join(__dirname, "../Frontend/admin/admin.html")));
 
 // Serve uploaded files
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
@@ -105,6 +118,8 @@ const allowedOrigins = [
   "http://127.0.0.1:5500",
   "http://localhost:5001",
   "http://127.0.0.1:5001",
+  "https://130.210.67.237.sslip.io",
+  "http://130.210.67.237",
 ];
 
 
@@ -145,10 +160,12 @@ app.use(
 app.use(
   session({
     secret: process.env.SESSION_SECRET || "default-fallback-secret",
+    store: sessionStore,
     resave: false,
     saveUninitialized: false,
     cookie: {
       secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
       maxAge: 24 * 60 * 60 * 1000, // 24 hours
     },
   })
@@ -170,20 +187,26 @@ app.get("/Billing/billing.html", (req, res) => {
 });
 
 // ================== MYSQL SETUP ==================
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
-  password: process.env.DB_PASS || "8982809968#", // Be careful in production
+  password: process.env.DB_PASS || "8982809968#",
   database: process.env.DB_NAME || "portfolio_db",
-  port: process.env.DB_PORT || 3307,
+  port: process.env.DB_PORT || 3306,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 0
 });
 
-db.connect((err) => {
+db.getConnection((err, connection) => {
   if (err) {
-    console.error("❌ MySQL connection error:", err.message);
+    console.error("❌ MySQL pool connection error:", err.message);
     process.exit(1);
   }
-  console.log("✅ Connected to MySQL database!");
+  console.log("✅ Connected to MySQL database pool!");
+  connection.release();
 });
 
 // Promise-based helper for async/await queries
@@ -216,6 +239,7 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
         clientID: process.env.GOOGLE_CLIENT_ID,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET,
         callbackURL: "/auth/google/callback",
+        proxy: true,
         passReqToCallback: true,
       },
       (req, accessToken, refreshToken, profile, done) => {
