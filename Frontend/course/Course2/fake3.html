@@ -19,34 +19,21 @@
         left: 50%;
         transform: translate(-50%, -50%);
         font-family: sans-serif;
-        font-size: 3rem;
+        font-size: clamp(1.8rem, 6vw, 3rem);
         font-weight: 400;
         color: white;
         pointer-events: none;
       }
     </style>
-    <!-- Importmap for modern module loading -->
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.150.1/examples/jsm/"
+          "three": "https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.155.0/examples/jsm/"
         }
       }
     </script>
-  <style>
-/* === Auto Mobile & Tablet GPU Performance Fix === */
-@media (max-width: 1024px) {
-  *, *::before, *::after {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-  }
-}
-</style>
-</head>
+  </head>
   <body>
     <div id="overlayText">Metalness</div>
 
@@ -54,41 +41,33 @@
       import * as THREE from "three";
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-      let scene, camera, renderer, controls, blob, clock;
+      const isMobile = window.innerWidth <= 1024;
+      let scene, camera, renderer, controls, blob, clock, basePositions;
+      let isVisible = true;
 
       init();
       animate();
 
       function init() {
         clock = new THREE.Clock();
-
         scene = new THREE.Scene();
         scene.background = new THREE.Color("#2d1650");
 
-        camera = new THREE.PerspectiveCamera(
-          45,
-          window.innerWidth / window.innerHeight,
-          0.1,
-          100
-        );
+        camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
         camera.position.set(0, 0, 6);
 
-        renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: "high-performance" });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
         document.body.appendChild(renderer.domElement);
 
-        // Lights
-        const ambient = new THREE.AmbientLight(0xffffff, 0.6);
-        scene.add(ambient);
-
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
         const directional = new THREE.DirectionalLight(0xffffff, 1);
         directional.position.set(5, 5, 5);
         scene.add(directional);
 
-        // Environment Map for reflections
         const cubeLoader = new THREE.CubeTextureLoader();
-        const envMap = cubeLoader.load([
+        scene.environment = cubeLoader.load([
           "https://threejs.org/examples/textures/cube/Bridge2/posx.jpg",
           "https://threejs.org/examples/textures/cube/Bridge2/negx.jpg",
           "https://threejs.org/examples/textures/cube/Bridge2/posy.jpg",
@@ -96,16 +75,17 @@
           "https://threejs.org/examples/textures/cube/Bridge2/posz.jpg",
           "https://threejs.org/examples/textures/cube/Bridge2/negz.jpg",
         ]);
-        scene.environment = envMap;
 
-        // Blob geometry
-        const geometry = new THREE.SphereGeometry(1.5, 128, 128);
+        // GPU-friendly vertex count & cached base positions
+        const segs = isMobile ? 32 : 64;
+        const geometry = new THREE.SphereGeometry(1.5, segs, segs);
+        basePositions = Float32Array.from(geometry.attributes.position.array);
+
         const material = new THREE.MeshStandardMaterial({
           metalness: 1.0,
           roughness: 0.2,
           envMapIntensity: 1.5,
           color: new THREE.Color(0xffffff),
-          side: THREE.DoubleSide,
         });
         blob = new THREE.Mesh(geometry, material);
         scene.add(blob);
@@ -113,34 +93,30 @@
         controls = new OrbitControls(camera, renderer.domElement);
         controls.enableZoom = false;
         controls.enablePan = false;
+
+        new IntersectionObserver((entries) => { isVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(document.body);
       }
 
       function animate() {
         requestAnimationFrame(animate);
+        if (!isVisible || document.hidden) return;
+
         const elapsed = clock.getElapsedTime();
+        const pos = blob.geometry.attributes.position;
+        const arr = pos.array;
 
-        // Vertex distortion for blob-like effect
-        const position = blob.geometry.attributes.position;
-        const vertex = new THREE.Vector3();
-        for (let i = 0; i < position.count; i++) {
-          vertex.fromBufferAttribute(position, i);
-          const offset = vertex
-            .clone()
-            .normalize()
-            .multiplyScalar(
-              0.2 * Math.sin(elapsed + vertex.x * 3 + vertex.y * 3)
-            );
-          position.setXYZ(
-            i,
-            vertex.x + offset.x,
-            vertex.y + offset.y,
-            vertex.z + offset.z
-          );
+        for (let i = 0; i < arr.length; i += 3) {
+          const bx = basePositions[i];
+          const by = basePositions[i + 1];
+          const bz = basePositions[i + 2];
+          const wave = 1.0 + 0.13 * Math.sin(elapsed * 2.0 + bx * 3.0 + by * 3.0);
+          arr[i] = bx * wave;
+          arr[i + 1] = by * wave;
+          arr[i + 2] = bz * wave;
         }
-        position.needsUpdate = true;
+        pos.needsUpdate = true;
         blob.geometry.computeVertexNormals();
-
-        blob.rotation.y += 0.003;
+        blob.rotation.y += 0.004;
 
         controls.update();
         renderer.render(scene, camera);
@@ -150,7 +126,7 @@
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
-      });
+      }, { passive: true });
     </script>
   </body>
 </html>

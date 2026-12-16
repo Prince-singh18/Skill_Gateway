@@ -23,45 +23,27 @@
         position: relative;
         z-index: 2;
         text-align: center;
-        padding-top: 6vh;
+        padding-top: 4vh;
         pointer-events: none;
+        padding-inline: 16px;
       }
       .ui h1 {
         margin: 0;
         font-weight: 300;
-        font-size: 3.2rem;
-        pointer-events: auto;
-      }
-      .ui p {
-        margin: 0.5rem 0 1.2rem;
-        pointer-events: auto;
+        font-size: clamp(1.6rem, 5vw, 3.2rem);
       }
       .note {
         font-size: 0.85rem;
         opacity: 0.8;
+        margin-top: 0.4rem;
       }
     </style>
-  <style>
-/* === Auto Mobile & Tablet GPU Performance Fix === */
-@media (max-width: 1024px) {
-  *, *::before, *::after {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-  }
-}
-</style>
-</head>
+  </head>
   <body>
     <div id="container"></div>
     <div class="ui">
       <h1>Earth — Cinematic View</h1>
-      <p class="note">
-        Drag to rotate, scroll to zoom (or use mouse wheel). If textures fail,
-        check the browser console.
-      </p>
+      <p class="note">Drag to rotate, pinch or scroll to zoom.</p>
     </div>
 
     <script type="importmap">
@@ -77,201 +59,140 @@
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
       (function () {
-        // Basic setup
+        const isMobile = window.innerWidth <= 1024;
         const container = document.getElementById("container");
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x000000);
 
-        const camera = new THREE.PerspectiveCamera(
-          45,
-          window.innerWidth / window.innerHeight,
-          0.1,
-          2000
-        );
-        camera.position.set(0, 0, 10);
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0, isMobile ? 11.5 : 10);
 
-        const renderer = new THREE.WebGLRenderer({
-          antialias: true,
-          alpha: true,
-        });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true, powerPreference: "high-performance" });
+        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.0;
         container.appendChild(renderer.domElement);
 
-        // Controls so you can inspect easily
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.08;
-        controls.rotateSpeed = 0.4;
-        controls.minDistance = 4;
-        controls.maxDistance = 30;
+        controls.rotateSpeed = 0.5;
+        controls.minDistance = 4.5;
+        controls.maxDistance = 25;
 
-        // Lights
-        const hemi = new THREE.HemisphereLight(0x222244, 0x000000, 0.2);
-        scene.add(hemi);
-
+        scene.add(new THREE.HemisphereLight(0x222244, 0x000000, 0.2));
         const sun = new THREE.DirectionalLight(0xffffff, 1.6);
         sun.position.set(5, 3, 5);
         scene.add(sun);
+        scene.add(new THREE.AmbientLight(0x222222, 0.25));
 
-        // Tiny rim fill so nightsides aren't pure black
-        const fill = new THREE.AmbientLight(0x222222, 0.25);
-        scene.add(fill);
-
-        // Loader with crossOrigin (helps avoid some CORS issues)
-        const manager = new THREE.LoadingManager();
-        manager.onError = function (url) {
-          console.warn("Texture failed to load:", url);
-        };
-        const loader = new THREE.TextureLoader(manager);
+        const loader = new THREE.TextureLoader();
         loader.setCrossOrigin("anonymous");
 
-        // Use reliable three.js example textures (CORS-friendly)
         const TEX = {
-          earth:
-            "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
+          earth: "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
           bump: "https://threejs.org/examples/textures/planets/earth_bump_2048.jpg",
           spec: "https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",
-          clouds:
-            "https://threejs.org/examples/textures/planets/earth_clouds_1024.png",
-          star: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIW2NgYGBgAAAABQABDQottAAAAABJRU5ErkJggg==",
+          clouds: "https://threejs.org/examples/textures/planets/earth_clouds_1024.png",
         };
 
-        // Create starfield (simple points)
         (function makeStars() {
           const starsGeo = new THREE.BufferGeometry();
-          const starCount = 2000;
+          const starCount = isMobile ? 700 : 1800;
           const positions = new Float32Array(starCount * 3);
           for (let i = 0; i < starCount; i++) {
-            const r = 90 + Math.random() * 400;
+            const r = 90 + Math.random() * 350;
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos(2 * Math.random() - 1);
-            positions[i * 3 + 0] = r * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
             positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
             positions[i * 3 + 2] = r * Math.cos(phi);
           }
-          starsGeo.setAttribute(
-            "position",
-            new THREE.BufferAttribute(positions, 3)
-          );
-          const starsMat = new THREE.PointsMaterial({
-            size: 0.6,
-            sizeAttenuation: true,
-            color: 0x8888ff,
-          });
-          const starPoints = new THREE.Points(starsGeo, starsMat);
-          scene.add(starPoints);
+          starsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+          scene.add(new THREE.Points(starsGeo, new THREE.PointsMaterial({ size: 0.6, color: 0x8888ff })));
         })();
 
-        // Earth group — so atmosphere and clouds can align easily
         const earthGroup = new THREE.Group();
         scene.add(earthGroup);
 
-        // Load textures and create Earth once loaded
-        const earthTex = loader.load(TEX.earth);
-        const bumpTex = loader.load(TEX.bump);
-        const specTex = loader.load(TEX.spec);
-        const cloudsTex = loader.load(TEX.clouds);
-
-        // Earth material (Phong for specular map)
+        const segs = isMobile ? 36 : 64;
         const earthMat = new THREE.MeshPhongMaterial({
-          map: earthTex,
-          bumpMap: bumpTex,
+          map: loader.load(TEX.earth),
+          bumpMap: loader.load(TEX.bump),
           bumpScale: 0.04,
-          specularMap: specTex,
+          specularMap: loader.load(TEX.spec),
           specular: new THREE.Color(0x222222),
           shininess: 10,
         });
-
-        const earthGeo = new THREE.SphereGeometry(3, 64, 64);
-        const earthMesh = new THREE.Mesh(earthGeo, earthMat);
-        earthMesh.castShadow = false;
-        earthMesh.receiveShadow = false;
+        const earthMesh = new THREE.Mesh(new THREE.SphereGeometry(3, segs, segs), earthMat);
         earthGroup.add(earthMesh);
 
-        // Clouds (slightly larger sphere, transparent, depthWrite false keeps blending nice)
-        const cloudsMat = new THREE.MeshPhongMaterial({
-          map: cloudsTex,
-          transparent: true,
-          opacity: 0.85,
-          depthWrite: false,
-          side: THREE.FrontSide,
-        });
         const cloudsMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(3.02, 64, 64),
-          cloudsMat
+          new THREE.SphereGeometry(3.02, segs, segs),
+          new THREE.MeshPhongMaterial({
+            map: loader.load(TEX.clouds),
+            transparent: true,
+            opacity: 0.85,
+            depthWrite: false,
+          })
         );
         earthGroup.add(cloudsMesh);
 
-        // Atmosphere shader glow (backside mesh)
         const atmosphereUniforms = {
           viewVector: { value: new THREE.Vector3() },
           c: { value: 0.5 },
           p: { value: 4.0 },
           glowColor: { value: new THREE.Color(0x66b3ff) },
         };
-
-        const atmosphereMaterial = new THREE.ShaderMaterial({
-          uniforms: atmosphereUniforms,
-          vertexShader: `
-                    varying vec3 vNormal;
-                    void main() {
-                        vNormal = normalize(normalMatrix * normal);
-                        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-                    }
-                `,
-          fragmentShader: `
-                    uniform vec3 viewVector;
-                    uniform float c;
-                    uniform float p;
-                    uniform vec3 glowColor;
-                    varying vec3 vNormal;
-                    void main() {
-                        float intensity = pow( c - dot(vNormal, normalize(viewVector)) , p );
-                        gl_FragColor = vec4(glowColor, 1.0) * intensity;
-                    }
-                `,
-          side: THREE.BackSide,
-          blending: THREE.AdditiveBlending,
-          transparent: true,
-        });
-
         const atmosphereMesh = new THREE.Mesh(
-          new THREE.SphereGeometry(3.12, 64, 64),
-          atmosphereMaterial
+          new THREE.SphereGeometry(3.12, segs, segs),
+          new THREE.ShaderMaterial({
+            uniforms: atmosphereUniforms,
+            vertexShader: `
+              varying vec3 vNormal;
+              void main() {
+                vNormal = normalize(normalMatrix * normal);
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+              }
+            `,
+            fragmentShader: `
+              uniform vec3 viewVector;
+              uniform float c;
+              uniform float p;
+              uniform vec3 glowColor;
+              varying vec3 vNormal;
+              void main() {
+                float intensity = pow(c - dot(vNormal, normalize(viewVector)), p);
+                gl_FragColor = vec4(glowColor, 1.0) * intensity;
+              }
+            `,
+            side: THREE.BackSide,
+            blending: THREE.AdditiveBlending,
+            transparent: true,
+          })
         );
         earthGroup.add(atmosphereMesh);
 
-        // Utility: resize handler
-        function onWindowResize() {
+        let isVisible = true;
+        new IntersectionObserver((entries) => { isVisible = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(document.body);
+
+        window.addEventListener("resize", () => {
           camera.aspect = window.innerWidth / window.innerHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-        window.addEventListener("resize", onWindowResize, false);
+        }, { passive: true });
 
-        // Animation loop
         const clock = new THREE.Clock();
         function animate() {
           requestAnimationFrame(animate);
+          if (!isVisible || document.hidden) return;
           const dt = clock.getDelta();
-
-          // rotate Earth & clouds
           earthMesh.rotation.y += 0.06 * dt;
           cloudsMesh.rotation.y += 0.08 * dt;
-
-          // subtle group tilt for a more photographic look
           earthGroup.rotation.x = 0.05;
-
-          // update atmosphere viewVector uniform (camera relative to atmosphere center)
-          atmosphereUniforms.viewVector.value.subVectors(
-            camera.position,
-            atmosphereMesh.position
-          );
-
+          atmosphereUniforms.viewVector.value.subVectors(camera.position, atmosphereMesh.position);
           controls.update();
           renderer.render(scene, camera);
         }
