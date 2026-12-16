@@ -62,7 +62,9 @@ document.querySelectorAll('a[href="#skill"]').forEach((link) => {
     window.matchMedia("(max-width: 1024px) and (pointer: coarse)").matches ||
     (navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
 
-  const PARTICLE_COUNT = isTouchMobile ? 45 : 100;
+  const PARTICLE_COUNT = isTouchMobile ? 24 : 100;
+  const FRAME_INTERVAL = isTouchMobile ? 1000 / 30 : 0;
+  let lastFrameTime = 0;
   const MAX_DIST_SQ = 25; // 5 * 5 (avoids slow Math.sqrt inside loop)
   const MAX_LINES = PARTICLE_COUNT * PARTICLE_COUNT;
 
@@ -122,9 +124,11 @@ document.querySelectorAll('a[href="#skill"]').forEach((link) => {
     { threshold: 0.05 }
   ).observe(networkSection);
 
-  function animateNetwork() {
+  function animateNetwork(now = 0) {
     requestAnimationFrame(animateNetwork);
     if (!isVisible || document.hidden) return;
+    if (FRAME_INTERVAL && now - lastFrameTime < FRAME_INTERVAL) return;
+    lastFrameTime = now;
 
     const t = Date.now() * 0.0009;
     for (let i = 0; i < PARTICLE_COUNT; i++) {
@@ -188,7 +192,11 @@ if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
     ease: "power2.out",
   });
 
-  gsap.utils.toArray(".timeline-dot").forEach((dot, index) => {
+  const isTouchDevice =
+    window.matchMedia("(max-width: 1024px) and (pointer: coarse)").matches ||
+    (navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
+  if (!isTouchDevice) gsap.utils.toArray(".timeline-dot").forEach((dot, index) => {
     const timeline = gsap.timeline({ repeat: -1 });
     timeline
       .fromTo(
