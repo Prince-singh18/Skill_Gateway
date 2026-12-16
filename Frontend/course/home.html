@@ -3,81 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Skill Gateway — Master Web Dev, DSA, Aptitude &amp; Three.js</title>
+    <meta
+      name="description"
+      content="Accelerate your tech career with Skill Gateway. Learn Web Development, DSA, Aptitude & Reasoning, and Three.js 3D web experiences."
+    />
     <link rel="stylesheet" href="home.css" />
-    <link rel="stylesheet" href="/Frontend/loader/global-loader.css">
-<script src="/Frontend/loader/global-loader.js" defer></script>
-
-
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta http-equiv="Pragma" content="no-cache" />
-<meta http-equiv="Expires" content="0" />
-
-  <style>
-/* === Auto Mobile & Tablet GPU Performance Fix === */
-@media (max-width: 1024px) {
-  *, *::before, *::after {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-  }
-}
-</style>
-</head>
+    <link rel="stylesheet" href="/Frontend/loader/global-loader.css" />
+    <script src="/Frontend/loader/global-loader.js" defer></script>
+  </head>
   <body>
     <img loading="lazy" decoding="async" class="image-gradient" src="" alt="" />
     <div class="layer-blur"></div>
 
     <div class="container">
-      <!-- Robot as Background -->
-      <spline-viewer
-        class="robot-3d"
-        url="https://prod.spline.design/gE40CaqnnF6xQ9lO/scene.splinecode"
-      >
-      </spline-viewer>
+      <!-- Robot as Background (Loaded on Desktop/Laptop; skipped on Mobile/Tablet for 60fps) -->
+      <div id="spline-mount"></div>
 
       <header>
-  <h1 class="logo">PRINCE</h1>
+        <h1 class="logo">PRINCE</h1>
 
-  <nav>
-    <a href="#">Home</a>
-    <a href="#contact">Contact</a>
-    <a href="#company">Company's</a>
-    <a href="#msg">Why us ?</a>
-  </nav>
+        <nav>
+          <a href="#">Home</a>
+          <a href="#contact">Contact</a>
+          <a href="#company">Company's</a>
+          <a href="#msg">Why us ?</a>
+        </nav>
 
-  <!-- SIGNING BUTTON (default: visible when not logged in) -->
-  <div id="auth-btn">
-    <a href="/login.html">
-      <button class="btn-signing">SIGNING</button>
-    </a>
-  </div>
+        <!-- SIGNING BUTTON (default: visible when not logged in) -->
+        <div id="auth-btn">
+          <a href="/login.html">
+            <button class="btn-signing">SIGNING</button>
+          </a>
+        </div>
 
-  <!-- PROFILE MENU (visible ONLY when logged in) -->
-  <div id="profile-menu" class="hidden">
-    <div class="nav-user">
-      <!-- SINGLE avatar image (circle) -->
-      <img loading="lazy" decoding="async"
-        id="profile-icon"
-        class="profile-icon"
-        src="https://ui-avatars.com/api/?name=User&background=111827&color=fff"
-        alt="User avatar"
-      />
-      <div class="nav-user-text">
-        <span id="nav-user-name"></span>
-        <span id="nav-user-email"></span>
-      </div>
-    </div>
+        <!-- PROFILE MENU (visible ONLY when logged in) -->
+        <div id="profile-menu" class="hidden">
+          <div class="nav-user">
+            <img
+              loading="lazy"
+              decoding="async"
+              id="profile-icon"
+              class="profile-icon"
+              src="https://ui-avatars.com/api/?name=User&background=111827&color=fff"
+              alt="User avatar"
+            />
+            <div class="nav-user-text">
+              <span id="nav-user-name"></span>
+              <span id="nav-user-email"></span>
+            </div>
+          </div>
 
-    <div class="dropdown-menu" id="dropdown-menu">
-      <a href="https://130.210.67.237.sslip.io/dashboard/">Dashboard</a>
-      <a href="#" id="logout-btn">Logout</a>
-    </div>
-  </div>
-
-</header>
+          <div class="dropdown-menu" id="dropdown-menu">
+            <a href="/dashboard/">Dashboard</a>
+            <a href="#" id="logout-btn">Logout</a>
+          </div>
+        </div>
+      </header>
 
       <main>
         <div class="content">
@@ -93,17 +75,40 @@
             enjoying the process and loving the way it is.
           </p>
           <div class="buttons">
-            <a href="#" class="btn-get-started">Check the coruses &gt;</a>
-            <a href="#" class="btn-signing-main">Watch this &gt;</a>
+            <a href="#courses-section-link" class="btn-get-started">Check the courses &gt;</a>
+            <a href="#video-link-section" class="btn-signing-main">Watch this &gt;</a>
           </div>
         </div>
       </main>
     </div>
 
-    <script
-      type="module"
-      src="https://unpkg.com/@splinetool/viewer@1.10.33/build/spline-viewer.js"
-    ></script>
+    <script>
+      // Load heavy Spline 3D viewer ONLY on Desktop/MacBook (keeps Phone/Tablet lag-free)
+      (function () {
+        const isTouchMobile =
+          window.matchMedia("(max-width: 1024px) and (pointer: coarse)").matches ||
+          (navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
+        if (!isTouchMobile) {
+          const mount = document.getElementById("spline-mount");
+          if (mount) {
+            const viewer = document.createElement("spline-viewer");
+            viewer.className = "robot-3d";
+            viewer.setAttribute(
+              "url",
+              "https://prod.spline.design/gE40CaqnnF6xQ9lO/scene.splinecode"
+            );
+            mount.appendChild(viewer);
+
+            const script = document.createElement("script");
+            script.type = "module";
+            script.src =
+              "https://unpkg.com/@splinetool/viewer@1.10.33/build/spline-viewer.js";
+            document.body.appendChild(script);
+          }
+        }
+      })();
+    </script>
 
     <section class="section" id="msg">
       <div class="main-text">
@@ -114,7 +119,7 @@
         >Check Courses - Make an Impact</a
       >
       <div class="side-text">
-        Get ready to <a href="#">accelerate your career</a> with customized
+        Get ready to <a href="#courses-section-link">accelerate your career</a> with customized
         courses and leave your mark in the tech industry.
       </div>
 
@@ -142,6 +147,7 @@
           src="https://www.youtube.com/embed/0CmtDk-joT4"
           title="YouTube video player"
           frameborder="0"
+          loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen
         >
@@ -154,7 +160,9 @@
       <div class="course-grid">
         <!-- Course 1 -->
         <div class="course-card">
-          <img loading="lazy" decoding="async"
+          <img
+            loading="lazy"
+            decoding="async"
             src="/Frontend/assets/coming_soon2.jpg"
             alt="Course 1"
             class="course-image"
@@ -172,7 +180,9 @@
 
         <!-- Course 2 -->
         <div class="course-card">
-          <img loading="lazy" decoding="async"
+          <img
+            loading="lazy"
+            decoding="async"
             src="/Frontend/assets/coming_soon.jpg"
             alt="Course 2"
             class="course-image"
@@ -188,27 +198,31 @@
 
         <!-- Course 3 -->
         <div class="course-card">
-          <img loading="lazy" decoding="async"
+          <img
+            loading="lazy"
+            decoding="async"
             src="/Frontend/assets/ThumnailLR.png"
             alt="Course 3"
             class="course-image"
           />
           <div class="course-content">
-            <div class="course-title">Aptitude & Reasoning</div>
+            <div class="course-title">Aptitude &amp; Reasoning</div>
             <div class="tags">LIVE BATCH · HINGLISH</div>
             <div class="price">₹ 1100 (+ GST)</div>
             <div class="discount">50% OFF</div>
             <div class="view-btn2">
-            <a href="/Frontend/course/Course1/course1.html">
-            <button class="view-btn">View Details</button>
-            </a>
+              <a href="/Frontend/course/Course1/course1.html">
+                <button class="view-btn">View Details</button>
+              </a>
             </div>
           </div>
         </div>
 
         <!-- Course 4 -->
         <div class="course-card">
-          <img loading="lazy" decoding="async"
+          <img
+            loading="lazy"
+            decoding="async"
             src="/Frontend/assets/Three.js1.png"
             alt="Course 4"
             class="course-image"
@@ -222,6 +236,7 @@
               <a href="/Frontend/course/Course2/course2.html">
                 <button class="view-btn">View Details</button>
               </a>
+            </div>
           </div>
         </div>
       </div>
@@ -233,44 +248,58 @@
         with
       </h2>
       <div class="logo-grid">
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png"
           alt="Google Logo"
         />
-
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"
           alt="Apple Logo"
         />
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
           alt="Amazon Logo"
         />
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_logo.svg/1280px-Coca-Cola_logo.svg.png"
           alt="Coca-Cola Logo"
         />
-
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/1200px-IBM_logo.svg.png"
           alt="IBM Logo"
         />
-
-        <img loading="lazy" decoding="async"
+        <img
+          loading="lazy"
+          decoding="async"
           src="https://media.geeksforgeeks.org/gfg-gg-logo.svg"
           alt="GeeksforGeeks Icon"
         />
       </div>
-        <a href="#courses-section-link">
-      <button class="explore-btn">Explore Courses</button>
-    </a>
+      <a href="#courses-section-link">
+        <button class="explore-btn">Explore Courses</button>
+      </a>
     </section>
 
     <footer class="footer" id="contact">
       <div class="footer-content">
         <div class="footer-left">
-          <img loading="lazy" decoding="async" src="/Frontend/assets/logo.png" alt="Logo" class="logo" />
-          <!-- Replace with your actual logo -->
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/Frontend/assets/logo.png"
+            alt="Logo"
+            class="logo"
+          />
           <p>Let's connect with our socials</p>
           <div class="social-icons">
             <i class="bi bi-instagram"></i>
@@ -290,7 +319,7 @@
               <li><a href="./socialPage/privacy.html">Privacy Policy</a></li>
               <li><a href="./socialPage/Term&condition.html">Terms and Condition</a></li>
               <li><a href="./socialPage/pricing&refund.html">Pricing and Refund</a></li>
-              <li><a href="./">Hire From Us</a></li>
+              <li><a href="./socialPage/hireus.html">Hire From Us</a></li>
               <li><a href="./socialPage/submitProject.html">Submit Projects</a></li>
             </ul>
           </div>
@@ -308,7 +337,7 @@
           <p>+91 8982809968</p>
           <p>+91 7024136832</p>
           <p>
-            <a href="mailto:hello@sheryians.com"
+            <a href="mailto:hello@princesingh-18.gmail.com"
               >hello@princesingh-18.gmail.com</a
             >
           </p>
@@ -320,49 +349,41 @@
         <p>Copyright © 2025 SKILLGET WAY Pvt. Ltd. <br />All Rights Reserved.</p>
       </div>
     </footer>
+
     <!-- Global Toast -->
-<div id="global-toast" class="toast-info">
-  <div id="global-toast-icon"></div>
-  <span id="global-toast-text">Message</span>
-</div>
+    <div id="global-toast" class="toast-info">
+      <div id="global-toast-icon"></div>
+      <span id="global-toast-text">Message</span>
+    </div>
 
-<!-- Loader Overlay -->
- <div id="page-loader">
-    <div class="loader-circle"></div>
-  </div>
+    <!-- Loader Overlay -->
+    <div id="page-loader">
+      <div class="loader-circle"></div>
+    </div>
 
-<script>
-  // Global toast helper: window.showToast(message, type)
-  // type: "info" | "success" | "warning" | "error"
-  window.showToast = function (message, type = "info") {
-    const toast = document.getElementById("global-toast");
-    const text = document.getElementById("global-toast-text");
+    <script>
+      window.showToast = function (message, type = "info") {
+        const toast = document.getElementById("global-toast");
+        const text = document.getElementById("global-toast-text");
 
-    if (!toast || !text) {
-      // fallback agar toast na mile
-      alert(message);
-      return;
-    }
+        if (!toast || !text) {
+          alert(message);
+          return;
+        }
 
-    text.textContent = message;
+        text.textContent = message;
+        toast.classList.remove("toast-info", "toast-warning", "toast-error");
+        toast.classList.add(`toast-${type}`);
+        toast.classList.add("show");
 
-    // type classes update
-    toast.classList.remove("toast-info", "toast-warning", "toast-error");
-    toast.classList.add(`toast-${type}`);
+        clearTimeout(window._toastTimeout);
+        window._toastTimeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2500);
+      };
+    </script>
 
-    // show
-    toast.classList.add("show");
-
-    // 2.5 sec baad hide
-    clearTimeout(window._toastTimeout);
-    window._toastTimeout = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 2500);
-  };
-</script>
-
-
-   <script src="home.js"></script>
-<script src="home-auth.js"></script>
+    <script src="home.js"></script>
+    <script src="home-auth.js"></script>
   </body>
 </html>

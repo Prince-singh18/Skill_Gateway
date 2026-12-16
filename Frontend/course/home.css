@@ -1169,13 +1169,27 @@ nav a {
   }
 }
 
-/* === Auto Mobile & Tablet GPU Performance Fix === */
-@media (max-width: 1024px) {
+
+/* === Auto Mobile & Tablet GPU Performance Fix (Touch Devices Only) === */
+@media (max-width: 1024px) and (pointer: coarse) {
+  body {
+    background-attachment: scroll !important;
+  }
+  .layer-blur {
+    box-shadow: none !important;
+    width: 18rem !important;
+    height: 18rem !important;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, transparent 70%) !important;
+  }
   *, *::before, *::after {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
+  header {
+    background-color: rgba(10, 5, 16, 0.96) !important;
+  }
+  .navbar, nav, header, .card, .course-card, .modal, .glass,
+  [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
   }
 }
