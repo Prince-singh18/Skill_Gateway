@@ -59,7 +59,13 @@
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
       (function () {
-        const isMobile = window.innerWidth <= 1024;
+        const isLowPowerOrTouch = (
+  window.innerWidth <= 1024 ||
+  navigator.maxTouchPoints > 0 ||
+  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+);
+      const isMobile = isLowPowerOrTouch;
         const container = document.getElementById("container");
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x000000);

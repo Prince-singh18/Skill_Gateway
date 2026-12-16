@@ -324,7 +324,13 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
 
     <script>
-      const isMobileOrTablet = window.innerWidth <= 1024;
+      const isLowPowerOrTouch = (
+  window.innerWidth <= 1024 ||
+  navigator.maxTouchPoints > 0 ||
+  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+);
+      const isMobileOrTablet = isLowPowerOrTouch;
       const MAX_DPR = isMobileOrTablet ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
       /* ---------------- Purchase Check ---------------- */

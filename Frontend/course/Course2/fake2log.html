@@ -56,7 +56,13 @@
       import { FontLoader } from "three/addons/loaders/FontLoader.js";
       import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 
-      const isMobile = window.innerWidth <= 1024;
+      const isLowPowerOrTouch = (
+  window.innerWidth <= 1024 ||
+  navigator.maxTouchPoints > 0 ||
+  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
+  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+);
+      const isMobile = isLowPowerOrTouch;
       let scene, camera, renderer, controls;
       let letters = [];
       let bullets = [];
