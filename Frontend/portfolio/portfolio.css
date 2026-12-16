@@ -1838,29 +1838,39 @@ section {
 }
 
 
-/* === Auto Mobile & Tablet GPU Performance & Alignment Fix (Touch Devices Only) === */
-@media (max-width: 1024px) and (pointer: coarse) {
+/* === Auto Mobile & Tablet GPU Performance & Alignment Fix (<=1024px) === */
+@media (max-width: 1024px) {
   *, *::before, *::after {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
   .header {
     background: #080808 !important;
-    border-bottom: 1px solid rgba(251, 186, 89, 0.2) !important;
+    border-bottom: 1px solid rgba(251, 186, 89, 0.25) !important;
     z-index: 1000 !important;
   }
   .navbar {
     background: #080808 !important;
   }
+  .timeline-items::before {
+    left: 1.2rem !important;
+    width: 4px !important;
+  }
   .timeline-dot {
-    left: calc(1rem - 6.5px) !important;
-    top: 6px !important;
+    left: calc(1.2rem - 7px) !important;
+    top: 4px !important;
+    width: 18px !important;
+    height: 18px !important;
     transform: none !important;
     opacity: 1 !important;
   }
   .network-graph {
-    min-height: 36rem !important;
-    height: 45svh !important;
+    min-height: 28rem !important;
+    height: 36svh !important;
+    background: radial-gradient(circle at center, rgba(0, 255, 247, 0.14) 0%, #000 72%) !important;
+  }
+  .network-graph .heading {
+    font-size: clamp(2.8rem, 7vw, 4.2rem) !important;
   }
   .testimonial-item:hover,
   .footer .social a:hover,
