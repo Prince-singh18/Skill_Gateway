@@ -36,7 +36,6 @@
         transition: transform 0.3s ease;
       }
 
-      /* Flag canvas */
       #flag-canvas {
         width: 100%;
         height: auto;
@@ -49,12 +48,10 @@
         justify-content: center;
       }
 
-      /* Iframe projects wrapper for smooth mobile/tablet scrolling */
       .project-frame-wrap {
         position: relative;
         width: 100%;
-        height: 85vh;
-        max-height: 750px;
+        height: 90vh;
       }
       .project-frame {
         width: 100%;
@@ -69,11 +66,12 @@
         padding: 1rem 0;
       }
 
-      /* Mobile & Tablet: Prevent iframe from trapping finger scroll until tapped */
       .touch-guard {
         display: none;
       }
-      @media (max-width: 1024px) {
+
+      /* Mobile & Tablet Only (Touch Devices <= 1024px) */
+      @media (max-width: 1024px) and (pointer: coarse) {
         *, *::before, *::after {
           backdrop-filter: none !important;
           -webkit-backdrop-filter: none !important;
@@ -100,7 +98,6 @@
           inset: 0;
           z-index: 5;
           padding-bottom: 16px;
-          background: transparent;
           touch-action: pan-y;
         }
         .project-frame-wrap.interactive .touch-guard {
@@ -321,17 +318,34 @@
       </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
-
     <script>
-      const isLowPowerOrTouch = (
-  window.innerWidth <= 1024 ||
-  navigator.maxTouchPoints > 0 ||
-  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-);
-      const isMobileOrTablet = isLowPowerOrTouch;
-      const MAX_DPR = isMobileOrTablet ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      function toggleSection(id) {
+        const content = document.getElementById(id);
+        const icon = document.getElementById(`${id}-icon`);
+        if (content && icon) {
+          content.classList.toggle("active");
+          icon.classList.toggle("rotate-180");
+        }
+      }
+    </script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.module.js"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+
+      // True mobile/tablet check: MacBooks & RTX Laptops get FULL ULTRA QUALITY
+      const isTouchMobile =
+        window.matchMedia("(max-width: 1024px) and (pointer: coarse)").matches ||
+        (navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
+      const MAX_DPR = isTouchMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
       /* ---------------- Purchase Check ---------------- */
       const BASE_URL = "";
@@ -356,7 +370,7 @@
       }
       document.getElementById("three-buy-btn").addEventListener("click", handleBuyClick);
 
-      /* ---------------- Touch Guard for Smooth Mobile Scrolling ---------------- */
+      /* ---------------- Touch Guard (Mobile/Tablet Only) ---------------- */
       document.querySelectorAll(".project-frame-wrap").forEach((wrap) => {
         const guard = wrap.querySelector(".touch-guard");
         if (guard) {
@@ -369,19 +383,20 @@
         }
       });
 
-      /* ---------------- Hero Section BG (Visibility-Aware) ---------------- */
+      /* ---------------- Hero Section BG ---------------- */
       (() => {
         const heroSection = document.getElementById("course-hero-3d");
         const canvas1 = document.querySelector("#threejs-bg");
         const scene1 = new THREE.Scene();
-        const camera1 = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
-        const renderer1 = new THREE.WebGLRenderer({ canvas: canvas1, alpha: true, antialias: !isMobileOrTablet, powerPreference: "high-performance" });
+        const camera1 = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer1 = new THREE.WebGLRenderer({ canvas: canvas1, alpha: true, antialias: !isTouchMobile });
         renderer1.setPixelRatio(MAX_DPR);
         renderer1.setSize(window.innerWidth, window.innerHeight);
-        camera1.position.z = 2.2;
+        camera1.position.z = 2;
 
-        const segs = isMobileOrTablet ? [48, 10] : [80, 16];
-        const geometry1 = new THREE.TorusKnotGeometry(1, 0.4, segs[0], segs[1]);
+        const geometry1 = isTouchMobile
+          ? new THREE.TorusKnotGeometry(1, 0.4, 48, 10)
+          : new THREE.TorusKnotGeometry(1, 0.4, 100, 16);
         const material1 = new THREE.MeshStandardMaterial({ color: 0xfacc15 });
         const torus = new THREE.Mesh(geometry1, material1);
         scene1.add(torus);
@@ -389,13 +404,12 @@
         const light1 = new THREE.PointLight(0xffffff, 1.2);
         light1.position.set(2, 2, 2);
         scene1.add(light1);
-        scene1.add(new THREE.AmbientLight(0xffffff, 0.3));
+        scene1.add(new THREE.AmbientLight(0xffffff, 0.25));
 
         let heroVisible = true;
-        const heroObserver = new IntersectionObserver((entries) => {
+        new IntersectionObserver((entries) => {
           heroVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        heroObserver.observe(heroSection);
+        }, { threshold: 0.05 }).observe(heroSection);
 
         function animate1() {
           requestAnimationFrame(animate1);
@@ -413,11 +427,11 @@
         }, { passive: true });
       })();
 
-      /* ---------------- Flag Section (Visibility-Aware & Fixed Resize) ---------------- */
+      /* ---------------- Flag Section ---------------- */
       (() => {
         const flagSection = document.getElementById("flag-section");
         const canvas = document.getElementById("flag-canvas");
-        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobileOrTablet });
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isTouchMobile });
         renderer.setPixelRatio(MAX_DPR);
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 100);
@@ -425,10 +439,9 @@
         scene.add(camera);
 
         let flagVisible = false;
-        const flagObserver = new IntersectionObserver((entries) => {
+        new IntersectionObserver((entries) => {
           flagVisible = entries[0].isIntersecting;
-        }, { threshold: 0.05 });
-        flagObserver.observe(flagSection);
+        }, { threshold: 0.05 }).observe(flagSection);
 
         function updateFlagSize() {
           const w = canvas.clientWidth || 320;
@@ -469,7 +482,7 @@
               `,
               side: THREE.DoubleSide,
             });
-            const grid = isMobileOrTablet ? 36 : 64;
+            const grid = isTouchMobile ? 36 : 100;
             const geometry = new THREE.PlaneGeometry(4, 2.5, grid, grid);
             const mesh = new THREE.Mesh(geometry, material);
             scene.add(mesh);
@@ -488,16 +501,6 @@
         );
       })();
 
-      /* ---------------- Toggle Section ---------------- */
-      function toggleSection(id) {
-        const content = document.getElementById(id);
-        const icon = document.getElementById(`${id}-icon`);
-        if (content && icon) {
-          content.classList.toggle("active");
-          icon.classList.toggle("rotate-180");
-        }
-      }
-
       /* ---------------- Mobile Menu Toggle ---------------- */
       const menuIcon = document.getElementById("menu-icon");
       const navbar = document.querySelector(".navbar");
@@ -507,7 +510,7 @@
         });
       }
 
-      /* ---------------- Active Nav Link on Scroll (Throttled & Passive) ---------------- */
+      /* ---------------- Active Nav Link on Scroll ---------------- */
       const sections = document.querySelectorAll("section[id]");
       const navLinks = document.querySelectorAll(".navbar a");
       let scrollTicking = false;

@@ -23,19 +23,19 @@
         position: relative;
         z-index: 2;
         text-align: center;
-        padding-top: 4vh;
+        padding-top: 6vh;
         pointer-events: none;
         padding-inline: 16px;
       }
       .ui h1 {
         margin: 0;
         font-weight: 300;
-        font-size: clamp(1.6rem, 5vw, 3.2rem);
+        font-size: clamp(1.6rem, 4vw, 3.2rem);
       }
       .note {
         font-size: 0.85rem;
         opacity: 0.8;
-        margin-top: 0.4rem;
+        margin-top: 0.5rem;
       }
     </style>
   </head>
@@ -43,7 +43,7 @@
     <div id="container"></div>
     <div class="ui">
       <h1>Earth — Cinematic View</h1>
-      <p class="note">Drag to rotate, pinch or scroll to zoom.</p>
+      <p class="note">Drag to rotate, scroll to zoom (or use mouse wheel).</p>
     </div>
 
     <script type="importmap">
@@ -59,22 +59,18 @@
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
       (function () {
-        const isLowPowerOrTouch = (
-  window.innerWidth <= 1024 ||
-  navigator.maxTouchPoints > 0 ||
-  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-);
-      const isMobile = isLowPowerOrTouch;
+        const isTouchMobile =
+          (navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
         const container = document.getElementById("container");
         const scene = new THREE.Scene();
         scene.background = new THREE.Color(0x000000);
 
-        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(0, 0, isMobile ? 11.5 : 10);
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 2000);
+        camera.position.set(0, 0, isTouchMobile ? 11.5 : 10);
 
-        const renderer = new THREE.WebGLRenderer({ antialias: !isMobile, alpha: true, powerPreference: "high-performance" });
-        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+        const renderer = new THREE.WebGLRenderer({ antialias: !isTouchMobile, alpha: true });
+        renderer.setPixelRatio(isTouchMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -84,9 +80,9 @@
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.08;
-        controls.rotateSpeed = 0.5;
-        controls.minDistance = 4.5;
-        controls.maxDistance = 25;
+        controls.rotateSpeed = 0.4;
+        controls.minDistance = 4;
+        controls.maxDistance = 30;
 
         scene.add(new THREE.HemisphereLight(0x222244, 0x000000, 0.2));
         const sun = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -97,19 +93,20 @@
         const loader = new THREE.TextureLoader();
         loader.setCrossOrigin("anonymous");
 
+        // Fixed: earth_normal_2048.jpg replaces deprecated 404 earth_bump_2048.jpg
         const TEX = {
           earth: "https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg",
-          bump: "https://threejs.org/examples/textures/planets/earth_bump_2048.jpg",
+          normal: "https://threejs.org/examples/textures/planets/earth_normal_2048.jpg",
           spec: "https://threejs.org/examples/textures/planets/earth_specular_2048.jpg",
           clouds: "https://threejs.org/examples/textures/planets/earth_clouds_1024.png",
         };
 
         (function makeStars() {
           const starsGeo = new THREE.BufferGeometry();
-          const starCount = isMobile ? 700 : 1800;
+          const starCount = isTouchMobile ? 700 : 2000;
           const positions = new Float32Array(starCount * 3);
           for (let i = 0; i < starCount; i++) {
-            const r = 90 + Math.random() * 350;
+            const r = 90 + Math.random() * 400;
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos(2 * Math.random() - 1);
             positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -117,17 +114,17 @@
             positions[i * 3 + 2] = r * Math.cos(phi);
           }
           starsGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-          scene.add(new THREE.Points(starsGeo, new THREE.PointsMaterial({ size: 0.6, color: 0x8888ff })));
+          scene.add(new THREE.Points(starsGeo, new THREE.PointsMaterial({ size: 0.6, sizeAttenuation: true, color: 0x8888ff })));
         })();
 
         const earthGroup = new THREE.Group();
         scene.add(earthGroup);
 
-        const segs = isMobile ? 36 : 64;
+        const segs = isTouchMobile ? 36 : 64;
         const earthMat = new THREE.MeshPhongMaterial({
           map: loader.load(TEX.earth),
-          bumpMap: loader.load(TEX.bump),
-          bumpScale: 0.04,
+          normalMap: loader.load(TEX.normal),
+          normalScale: new THREE.Vector2(0.85, 0.85),
           specularMap: loader.load(TEX.spec),
           specular: new THREE.Color(0x222222),
           shininess: 10,
@@ -142,6 +139,7 @@
             transparent: true,
             opacity: 0.85,
             depthWrite: false,
+            side: THREE.FrontSide,
           })
         );
         earthGroup.add(cloudsMesh);

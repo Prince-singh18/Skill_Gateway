@@ -19,7 +19,7 @@
         left: 50%;
         transform: translate(-50%, -50%);
         font-family: sans-serif;
-        font-size: clamp(1.8rem, 6vw, 3rem);
+        font-size: 3rem;
         font-weight: 400;
         color: white;
         pointer-events: none;
@@ -41,13 +41,9 @@
       import * as THREE from "three";
       import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-      const isLowPowerOrTouch = (
-  window.innerWidth <= 1024 ||
-  navigator.maxTouchPoints > 0 ||
-  (navigator.deviceMemory && navigator.deviceMemory <= 4) ||
-  (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
-);
-      const isMobile = isLowPowerOrTouch;
+      const isTouchMobile =
+        (navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+
       let scene, camera, renderer, controls, blob, clock, basePositions;
       let isVisible = true;
 
@@ -62,9 +58,9 @@
         camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
         camera.position.set(0, 0, 6);
 
-        renderer = new THREE.WebGLRenderer({ antialias: !isMobile, powerPreference: "high-performance" });
+        renderer = new THREE.WebGLRenderer({ antialias: !isTouchMobile });
         renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setPixelRatio(isTouchMobile ? 1 : window.devicePixelRatio);
         document.body.appendChild(renderer.domElement);
 
         scene.add(new THREE.AmbientLight(0xffffff, 0.6));
@@ -82,8 +78,8 @@
           "https://threejs.org/examples/textures/cube/Bridge2/negz.jpg",
         ]);
 
-        // GPU-friendly vertex count & cached base positions
-        const segs = isMobile ? 32 : 64;
+        // Full 128x128 high-res mesh on MacBook/Desktop, 32x32 on touch mobile/tablet
+        const segs = isTouchMobile ? 32 : 128;
         const geometry = new THREE.SphereGeometry(1.5, segs, segs);
         basePositions = Float32Array.from(geometry.attributes.position.array);
 
@@ -92,6 +88,7 @@
           roughness: 0.2,
           envMapIntensity: 1.5,
           color: new THREE.Color(0xffffff),
+          side: THREE.DoubleSide,
         });
         blob = new THREE.Mesh(geometry, material);
         scene.add(blob);
@@ -115,14 +112,14 @@
           const bx = basePositions[i];
           const by = basePositions[i + 1];
           const bz = basePositions[i + 2];
-          const wave = 1.0 + 0.13 * Math.sin(elapsed * 2.0 + bx * 3.0 + by * 3.0);
+          const wave = 1.0 + 0.14 * Math.sin(elapsed + bx * 3.0 + by * 3.0);
           arr[i] = bx * wave;
           arr[i + 1] = by * wave;
           arr[i + 2] = bz * wave;
         }
         pos.needsUpdate = true;
         blob.geometry.computeVertexNormals();
-        blob.rotation.y += 0.004;
+        blob.rotation.y += 0.003;
 
         controls.update();
         renderer.render(scene, camera);
