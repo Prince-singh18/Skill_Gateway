@@ -1484,6 +1484,10 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "../Frontend/portfolio/index.html"));
 });
 
+app.get("/Frontend/portfolio/portfolio.html", (req, res) => {
+  res.redirect("/Frontend/portfolio/index.html");
+});
+
 // ================== UPDATE AVATAR (from dashboard) ==================
 app.post(
   "/api/dashboard/avatar",

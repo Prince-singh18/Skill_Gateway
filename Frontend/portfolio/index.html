@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prince Singh - Portfolio</title>
-    <link rel="stylesheet" href="/Frontend/portfolio/portfolio.css" />
+    <link rel="stylesheet" href="/Frontend/portfolio/portfolio.css?v=10" />
     <link
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
@@ -17,7 +17,11 @@
     <header class="header">
       <a href="#home" class="logo">Prince <span>Singh</span></a>
 
-      <i class="bx bx-menu" id="menu-icon"></i>
+      <i
+        class="bx bx-menu"
+        id="menu-icon"
+        onclick="this.classList.toggle('bx-x'); document.querySelector('.navbar').classList.toggle('active');"
+      ></i>
 
       <nav class="navbar">
         <a href="#home" class="active">Home</a>
@@ -160,7 +164,7 @@
         <h2 class="heading">Testimonials</h2>
         <div class="wrapper">
           <div class="testimonial-item">
-            <img loading="lazy" decoding="async" src="/Frontend/assets/Chandarkant (2).HEIC" alt="Chandrakant" />
+            <img loading="lazy" decoding="async" src="/Frontend/assets/Chandarkant (2).HEIC" alt="" />
             <h2><span>Chand</span>rakant</h2>
             <div class="rating">
               <i class="bx bxs-star" id="star"></i>
@@ -175,7 +179,7 @@
           </div>
 
           <div class="testimonial-item">
-            <img loading="lazy" decoding="async" src="/Frontend/assets/nam.JPG" alt="NamDev" />
+            <img loading="lazy" decoding="async" src="/Frontend/assets/nam.JPG" alt="" />
             <h2>Nam<span>Dev</span></h2>
             <div class="rating">
               <i class="bx bxs-star" id="star"></i>
@@ -190,7 +194,7 @@
           </div>
 
           <div class="testimonial-item">
-            <img loading="lazy" decoding="async" src="/Frontend/assets/Bholeshwar (2).jpg" alt="BholeshWar" />
+            <img loading="lazy" decoding="async" src="/Frontend/assets/Bholeshwar (2).jpg" alt="" />
             <h2>Bholesh<span>War</span></h2>
             <div class="rating">
               <i class="bx bxs-star" id="star"></i>
@@ -394,7 +398,7 @@
       </div>
     </div>
 
-    <script src="/Frontend/portfolio/portfolio.js" defer></script>
+    <script src="/Frontend/portfolio/portfolio.js?v=10" defer></script>
     <script src="/Frontend/alerts/custom-alert.js" defer></script>
   </body>
 </html>

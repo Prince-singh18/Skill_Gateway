@@ -1,6 +1,6 @@
 /* =========================================================
-   1. DESKTOP & LAPTOP (>= 1025px / 13.2-inch+ Screens)
-   EXACT ORIGINAL PORTFOLIO DESIGN
+   BASE & DESKTOP (13.2-inch+ MacBook / Laptops >= 1025px)
+   100% EXACT ORIGINAL CODE FROM 0874a1e
    ========================================================= */
 * {
   margin: 0;
@@ -9,6 +9,7 @@
   text-decoration: none;
   border: none;
   outline: none;
+  scroll-behavior: smooth;
   font-family: "Poppins", sans-serif;
 }
 
@@ -21,7 +22,6 @@
 
 html {
   font-size: 60%;
-  scroll-behavior: smooth;
   overflow-x: hidden;
 }
 
@@ -39,7 +39,6 @@ body {
   padding: 4rem 12% 4rem;
   background: rgba(0, 0, 0, 0.3);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -59,8 +58,8 @@ body {
 }
 
 .logo span {
-  color: var(--main-color);
   text-shadow: 0 0 25px var(--main-color);
+  color: var(--main-color);
 }
 
 .navbar a {
@@ -205,6 +204,7 @@ span {
 }
 
 .btn-group a:nth-of-type(2):hover {
+  box-shadow: 0 0 25px transparent;
   background-color: var(--main-color);
   color: black;
 }
@@ -251,12 +251,8 @@ span {
 }
 
 @keyframes typing {
-  10%, 15%, 30%, 35%, 50%, 70%, 90%, 95% {
-    width: 0;
-  }
-  5%, 20%, 25%, 40%, 45%, 60%, 65%, 80%, 85% {
-    width: calc(100% + 8px);
-  }
+  10%, 15%, 30%, 35%, 50%, 70%, 90%, 95% { width: 0; }
+  5%, 20%, 25%, 40%, 45%, 60%, 65%, 80%, 85% { width: calc(100% + 8px); }
 }
 
 .heading {
@@ -265,7 +261,6 @@ span {
   margin: 5rem 0;
 }
 
-/* Education */
 .education {
   padding: 100px 15px;
   background: var(--second-bg-color);
@@ -372,7 +367,6 @@ span {
   width: 50px;
 }
 
-/* Services */
 .services {
   background-color: var(--bg-color);
 }
@@ -427,7 +421,6 @@ span {
   margin: auto;
 }
 
-/* Testimonials */
 .testimonials {
   background: var(--second-bg-color);
 }
@@ -476,7 +469,7 @@ span {
 
 .testimonial-item:hover {
   border: 3px solid var(--main-color);
-  transform: translateY(-10px) scale(1.03);
+  transform: translate(-10px) scale(1.03);
   box-shadow: 0 0 50px var(--main-color);
 }
 
@@ -493,7 +486,118 @@ span {
   font-size: 2rem;
 }
 
-/* Skills */
+.contact {
+  background-color: var(--second-bg-color);
+}
+
+.contact h2 {
+  margin-bottom: 3rem;
+  color: white;
+}
+
+.contact form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin: 5rem auto;
+  text-align: center;
+}
+
+.contact form .input-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact form .input-box input,
+.contact form textarea {
+  width: 100%;
+  padding: 2.5rem;
+  font-size: 1.8rem;
+  color: var(--text-color);
+  background: var(--bg-color);
+  border-radius: 2rem;
+  border: 2px solid var(--main-color);
+  margin: 1.5rem 0;
+  resize: none;
+}
+
+.contact form .btn {
+  margin-top: 2rem;
+}
+
+.footer {
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  padding: 40px 0;
+  background-color: var(--bg-color);
+}
+
+.footer .social {
+  text-align: center;
+  padding-bottom: 25px;
+  color: var(--main-color);
+}
+
+.footer .social a {
+  font-size: 25px;
+  color: var(--main-color);
+  border: 2px solid rgb(243, 169, 72);
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  display: inline-block;
+  text-align: center;
+  border-radius: 50%;
+  margin: 0 10px;
+  transition: all 0.3s ease-in-out;
+}
+
+.footer .social a:hover {
+  transform: scale(1.2) translate(-10px);
+  background-color: var(--main-color);
+  color: black;
+  box-shadow: 0 0 25px var(--main-color);
+}
+
+.footer ul {
+  margin: 0;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.footer ul li {
+  display: inline-block;
+  padding: 0 15px;
+}
+
+.footer ul li a {
+  color: white;
+  border-bottom: 3px solid transparent;
+  transition: 0.3s ease-in-out;
+}
+
+.footer ul li a:hover {
+  border-bottom: 3px solid var(--main-color);
+}
+
+.footer .copyright {
+  margin-top: 50px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--main-color);
+}
+
+::selection {
+  background: black;
+  color: var(--main-color);
+}
+
+/* Skills Section */
 .skills-section {
   background: var(--bg-color);
   color: var(--text-color);
@@ -601,6 +705,7 @@ span {
 .radial-bar svg {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -630,10 +735,10 @@ span {
 .skills-animate .radial-bar:nth-child(3) .path { animation: skillRing60 1.6s ease-out forwards; }
 .skills-animate .radial-bar:nth-child(4) .path { animation: skillRing80 1.6s ease-out forwards; }
 
-@keyframes skillRing85 { from { stroke-dashoffset: 440; } to { stroke-dashoffset: 66; } }
-@keyframes skillRing65 { from { stroke-dashoffset: 440; } to { stroke-dashoffset: 154; } }
-@keyframes skillRing60 { from { stroke-dashoffset: 440; } to { stroke-dashoffset: 176; } }
-@keyframes skillRing80 { from { stroke-dashoffset: 440; } to { stroke-dashoffset: 88; } }
+@keyframes skillRing85 { from { stroke-dashoffset: 440; opacity: 1; } to { stroke-dashoffset: 66; opacity: 1; } }
+@keyframes skillRing65 { from { stroke-dashoffset: 440; opacity: 1; } to { stroke-dashoffset: 154; opacity: 1; } }
+@keyframes skillRing60 { from { stroke-dashoffset: 440; opacity: 1; } to { stroke-dashoffset: 176; opacity: 1; } }
+@keyframes skillRing80 { from { stroke-dashoffset: 440; opacity: 1; } to { stroke-dashoffset: 88; opacity: 1; } }
 
 .radial-bar .percentage {
   position: absolute;
@@ -641,9 +746,12 @@ span {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
   color: var(--text-color);
   font-size: 2rem;
   font-weight: 700;
+  line-height: 1;
 }
 
 .radial-bar .text {
@@ -657,7 +765,7 @@ span {
   white-space: nowrap;
 }
 
-/* Courses */
+/* Courses Section */
 .courses {
   background-color: var(--second-bg-color);
   padding: 8rem 12%;
@@ -767,130 +875,16 @@ span {
   z-index: 0;
 }
 
-/* Contact */
-.contact {
-  background-color: var(--second-bg-color);
-}
-
-.contact h2 {
-  margin-bottom: 3rem;
-  color: white;
-}
-
-.contact form {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 3rem;
-  margin: 5rem auto;
-  text-align: center;
-}
-
-.contact form .input-box {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.contact form .input-box input,
-.contact form textarea {
-  width: 100%;
-  padding: 2.5rem;
-  font-size: 1.8rem;
-  color: var(--text-color);
-  background: var(--bg-color);
-  border-radius: 2rem;
-  border: 2px solid var(--main-color);
-  margin: 1.5rem 0;
-  resize: none;
-}
-
-.contact form .btn {
-  margin-top: 2rem;
-}
-
-/* Footer */
-.footer {
-  position: relative;
-  bottom: 0;
-  width: 100%;
-  padding: 40px 0;
-  background-color: var(--bg-color);
-}
-
-.footer .social {
-  text-align: center;
-  padding-bottom: 25px;
-  color: var(--main-color);
-}
-
-.footer .social a {
-  font-size: 25px;
-  color: var(--main-color);
-  border: 2px solid rgb(243, 169, 72);
-  width: 42px;
-  height: 42px;
-  line-height: 42px;
-  display: inline-block;
-  text-align: center;
-  border-radius: 50%;
-  margin: 0 10px;
-  transition: all 0.3s ease-in-out;
-}
-
-.footer .social a:hover {
-  transform: scale(1.2) translateY(-10px);
-  background-color: var(--main-color);
-  color: black;
-  box-shadow: 0 0 25px var(--main-color);
-}
-
-.footer ul {
-  margin: 0;
-  padding: 0;
-  font-size: 18px;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.footer ul li {
-  display: inline-block;
-  padding: 0 15px;
-}
-
-.footer ul li a {
-  color: white;
-  border-bottom: 3px solid transparent;
-  transition: 0.3s ease-in-out;
-}
-
-.footer ul li a:hover {
-  border-bottom: 3px solid var(--main-color);
-}
-
-.footer .copyright {
-  margin-top: 50px;
-  text-align: center;
-  font-size: 18px;
-  color: var(--main-color);
-}
-
-::selection {
-  background: black;
-  color: var(--main-color);
-}
-
 /* =========================================================
-   2. SMALLER THAN 13.2-INCH SCREENS (<= 1024px: Tablets & Phones)
-   ZERO-LAG, TOUCH-FRIENDLY MOBILE OPTIMIZED LAYOUT
+   MOBILE & TABLET ONLY (<= 1024px / Smaller than 13.2-inch)
+   ZERO-LAG, CLEAN TOUCH LAYOUT
    ========================================================= */
 @media (max-width: 1024px) {
   html {
     font-size: 55%;
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 7.5rem;
   }
 
-  /* Kill heavy GPU blur & huge neon shadows on mobile/tablet */
   *,
   *::before,
   *::after {
@@ -901,7 +895,11 @@ span {
   .header {
     padding: 1.8rem 5%;
     background: #080808;
-    border-bottom: 1px solid rgba(251, 186, 89, 0.22);
+    border-bottom: 1px solid rgba(251, 186, 89, 0.25);
+  }
+
+  .logo {
+    font-size: 2.6rem;
   }
 
   .logo span {
@@ -910,14 +908,14 @@ span {
 
   #menu-icon {
     display: block;
-    z-index: 1001;
-    padding: 0.5rem;
+    z-index: 1002;
+    padding: 0.4rem;
     touch-action: manipulation;
   }
 
   .navbar {
     position: fixed;
-    top: 7.4rem;
+    top: 7.2rem;
     left: 0;
     width: 100%;
     background: #0d0d0d;
@@ -931,11 +929,12 @@ span {
     opacity: 0;
     pointer-events: none;
     transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+    z-index: 1001;
   }
 
   .navbar.active {
     max-height: 45rem;
-    padding: 1.2rem 5% 2.2rem;
+    padding: 1rem 5% 2rem;
     opacity: 1;
     pointer-events: auto;
   }
@@ -1020,7 +1019,6 @@ span {
     margin: 2rem 0 4rem;
   }
 
-  /* Single-side clean timeline */
   .education {
     padding: 8rem 5%;
   }
@@ -1049,7 +1047,6 @@ span {
     box-shadow: none;
   }
 
-  /* 1-column cards on mobile/tablet */
   .services-container,
   .wrapper,
   .courses-container {
@@ -1079,7 +1076,6 @@ span {
     box-shadow: none;
   }
 
-  /* Skills always filled cleanly on mobile without scroll lag */
   .skills-section {
     padding: 8rem 5%;
   }
@@ -1119,7 +1115,6 @@ span {
   .radial-bar:nth-child(3) .path { stroke-dashoffset: 176; }
   .radial-bar:nth-child(4) .path { stroke-dashoffset: 88; }
 
-  /* Courses */
   .courses {
     padding: 8rem 5%;
   }
@@ -1146,7 +1141,6 @@ span {
     font-size: 2.1rem;
   }
 
-  /* Lightweight CSS glow instead of WebGL on mobile/tablet */
   .network-graph {
     min-height: 28rem;
     height: 36svh;
@@ -1157,7 +1151,6 @@ span {
     font-size: clamp(2.8rem, 7vw, 4.2rem);
   }
 
-  /* Contact form */
   .contact form {
     flex-direction: column;
     gap: 1.2rem;
