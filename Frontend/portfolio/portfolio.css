@@ -5,7 +5,6 @@
   text-decoration: none;
   border: none;
   outline: none;
-  scroll-behavior: smooth;
   font-family: "Poppins", sans-serif;
 }
 :root {
@@ -1838,13 +1837,27 @@ section {
   .skills-animate .radial-bar:nth-child(4) .path { stroke-dashoffset: 88; opacity: 1; animation: none; }
 }
 
-/* === Auto Mobile & Tablet GPU Performance Fix === */
-@media (max-width: 1024px) {
+
+/* === Auto Mobile & Tablet GPU Performance Fix (Touch Devices Only) === */
+@media (max-width: 1024px) and (pointer: coarse) {
   *, *::before, *::after {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  .header {
+    background: rgba(8, 8, 8, 0.96) !important;
+  }
+  .navbar {
+    background: rgba(8, 8, 8, 0.98) !important;
+  }
+  .testimonial-item:hover,
+  .footer .social a:hover,
+  .service-box:hover,
+  .timeline-content:hover {
+    transform: none !important;
+  }
+  .navbar, nav, header, .card, .course-card, .modal, .glass,
+  [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
   }
 }
