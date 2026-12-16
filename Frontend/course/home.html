@@ -13,9 +13,21 @@
 <meta http-equiv="Pragma" content="no-cache" />
 <meta http-equiv="Expires" content="0" />
 
-  </head>
+  <style>
+/* === Auto Mobile & Tablet GPU Performance Fix === */
+@media (max-width: 1024px) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+</style>
+</head>
   <body>
-    <img class="image-gradient" src="" alt="" />
+    <img loading="lazy" decoding="async" class="image-gradient" src="" alt="" />
     <div class="layer-blur"></div>
 
     <div class="container">
@@ -47,7 +59,7 @@
   <div id="profile-menu" class="hidden">
     <div class="nav-user">
       <!-- SINGLE avatar image (circle) -->
-      <img
+      <img loading="lazy" decoding="async"
         id="profile-icon"
         class="profile-icon"
         src="https://ui-avatars.com/api/?name=User&background=111827&color=fff"
@@ -142,7 +154,7 @@
       <div class="course-grid">
         <!-- Course 1 -->
         <div class="course-card">
-          <img
+          <img loading="lazy" decoding="async"
             src="/Frontend/assets/coming_soon2.jpg"
             alt="Course 1"
             class="course-image"
@@ -160,7 +172,7 @@
 
         <!-- Course 2 -->
         <div class="course-card">
-          <img
+          <img loading="lazy" decoding="async"
             src="/Frontend/assets/coming_soon.jpg"
             alt="Course 2"
             class="course-image"
@@ -176,7 +188,7 @@
 
         <!-- Course 3 -->
         <div class="course-card">
-          <img
+          <img loading="lazy" decoding="async"
             src="/Frontend/assets/ThumnailLR.png"
             alt="Course 3"
             class="course-image"
@@ -196,7 +208,7 @@
 
         <!-- Course 4 -->
         <div class="course-card">
-          <img
+          <img loading="lazy" decoding="async"
             src="/Frontend/assets/Three.js1.png"
             alt="Course 4"
             class="course-image"
@@ -221,30 +233,30 @@
         with
       </h2>
       <div class="logo-grid">
-        <img
+        <img loading="lazy" decoding="async"
           src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png"
           alt="Google Logo"
         />
 
-        <img
+        <img loading="lazy" decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"
           alt="Apple Logo"
         />
-        <img
+        <img loading="lazy" decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
           alt="Amazon Logo"
         />
-        <img
+        <img loading="lazy" decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Coca-Cola_logo.svg/1280px-Coca-Cola_logo.svg.png"
           alt="Coca-Cola Logo"
         />
 
-        <img
+        <img loading="lazy" decoding="async"
           src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/1200px-IBM_logo.svg.png"
           alt="IBM Logo"
         />
 
-        <img
+        <img loading="lazy" decoding="async"
           src="https://media.geeksforgeeks.org/gfg-gg-logo.svg"
           alt="GeeksforGeeks Icon"
         />
@@ -257,7 +269,7 @@
     <footer class="footer" id="contact">
       <div class="footer-content">
         <div class="footer-left">
-          <img src="/Frontend/assets/logo.png" alt="Logo" class="logo" />
+          <img loading="lazy" decoding="async" src="/Frontend/assets/logo.png" alt="Logo" class="logo" />
           <!-- Replace with your actual logo -->
           <p>Let's connect with our socials</p>
           <div class="social-icons">

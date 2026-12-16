@@ -20,7 +20,19 @@
 <link rel="stylesheet" href="/Frontend/loader/global-loader.css">
 <script src="/Frontend/loader/global-loader.js" defer></script>
 
-  </head>
+  <style>
+/* === Auto Mobile & Tablet GPU Performance Fix === */
+@media (max-width: 1024px) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+</style>
+</head>
   <body>
     <header class="header">
       <a href="#home" class="logo">Prince <span>Singh</span></a>
@@ -60,7 +72,7 @@
         </div>
         </div>
       <div class="home-img">
-        <img src="/Frontend/assets/newimage.jpeg" alt="frontface" />
+        <img loading="lazy" decoding="async" src="/Frontend/assets/newimage.jpeg" alt="frontface" />
       </div>
     </section>
     <section class="education" id="education">
@@ -171,7 +183,7 @@
         <div class="wrapper">
 
           <div class="testimonial-item">
-            <img src="/Frontend/assets/Chandarkant (2).HEIC" alt="">
+            <img loading="lazy" decoding="async" src="/Frontend/assets/Chandarkant (2).HEIC" alt="">
             <h2><span>Chand</span>rakant</h2>
             <div class="rating">
                  <i class='bx bxs-star'id="star"></i>
@@ -186,7 +198,7 @@
             </div>
 
           <div class="testimonial-item">
-            <img src="/Frontend/assets/nam.JPG" alt="">
+            <img loading="lazy" decoding="async" src="/Frontend/assets/nam.JPG" alt="">
             <h2>Nam<span>Dev</span></h2>
             <div class="rating">
               <i class='bx bxs-star'id="star"></i>
@@ -203,7 +215,7 @@
           </div>
          
          <div class="testimonial-item">
-            <img src="/Frontend/assets/Bholeshwar (2).jpg" alt="">
+            <img loading="lazy" decoding="async" src="/Frontend/assets/Bholeshwar (2).jpg" alt="">
             <h2>Bholesh<span>War</span></h2>
             <div class="rating">
                  <i class='bx bxs-star'id="star"></i>
@@ -308,7 +320,7 @@
   <div class="courses-container">
     <!-- Course Card 1 -->
     <div class="course-card coming-soon">
-      <img src="/Frontend/assets/coming_soon.jpg" alt="Coming Soon" />
+      <img loading="lazy" decoding="async" src="/Frontend/assets/coming_soon.jpg" alt="Coming Soon" />
       <div class="course-info">
         <h3>2.0 Job Ready AI Powered Cohort: Web + DSA + Aptitude</h3>
         <span class="badge live">LIVE BATCH</span>
@@ -324,7 +336,7 @@
 
     <!-- Course Card 2 -->
     <div class="course-card">
-      <img src="/Frontend/assets/three.js.png" alt="DSA Domination" />
+      <img loading="lazy" decoding="async" src="/Frontend/assets/three.js.png" alt="DSA Domination" />
       <div class="course-info">
         <h3>DSA Domination Cohort</h3>
         <span class="badge live">LIVE BATCH</span>
@@ -342,7 +354,7 @@
 
     <!-- Course Card 3 -->
     <div class="course-card">
-      <img src="/Frontend/assets/aptitude.png" alt="Job Ready" />
+      <img loading="lazy" decoding="async" src="/Frontend/assets/aptitude.png" alt="Job Ready" />
       <div class="course-info">
         <h3>Job Ready AI Powered : Web + DSA + Aptitude</h3>
         <span class="badge live">LIVE BATCH</span>

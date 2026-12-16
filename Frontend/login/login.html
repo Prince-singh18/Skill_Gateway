@@ -29,6 +29,18 @@
       cursor: not-allowed;
     }
   </style>
+<style>
+/* === Auto Mobile & Tablet GPU Performance Fix === */
+@media (max-width: 1024px) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+</style>
 </head>
 
 <body>
@@ -87,7 +99,7 @@
             href="/auth/google"
             style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px;background:#fff;color:#444;border:1px solid #ccc;border-radius:5px;text-decoration:none;font-weight:500;font-size:14px;box-sizing:border-box;"
           >
-            <img
+            <img loading="lazy" decoding="async"
               src="https://developers.google.com/identity/images/g-logo.png"
               alt="Google"
               style="width:20px;height:20px"

@@ -844,7 +844,7 @@ function App() {
               >
                 <div className="dash-user-avatar-wrapper">
                   {user ? (
-                    <img src={user.avatar} alt={user.name || "avatar"} />
+                    <img loading="lazy" decoding="async" src={user.avatar} alt={user.name || "avatar"} />
                   ) : (
                     <span className="avatar-fallback">👤</span>
                   )}
@@ -873,7 +873,7 @@ function App() {
 
                   <div className="avatar-modal-body">
                     <div className="avatar-modal-preview">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={avatarPreview || user?.avatar}
                         alt="Avatar preview"
                       />

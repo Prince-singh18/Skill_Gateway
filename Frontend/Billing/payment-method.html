@@ -117,6 +117,18 @@
       line-height: 1.5;
     }
   </style>
+<style>
+/* === Auto Mobile & Tablet GPU Performance Fix === */
+@media (max-width: 1024px) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+</style>
 </head>
 
 <body>

@@ -409,7 +409,19 @@ input:focus {
 }
 
     </style>
-  </head>
+  <style>
+/* === Auto Mobile & Tablet GPU Performance Fix === */
+@media (max-width: 1024px) {
+  *, *::before, *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .navbar, nav, header, .card, .course-card, .modal, .glass, [class*="card"], [class*="glass"], [class*="modal"], [class*="nav"] {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+</style>
+</head>
 
   <body>
     <div class="page-wrapper">
@@ -520,7 +532,7 @@ input:focus {
 
             <div class="qr-img-wrapper">
               <!-- apna original QR image path yaha laga dena -->
-              <img src="../assets/qr_code.jpeg" alt="UPI QR" class="qr-img" />
+              <img loading="lazy" decoding="async" src="../assets/qr_code.jpeg" alt="UPI QR" class="qr-img" />
             </div>
 
             <div style="font-size: 12px; margin-top: 4px">
