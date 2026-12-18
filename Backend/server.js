@@ -27,7 +27,9 @@ const otpStore = {};
 const skillBotRouter = require("./routes/skillbot");
 const Razorpay = require("razorpay");
 const crypto = require("crypto");
-
+const fs = require("fs");
+const path = require("path");
+const VISITOR_FILE = path.join(__dirname, "visitors.json");
 const razorpay =
   process.env.RAZORPAY_KEY_ID &&
   process.env.RAZORPAY_KEY_SECRET
@@ -467,6 +469,21 @@ app.get("/logout", (req, res) => {
   req.session.destroy(() => {
     res.redirect("/login.html");
   });
+});
+
+//====================visit================//
+
+app.get("/api/visitors", (req, res) => {
+  let data = { count: 0 };
+  if (fs.existsSync(VISITOR_FILE)) {
+    data = JSON.parse(fs.readFileSync(VISITOR_FILE, "utf8"));
+  }
+  // Har naye session/visit par increment
+  if (req.query.inc === "1") {
+    data.count += 1;
+    fs.writeFileSync(VISITOR_FILE, JSON.stringify(data));
+  }
+  res.json({ count: data.count });
 });
 
 // ================== GOOGLE AUTH ROUTES (DYNAMIC CALLBACK) ==================

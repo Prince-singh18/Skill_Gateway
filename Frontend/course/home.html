@@ -82,14 +82,14 @@
       </main>
     </div>
 
-    <script>
-      // Load heavy Spline 3D viewer ONLY on Desktop/MacBook (keeps Phone/Tablet lag-free)
+ <script>
+      // Load Spline 3D robot ONLY on Desktop/MacBook (> 1024px) & lock its camera/position
       (function () {
-        const isTouchMobile =
-          window.matchMedia("(max-width: 1024px) and (pointer: coarse)").matches ||
-          (navigator.maxTouchPoints > 1 && window.screen.width <= 1024);
+        const isMobileOrTablet =
+          window.innerWidth <= 1024 ||
+          window.matchMedia("(max-width: 1024px) and (pointer: coarse)").matches;
 
-        if (!isTouchMobile) {
+        if (!isMobileOrTablet) {
           const mount = document.getElementById("spline-mount");
           if (mount) {
             const viewer = document.createElement("spline-viewer");
@@ -98,12 +98,14 @@
               "url",
               "https://prod.spline.design/gE40CaqnnF6xQ9lO/scene.splinecode"
             );
+            // Cursor move tracks robot head globally without drag/scroll shifting its position
+            viewer.setAttribute("events-target", "global");
             mount.appendChild(viewer);
 
             const script = document.createElement("script");
             script.type = "module";
             script.src =
-              "https://unpkg.com/@splinetool/viewer@1.10.33/build/spline-viewer.js";
+              "https://unpkg.com/@splinetool/viewer@1.10.57/build/spline-viewer.js";
             document.body.appendChild(script);
           }
         }

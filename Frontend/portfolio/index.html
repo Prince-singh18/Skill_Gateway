@@ -46,7 +46,7 @@
         <div class="social-icons">
           <a href="https://www.linkedin.com/in/prince-singh-0b6313329?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="bx bxl-linkedin"></i></a>
           <a href="https://discord.gg/eBVcJjdk"><i class="bx bxl-discord"></i></a>
-          <a href="https://wa.me/919303816656"><i class="bx bxl-whatsapp"></i></a>
+          <a href="https://wa.me/918982809968"><i class="bx bxl-whatsapp"></i></a>
           <a href="https://github.com/Prince-singh18"><i class="bx bxl-github"></i></a>
         </div>
         <div class="btn-group">
@@ -80,7 +80,7 @@
           <div class="timeline-dot"></div>
           <div class="timeline-date">2026</div>
           <div class="timeline-content">
-            <h3>University</h3>
+            <h3>University UG</h3>
             <p>
               Enthusiastic college student pursuing a degree in computer science with a passion for AI and software development
               Now i persuing my UG degree from Disha college , ram nagar , kota CG.
@@ -96,18 +96,13 @@
           <div class="timeline-date">2029</div>
           <div class="timeline-content">
             <h3>Master's in Computer</h3>
-            <p>Future Planning</p>
+            <p>  Currently pursuing my MCA (1st semester) at NIT Jamshedpur (2026–2029).
+  I am focusing on core computer science, DSA, and full-stack web development.
+  Alongside college, I practice coding on LeetCode and Codeforces and build
+  real-world projects like Skill Gateway.</p>
           </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-date">2029</div>
-          <div class="timeline-content">
-            <h3>Job 1</h3>
-            <p>Future Planning</p>
-          </div>
-        </div>
-      </div>
+      </div>s
     </section>
 
     <section class="services" id="services">
@@ -368,6 +363,56 @@
         </div>
       </form>
     </section>
+
+    <!-- Live Visitor Badge -->
+<div class="visitor-badge">
+  <span class="live-dot"></span>
+  <span>Total Visits: <strong id="visitor-count">...</strong></span>
+</div>
+
+<style>
+  .visitor-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    margin-top: 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+    color: #e2e8f0;
+  }
+  .live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+  }
+</style>
+
+<script>
+  (function () {
+    const visited = sessionStorage.getItem("sg_portfolio_visited");
+    const url = visited ? "/api/visitors" : "/api/visitors?inc=1";
+    fetch(url)
+      .then((r) => r.json())
+      .then((d) => {
+        document.getElementById("visitor-count").textContent = d.count.toLocaleString("en-IN");
+        sessionStorage.setItem("sg_portfolio_visited", "1");
+      })
+      .catch(() => {
+        document.getElementById("visitor-count").textContent = "—";
+      });
+  })();
+</script>
+
 
     <footer class="footer">
       <div class="social">

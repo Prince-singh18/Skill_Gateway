@@ -1193,3 +1193,39 @@ nav a {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
   }
 }
+
+
+/* =========================================================
+   LOCKED 3D ROBOT POSITION (DESKTOP > 1024px)
+   ========================================================= */
+.container {
+  position: relative;
+  overflow: hidden;
+}
+
+.container header,
+.container main,
+.container .content,
+.container .buttons {
+  position: relative;
+  z-index: 5;
+}
+
+.robot-3d {
+  position: absolute !important;
+  top: 7.5rem !important;
+  right: -6% !important;
+  width: clamp(520px, 52vw, 820px) !important;
+  height: clamp(540px, 78vh, 820px) !important;
+  max-width: none !important;
+  z-index: 1 !important;
+  pointer-events: none !important; /* Prevents scroll zoom, drag shift & button blocking */
+  user-select: none;
+}
+
+@media (max-width: 1024px) {
+  .robot-3d,
+  #spline-mount {
+    display: none !important;
+  }
+}
